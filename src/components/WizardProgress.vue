@@ -38,9 +38,6 @@ const visibleSteps = computed(() =>
 </template>
 
 <style scoped>
-/* ============================================
-   WIZARD - Indicateur de progression
-   ============================================ */
 .wizard-progress {
   display: flex;
   align-items: flex-start;

@@ -62,9 +62,7 @@ body.iframe-mode .simulator-container.iframe-container {
   font-weight: 600;
 }
 
-/* ============================================
-   WIZARD - Étapes
-   ============================================ */
+/* Wizard - étapes */
 .wizard-step {
   display: none;
   animation: fadeIn 0.3s ease;
@@ -466,9 +464,7 @@ body.iframe-mode .simulator-container.iframe-container {
     box-shadow: 0 0 0 6px rgba(225, 92, 18, 0.12);
   }
 }
-/* ============================================
-   CLASSIFICATION
-   ============================================ */
+/* Classification */
 
 .classification-badge {
   display: inline-flex;
@@ -510,9 +506,7 @@ body.iframe-mode .simulator-container.iframe-container {
   color: var(--color-success);
 }
 
-/* ============================================
-   MODALITÉS DE PAIE
-   ============================================ */
+/* Modalités de paie */
 .form-group {
   margin-bottom: 20px;
 }
@@ -613,9 +607,7 @@ body.iframe-mode .simulator-container.iframe-container {
   color: var(--color-success);
 }
 
-/* ============================================
-   COMPOSANTS HUGO BOOK
-   ============================================ */
+/* Composants hugo book */
 
 /* Boutons */
 .book-btn {
@@ -734,9 +726,7 @@ body.iframe-mode .simulator-container.iframe-container {
   border-left: 4px solid var(--color-success);
 }
 
-/* ============================================
-   RESPONSIVE
-   ============================================ */
+/* Responsive */
 @media (max-width: 768px) {
   body {
     padding: 0;
@@ -830,9 +820,7 @@ body.iframe-mode .simulator-container.iframe-container {
   box-sizing: border-box;
 }
 
-/* ============================================
-   Accord d'Entreprise (checkbox générique)
-   ============================================ */
+/* Accord d'entreprise (checkbox générique) */
 
 .checkbox-label {
   display: flex;

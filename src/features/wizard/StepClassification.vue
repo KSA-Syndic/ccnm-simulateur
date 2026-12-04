@@ -304,9 +304,6 @@ function validateEstimation() {
   color: var(--gray-400);
 }
 
-/* ============================================
-   COMPOSANT ROULETTE (Tambour avec descriptions)
-   ============================================ */
 .roulettes-container {
   display: flex;
   flex-direction: column;

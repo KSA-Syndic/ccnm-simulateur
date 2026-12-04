@@ -378,10 +378,6 @@ onBeforeUnmount(() => {
   border-top-color: var(--color-primary);
 }
 
-/* ============================================
-   Évolution Salaire vs Inflation
-   ============================================ */
-
 .evolution-panel {
   background: var(--gray-100);
   border: 1px solid var(--gray-300);

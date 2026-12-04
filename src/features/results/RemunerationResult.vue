@@ -348,10 +348,6 @@ function selectNbMois(target: 12 | 13) {
   opacity: 0.85;
 }
 
-/* ============================================
-   RÉSULTAT
-   ============================================ */
-
 .result-card {
   background: white;
   padding: 30px;
