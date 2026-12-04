@@ -273,6 +273,133 @@ function selectNbMois(target: 12 | 13) {
 </template>
 
 <style scoped>
+.result-card-caption {
+  display: block;
+  margin-top: 10px;
+  color: var(--gray-400);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.result-card-caption-compact {
+  margin-top: 4px;
+  font-size: 0.72rem;
+}
+
+/* Résultat simplifié */
+.result-card {
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: var(--border-radius);
+  margin: 20px 0;
+}
+
+.result-main .result-value {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.result-main .result-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.result-monthly {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.result-monthly .result-value-secondary {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.result-monthly .result-label {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Toggle 12/13 mois */
+.months-toggle {
+  display: inline-flex;
+  margin-top: 10px;
+  background: rgba(0, 0, 0, 0.1);
+  padding: 3px;
+}
+
+.month-btn {
+  padding: 5px 14px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.month-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+/* ============================================
+   RÉSULTAT
+   ============================================ */
+
+.result-card {
+  background: white;
+  padding: 30px;
+  border: 1px solid var(--gray-200);
+  text-align: center;
+}
+
+.result-main {
+  margin-bottom: 20px;
+}
+
+.result-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--gray-500);
+  margin-bottom: 5px;
+}
+
+.result-value {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.result-detail-label-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.result-monthly {
+  padding-top: 15px;
+  border-top: 2px dashed var(--gray-300);
+}
+
+.result-value-secondary {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+  .result-value {
+    font-size: 2rem;
+  }
+}
+
 .result-card-header-statut {
   display: flex;
   justify-content: flex-end;

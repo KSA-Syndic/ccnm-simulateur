@@ -408,6 +408,139 @@ defineExpose({
 </template>
 
 <style scoped>
+/* Bloc flottant pour saisie */
+.floating-input-block {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, calc(-100% - 36px));
+  background: white;
+  padding: 20px;
+  padding-top: 36px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+  border: 2px solid var(--color-primary);
+  z-index: 2;
+  min-width: 280px;
+  max-width: min(320px, 92vw);
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.floating-input-block::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -34px;
+  width: 2px;
+  height: 34px;
+  background: linear-gradient(to bottom, var(--color-primary), var(--color-primary-light));
+  transform: translateX(-50%);
+  border-radius: 1px;
+}
+
+.floating-input-block--pop {
+  animation: floating-block-pop 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* Bouton fermer (mobile + desktop) */
+.floating-block-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: none;
+  background: var(--gray-100);
+  color: var(--gray-600);
+  font-size: 1.5rem;
+  line-height: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.floating-block-close:hover,
+.floating-block-close:focus {
+  background: var(--gray-200);
+  color: var(--body-font-color);
+}
+
+@media (pointer: fine) {
+  .floating-block-close {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-block-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    top: 6px;
+    right: 6px;
+    font-size: 1.75rem;
+  }
+}
+
+.floating-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: var(--body-font-color);
+  font-size: 1rem;
+}
+
+.floating-input {
+  margin-bottom: 8px;
+}
+
+.floating-hint {
+  margin: 8px 0 0 0;
+  font-size: 0.85rem;
+  color: var(--gray-600);
+  text-align: center;
+}
+
+.floating-hint--compact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--gray-500);
+}
+
+.floating-hint--compact .floating-hint-line {
+  display: block;
+}
+
+.floating-hint kbd {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-radius: 0;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 0.85em;
+}
+
 .floating-saisie-layer {
   position: absolute;
   inset: 0;

@@ -95,19 +95,6 @@ body.iframe-mode .simulator-container.iframe-container {
   font-size: 0.95rem;
 }
 
-.result-card-caption {
-  display: block;
-  margin-top: 10px;
-  color: var(--gray-400);
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-}
-
-.result-card-caption-compact {
-  margin-top: 4px;
-  font-size: 0.72rem;
-}
-
 /* Cartes de choix (Étape 1A) */
 .choice-cards {
   display: grid;
@@ -395,14 +382,6 @@ body.iframe-mode .simulator-container.iframe-container {
   border-color: var(--color-primary);
 }
 
-/* Résultat simplifié */
-.result-card {
-  text-align: center;
-  padding: 30px 20px;
-  border-radius: var(--border-radius);
-  margin: 20px 0;
-}
-
 .result-disclaimer {
   font-size: 0.85rem;
   line-height: 1.45;
@@ -413,55 +392,6 @@ body.iframe-mode .simulator-container.iframe-container {
   border-left: 3px solid var(--color-primary);
 }
 
-.result-main .result-value {
-  display: block;
-  font-size: 2.5rem;
-  font-weight: 700;
-}
-
-.result-main .result-label {
-  font-size: 0.9rem;
-  opacity: 0.9;
-}
-
-.result-monthly {
-  margin-top: 15px;
-  padding-top: 15px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.result-monthly .result-value-secondary {
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
-.result-monthly .result-label {
-  display: flex;
-  justify-content: center;
-  gap: 0.35rem;
-  font-size: 0.85rem;
-  opacity: 0.8;
-}
-
-/* Toggle 12/13 mois */
-.months-toggle {
-  display: inline-flex;
-  margin-top: 10px;
-  background: rgba(0, 0, 0, 0.1);
-  padding: 3px;
-}
-
-.month-btn {
-  padding: 5px 14px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  border: none;
-  background: transparent;
-  color: rgba(0, 0, 0, 0.5);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
 .month-btn:hover:not(.active) {
   background: rgba(255, 255, 255, 0.2);
 }
@@ -469,11 +399,6 @@ body.iframe-mode .simulator-container.iframe-container {
 .month-btn.active {
   background: rgba(255, 255, 255, 0.95);
   color: var(--color-primary-dark);
-}
-
-.month-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.85;
 }
 
 /* Switch 12/13 mois verrouillé par l'accord (reste cliquable pour afficher le message) */
@@ -507,43 +432,6 @@ body.iframe-mode .simulator-container.iframe-container {
 
 .result-details-toggle .result-details {
   padding: 0 15px 15px;
-}
-
-/* Évolution (collapsible) */
-.evolution-details {
-  margin: 0;
-  border: 1px solid var(--gray-200);
-  border-radius: var(--border-radius);
-}
-
-.evolution-details-wrap {
-  position: relative;
-  margin: 15px 0;
-}
-
-.evolution-details summary.evolution-details-summary {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 12px 44px 12px 15px;
-  cursor: pointer;
-  font-weight: 500;
-}
-
-.evolution-details-summary-title {
-  flex: 1;
-  min-width: 0;
-}
-
-.evolution-details-summary-tooltip {
-  position: absolute;
-  top: 12px;
-  right: 15px;
-  display: inline-flex;
-}
-
-.evolution-details .evolution-panel {
-  padding: 15px;
 }
 
 /* Carte de vérification arriérés (Étape 3) */
@@ -657,42 +545,6 @@ body.iframe-mode .simulator-container.iframe-container {
     transform: translateY(0);
   }
 }
-
-/* Bloc flottant pour saisie */
-.floating-input-block {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform: translate(-50%, calc(-100% - 36px));
-  background: white;
-  padding: 20px;
-  padding-top: 36px;
-  border-radius: var(--border-radius);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
-  border: 2px solid var(--color-primary);
-  z-index: 2;
-  min-width: 280px;
-  max-width: min(320px, 92vw);
-  pointer-events: auto;
-  opacity: 1;
-}
-
-.floating-input-block::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -34px;
-  width: 2px;
-  height: 34px;
-  background: linear-gradient(to bottom, var(--color-primary), var(--color-primary-light));
-  transform: translateX(-50%);
-  border-radius: 1px;
-}
-
-.floating-input-block--pop {
-  animation: floating-block-pop 0.4s cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-
 @keyframes floating-block-pop {
   from {
     opacity: 0;
@@ -704,102 +556,6 @@ body.iframe-mode .simulator-container.iframe-container {
     transform: translate(-50%, calc(-100% - 36px)) scale(1);
   }
 }
-
-/* Bouton fermer (mobile + desktop) */
-.floating-block-close {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  width: 36px;
-  height: 36px;
-  min-width: 36px;
-  min-height: 36px;
-  padding: 0;
-  border: none;
-  background: var(--gray-100);
-  color: var(--gray-600);
-  font-size: 1.5rem;
-  line-height: 1;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition:
-    background 0.2s,
-    color 0.2s;
-  -webkit-tap-highlight-color: transparent;
-}
-.floating-block-close:hover,
-.floating-block-close:focus {
-  background: var(--gray-200);
-  color: var(--body-font-color);
-}
-@media (pointer: fine) {
-  .floating-block-close {
-    width: 28px;
-    height: 28px;
-    min-width: 28px;
-    min-height: 28px;
-    font-size: 1.25rem;
-  }
-}
-@media (max-width: 768px) {
-  .floating-block-close {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
-    top: 6px;
-    right: 6px;
-    font-size: 1.75rem;
-  }
-}
-
-.floating-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  font-weight: 600;
-  color: var(--body-font-color);
-  font-size: 1rem;
-}
-
-.floating-input {
-  margin-bottom: 8px;
-}
-
-.floating-hint {
-  margin: 8px 0 0 0;
-  font-size: 0.85rem;
-  color: var(--gray-600);
-  text-align: center;
-}
-
-.floating-hint--compact {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-  margin-top: 6px;
-  font-size: 0.72rem;
-  line-height: 1.25;
-  color: var(--gray-500);
-}
-
-.floating-hint--compact .floating-hint-line {
-  display: block;
-}
-
-.floating-hint kbd {
-  background: var(--gray-100);
-  border: 1px solid var(--gray-300);
-  border-radius: 0;
-  padding: 2px 6px;
-  font-family: monospace;
-  font-size: 0.85em;
-}
-
 .curve-progress {
   text-align: center;
   color: var(--gray-600);
@@ -1364,47 +1120,6 @@ body.iframe-mode .simulator-container.iframe-container {
   padding-left: 20px;
 }
 
-.evolution-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 18px;
-  margin-bottom: 12px;
-  font-size: 0.85rem;
-  color: var(--gray-600);
-}
-
-.evolution-controls label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  margin: 0;
-}
-
-.evolution-panel .evolution-controls .book-input-small {
-  width: 4.25rem;
-  min-width: 4.25rem;
-  flex: 0 0 auto;
-}
-
-.evolution-panel .evolution-controls .book-select-inline {
-  min-width: 5.5rem;
-}
-
-.evolution-augmentation-field {
-  position: relative;
-}
-
-.evolution-augmentation-field--prompt {
-  padding: 6px 10px;
-  margin: -6px -10px;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--border-radius);
-  background: var(--color-primary-bg);
-  animation: evolution-augmentation-pulse 1.6s ease-in-out 3;
-}
-
 @keyframes evolution-augmentation-pulse {
   0%,
   100% {
@@ -1415,35 +1130,6 @@ body.iframe-mode .simulator-container.iframe-container {
     box-shadow: 0 0 0 6px rgba(225, 92, 18, 0.12);
   }
 }
-
-.evolution-augmentation-callout {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 0;
-  z-index: 20;
-  max-width: min(18rem, 85vw);
-  padding: 10px 12px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--gray-800);
-  white-space: normal;
-  background: #fff;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--border-radius);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-  animation: fadeIn 0.35s ease-out;
-}
-
-.evolution-augmentation-callout::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: 1.25rem;
-  border: 8px solid transparent;
-  border-top-color: var(--color-primary);
-}
-
 /* ============================================
    COMPOSANT ROULETTE (Tambour avec descriptions)
    ============================================ */
@@ -1532,35 +1218,6 @@ body.iframe-mode .simulator-container.iframe-container {
   color: var(--body-font-color);
 }
 
-/* ============================================
-   RÉSULTAT
-   ============================================ */
-
-.result-card {
-  background: white;
-  padding: 30px;
-  border: 1px solid var(--gray-200);
-  text-align: center;
-}
-
-.result-main {
-  margin-bottom: 20px;
-}
-
-.result-label {
-  display: block;
-  font-size: 0.9rem;
-  color: var(--gray-500);
-  margin-bottom: 5px;
-}
-
-.result-value {
-  display: block;
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--color-success);
-}
-
 .result-details {
   padding: 20px;
   background: var(--gray-100);
@@ -1627,11 +1284,6 @@ body.iframe-mode .simulator-container.iframe-container {
   gap: 6px;
 }
 
-.result-detail-label-text {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
 /* Alignement des lignes sans infobulle (même emprise que .app-tooltip-trigger 20px) */
 .result-detail-tooltip-spacer {
   display: inline-flex;
@@ -1651,18 +1303,6 @@ body.iframe-mode .simulator-container.iframe-container {
 
 .result-detail-value.positive {
   color: var(--color-success);
-}
-
-.result-monthly {
-  padding-top: 15px;
-  border-top: 2px dashed var(--gray-300);
-}
-
-.result-value-secondary {
-  display: block;
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--color-primary);
 }
 
 /* ============================================
@@ -1829,10 +1469,6 @@ body.iframe-mode .simulator-container.iframe-container {
   .classification-badge .classe {
     font-size: 1.6rem;
   }
-
-  .result-value {
-    font-size: 2rem;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1960,117 +1596,11 @@ body.iframe-mode .simulator-container.iframe-container {
   width: 150px;
 }
 
-/* ============================================
-   Évolution Salaire vs Inflation
-   ============================================ */
-
-.evolution-panel {
-  background: var(--gray-100);
-  border: 1px solid var(--gray-300);
-  border-radius: var(--border-radius);
-  padding: 15px;
-  margin-top: 10px;
-  animation: fadeIn 0.2s ease;
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
-  }
-}
-
-.book-select-inline {
-  display: inline-block;
-  width: auto;
-  padding: 4px 8px;
-  font-size: 0.85rem;
-  border: 1px solid var(--gray-300);
-  border-radius: var(--border-radius);
-  background: var(--body-background);
-}
-
-.book-input-small {
-  display: inline-block;
-  width: 60px;
-  padding: 4px 8px;
-  font-size: 0.85rem;
-  border: 1px solid var(--gray-300);
-  border-radius: var(--border-radius);
-  text-align: center;
-}
-
-.chart-container {
-  position: relative;
-  height: 220px;
-  width: 100%;
-  background: var(--body-background);
-  border-radius: var(--border-radius);
-  padding: 10px;
-}
-
-.evolution-summary {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--gray-200);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.evolution-summary p,
-.evolution-summary .evolution-summary-text {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--body-font-color);
-  line-height: 1.4;
-}
-
-.evolution-summary .data-source {
-  color: var(--gray-400);
-  font-size: 0.75rem;
-}
-
-@media (max-width: 768px) {
-  .evolution-panel {
-    padding: 10px 8px;
-  }
-
-  .chart-container {
-    height: 280px;
-    margin: 12px -8px;
-    width: calc(100% + 16px);
-    padding: 6px 4px;
-    border-radius: 0;
-  }
-
-  .evolution-summary {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .evolution-summary p {
-    font-size: 0.9rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .chart-container {
-    height: 320px;
-  }
-
-  .book-select-inline {
-    width: 100%;
-    margin-top: 5px;
-  }
-
-  .book-input-small {
-    width: 50px;
-    padding: 3px 5px;
   }
 }

@@ -270,3 +270,217 @@ onBeforeUnmount(() => {
     </span>
   </div>
 </template>
+
+<style scoped>
+/* Évolution (collapsible) */
+.evolution-details {
+  margin: 0;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+}
+
+.evolution-details-wrap {
+  position: relative;
+  margin: 15px 0;
+}
+
+.evolution-details summary.evolution-details-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 12px 44px 12px 15px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.evolution-details-summary-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.evolution-details-summary-tooltip {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  display: inline-flex;
+}
+
+.evolution-details .evolution-panel {
+  padding: 15px;
+}
+
+.evolution-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  color: var(--gray-600);
+}
+
+.evolution-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.evolution-panel .evolution-controls .book-input-small {
+  width: 4.25rem;
+  min-width: 4.25rem;
+  flex: 0 0 auto;
+}
+
+.evolution-panel .evolution-controls .book-select-inline {
+  min-width: 5.5rem;
+}
+
+.evolution-augmentation-field {
+  position: relative;
+}
+
+.evolution-augmentation-field--prompt {
+  padding: 6px 10px;
+  margin: -6px -10px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius);
+  background: var(--color-primary-bg);
+  animation: evolution-augmentation-pulse 1.6s ease-in-out 3;
+}
+
+.evolution-augmentation-callout {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 20;
+  max-width: min(18rem, 85vw);
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--gray-800);
+  white-space: normal;
+  background: #fff;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  animation: fadeIn 0.35s ease-out;
+}
+
+.evolution-augmentation-callout::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 1.25rem;
+  border: 8px solid transparent;
+  border-top-color: var(--color-primary);
+}
+
+/* ============================================
+   Évolution Salaire vs Inflation
+   ============================================ */
+
+.evolution-panel {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius);
+  padding: 15px;
+  margin-top: 10px;
+  animation: fadeIn 0.2s ease;
+}
+
+.book-select-inline {
+  display: inline-block;
+  width: auto;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius);
+  background: var(--body-background);
+}
+
+.book-input-small {
+  display: inline-block;
+  width: 60px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.chart-container {
+  position: relative;
+  height: 220px;
+  width: 100%;
+  background: var(--body-background);
+  border-radius: var(--border-radius);
+  padding: 10px;
+}
+
+.evolution-summary {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gray-200);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.evolution-summary p,
+.evolution-summary .evolution-summary-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--body-font-color);
+  line-height: 1.4;
+}
+
+.evolution-summary .data-source {
+  color: var(--gray-400);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .evolution-panel {
+    padding: 10px 8px;
+  }
+
+  .chart-container {
+    height: 280px;
+    margin: 12px -8px;
+    width: calc(100% + 16px);
+    padding: 6px 4px;
+    border-radius: 0;
+  }
+
+  .evolution-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .evolution-summary p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-container {
+    height: 320px;
+  }
+
+  .book-select-inline {
+    width: 100%;
+    margin-top: 5px;
+  }
+
+  .book-input-small {
+    width: 50px;
+    padding: 3px 5px;
+  }
+}
+</style>
