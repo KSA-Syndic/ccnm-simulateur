@@ -108,6 +108,105 @@ function onKeydown(e: KeyboardEvent) {
 </template>
 
 <style scoped>
+.legal-step {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: white;
+  border-left: 4px solid var(--color-link);
+  border-radius: var(--border-radius);
+  transition: all 0.3s ease;
+}
+
+.legal-step:hover {
+  box-shadow: none;
+}
+
+.legal-step h4 {
+  margin-top: 0;
+  color: var(--color-link);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legal-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--color-link);
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.legal-step-content {
+  margin-top: 10px;
+  color: var(--gray-700);
+  line-height: 1.6;
+}
+
+.legal-step-content :deep(ul) {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.legal-step-content :deep(li) {
+  margin: 5px 0;
+}
+
+/* Carrousel juridique — boutons */
+
+.carousel-btn {
+  background: white;
+  border: 1px solid var(--gray-300);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--body-font-color);
+  padding: 0;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  background: var(--color-link);
+  border-color: var(--color-link);
+  color: white;
+  transform: scale(1.05);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.carousel-counter {
+  font-weight: 600;
+  color: var(--gray-700);
+  font-size: 0.95rem;
+  min-width: 50px;
+  text-align: center;
+}
+
+.carousel-slide {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.carousel-slide.active {
+  display: block;
+}
+
+.carousel-slide .legal-step {
+  margin: 0;
+}
+
 .legal-guide-section {
   margin: 32px 0;
   padding: 28px;
@@ -196,19 +295,6 @@ function onKeydown(e: KeyboardEvent) {
   color: var(--gray-700);
 }
 
-.legal-guide-content .legal-step-content p {
-  margin: 0 0 12px 0;
-}
-
-.legal-guide-content .legal-step-content ul {
-  margin: 10px 0;
-  padding-left: 22px;
-}
-
-.legal-guide-content .legal-step-content li {
-  margin: 6px 0;
-}
-
 @media (max-width: 768px) {
   #step-4 .legal-guide-section {
     margin-top: 16px;
@@ -243,10 +329,6 @@ function onKeydown(e: KeyboardEvent) {
   #step-4 .legal-guide-content .legal-step-content {
     font-size: 0.9rem;
     line-height: 1.55;
-  }
-
-  #step-4 .legal-guide-content .legal-step-content ul {
-    padding-left: 1.15rem;
   }
 }
 </style>
