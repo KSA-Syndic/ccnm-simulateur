@@ -1,0 +1,3 @@
+# Résultats figés du filet anti-régression : écrits par les tests, jamais reformatés.
+tests/golden/__golden__/
+e2e/**/*-snapshots/

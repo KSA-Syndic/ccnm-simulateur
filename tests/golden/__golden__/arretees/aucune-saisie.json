@@ -1,558 +1,723 @@
 {
-  "periodes": [
-    {
-      "label": "mai 2025",
-      "periodKey": "2025-05",
-      "salaireDu": 745,
-      "mensuelDuBase": 1821,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "juin 2025",
-      "periodKey": "2025-06",
-      "salaireDu": 1821,
-      "mensuelDuBase": 1821,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "juil. 2025",
-      "periodKey": "2025-07",
-      "salaireDu": 1821,
-      "mensuelDuBase": 1821,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "août 2025",
-      "periodKey": "2025-08",
-      "salaireDu": 1821,
-      "mensuelDuBase": 1821,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "sept. 2025",
-      "periodKey": "2025-09",
-      "salaireDu": 1821,
-      "mensuelDuBase": 1821,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "oct. 2025",
-      "periodKey": "2025-10",
-      "salaireDu": 1821,
-      "mensuelDuBase": 1821,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "nov. 2025",
-      "periodKey": "2025-11",
-      "salaireDu": 1821,
-      "mensuelDuBase": 1821,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "déc. 2025",
-      "periodKey": "2025-12",
-      "salaireDu": 1821,
-      "mensuelDuBase": 1821,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "janv. 2026",
-      "periodKey": "2026-01",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "févr. 2026",
-      "periodKey": "2026-02",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "mars 2026",
-      "periodKey": "2026-03",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "avr. 2026",
-      "periodKey": "2026-04",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "mai 2026",
-      "periodKey": "2026-05",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "juin 2026",
-      "periodKey": "2026-06",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "juil. 2026",
-      "periodKey": "2026-07",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "août 2026",
-      "periodKey": "2026-08",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "sept. 2026",
-      "periodKey": "2026-09",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "oct. 2026",
-      "periodKey": "2026-10",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    },
-    {
-      "label": "nov. 2026",
-      "periodKey": "2026-11",
-      "salaireDu": 1842,
-      "mensuelDuBase": 1842,
-      "primesVerseesCeMois": 0,
-      "primesVerseesLabels": [],
-      "estMois13eMois": false
-    }
-  ],
-  "summary": null,
-  "legal": null,
-  "annex": {
-    "totalArretees": 0,
-    "pages": 2,
-    "sha256": "483e0989dadb4df3513f8917682556c01b1ab546b173974dd9ded52ff36f2705",
-    "texts": [
-      {
-        "page": 1,
-        "text": "Annexe — Rappel de salaire / arriérés"
-      },
-      {
-        "page": 1,
-        "text": "Détail indicatif des écarts par période (simulateur)"
-      },
-      {
-        "page": 1,
-        "text": "Convention collective nationale de la métallurgie (CCNM) 2026"
-      },
-      {
-        "page": 1,
-        "text": "Grille SMH effet 01/01/2026 · MAJ application 08/10/2026"
-      },
-      {
-        "page": 1,
-        "text": "Avenant du 20 février 2026 à la CCN Métallurgie (étendu par arrêté du 20 mai 2026, JO du 5 juin 2026)"
-      },
-      {
-        "page": 1,
-        "text": "Document établi le 15 novembre 2026"
-      },
-      {
-        "page": 1,
-        "text": "1. Informations du contrat (saisie assistant)"
-      },
-      {
-        "page": 1,
-        "text": ["Salarié"]
-      },
-      {
-        "page": 1,
-        "text": ["Camille Exemple"]
-      },
-      {
-        "page": 1,
-        "text": ["Employeur"]
-      },
-      {
-        "page": 1,
-        "text": ["Entreprise Test SAS"]
-      },
-      {
-        "page": 1,
-        "text": ["Classification"]
-      },
-      {
-        "page": 1,
-        "text": ["A2"]
-      },
-      {
-        "page": 1,
-        "text": ["Point territorial"]
-      },
-      {
-        "page": 1,
-        "text": ["Saisie libre : 5,95 €"]
-      },
-      {
-        "page": 1,
-        "text": ["Date d'embauche"]
-      },
-      {
-        "page": 1,
-        "text": ["20 mai 2025"]
-      },
-      {
-        "page": 1,
-        "text": ["Périmètre retenu"]
-      },
-      {
-        "page": 1,
-        "text": ["SMH seul (assiette conventionnelle, Art. 140 CCNM)"]
-      },
-      {
-        "page": 1,
-        "text": ["Méthodologie associée"]
-      },
-      {
-        "page": 1,
-        "text": [
-          "Comparaison sur les minima conventionnels (recommandée pour une mise en demeure",
-          "ciblée sur le SMH)."
-        ]
-      },
-      {
-        "page": 1,
-        "text": ["Lissage mensuel (réglage assistant)"]
-      },
-      {
-        "page": 1,
-        "text": ["12 mois"]
-      },
-      {
-        "page": 1,
-        "text": "2. Paramètres de calcul (moteur simulateur)"
-      },
-      {
-        "page": 1,
-        "text": ["Classification"]
-      },
-      {
-        "page": 1,
-        "text": ["A2"]
-      },
-      {
-        "page": 1,
-        "text": ["Référence annuelle (périmètre SMH", "seul, indicatif)"]
-      },
-      {
-        "page": 1,
-        "text": ["22 100 €"]
-      },
-      {
-        "page": 1,
-        "text": ["SMH annuel grille (base", "conventionnelle)"]
-      },
-      {
-        "page": 1,
-        "text": ["22 100 €"]
-      },
-      {
-        "page": 1,
-        "text": ["Total annuel (tous éléments actifs,", "moteur)"]
-      },
-      {
-        "page": 1,
-        "text": ["22 100 €"]
-      },
-      {
-        "page": 1,
-        "text": ["Assiette SMH indicative (base + inclus", "SMH)"]
-      },
-      {
-        "page": 1,
-        "text": ["22 100 €"]
-      },
-      {
-        "page": 1,
-        "text": ["Type de forfait"]
-      },
-      {
-        "page": 1,
-        "text": ["Horaire collectif (35h/sem.)"]
-      },
-      {
-        "page": 1,
-        "text": ["Temps de travail"]
-      },
-      {
-        "page": 1,
-        "text": ["Temps plein (100 %)"]
-      },
-      {
-        "page": 1,
-        "text": ["Base de calcul (lissage)"]
-      },
-      {
-        "page": 1,
-        "text": ["Temps plein 35h/sem. (151,67h/mois)"]
-      },
-      {
-        "page": 1,
-        "text": ["Répartition mensuelle (assistant)"]
-      },
-      {
-        "page": 1,
-        "text": ["12 mois"]
-      },
-      {
-        "page": 1,
-        "text": ["Inclus SMH (actifs, libellés)"]
-      },
-      {
-        "page": 1,
-        "text": ["base SMH"]
-      },
-      {
-        "page": 1,
-        "text": ["Exclus SMH (actifs, libellés)"]
-      },
-      {
-        "page": 1,
-        "text": ["aucun"]
-      },
-      {
-        "page": 2,
-        "text": "3. Méthodologie (rappel)"
-      },
-      {
-        "page": 2,
-        "text": "Principe (Art. 140 CCNM, indicatif) : le SMH s'apprécie notamment sur l'année civile. L'assiette SMH du moteur inclut (éléments actifs) :"
-      },
-      {
-        "page": 2,
-        "text": "base SMH. Éléments exclus (actifs) : aucun élément hors SMH actif."
-      },
-      {
-        "page": 2,
-        "text": "Jeu de données : grilles SMH et barèmes débutants issus de la configuration simulateur ; années repérées sur la frise : 2025, 2026."
-      },
-      {
-        "page": 2,
-        "text": "Les montants « dû » par mois sur la frise sont issus du lissage 12 mois appliqué au total annuel du moteur (simplification UI - le calcul"
-      },
-      {
-        "page": 2,
-        "text": "juridique exact peut imposer un salaire dû mois par mois)."
-      },
-      {
-        "page": 2,
-        "text": "Formule documentaire : écart mensuel = salaire dû affiché - salaire versé saisi ; totaux = sommes sur les périodes renseignées."
-      },
-      {
-        "page": 2,
-        "text": "4. Références juridiques (indicatif)"
-      },
-      {
-        "page": 2,
-        "text": "Références indicatives (à contrôler sur les textes en vigueur et le dossier) : CCNM Art. 140 et 141 (SMH) ; Code du travail L. 3245-1"
-      },
-      {
-        "page": 2,
-        "text": "(reclassement des salaires, prescription), L. 2254-2 (nullité des clauses inférieures au minimum)."
-      },
-      {
-        "page": 2,
-        "text": "5. Ressources utiles (liens externes)"
-      },
-      {
-        "page": 2,
-        "text": ["Convention collective de la métallurgie", "(CCNM) · Textes conventionnels (UIMM)"]
-      },
-      {
-        "page": 2,
-        "text": ["https://uimm.lafabriquedelavenir.fr/textes-conventionnels-metallurgie/"]
-      },
-      {
-        "page": 2,
-        "text": ["Section syndicale - site public"]
-      },
-      {
-        "page": 2,
-        "text": ["CFDT Kuhn Saverne - https://cfdt-kuhn.fr"]
-      },
-      {
-        "page": 2,
-        "text": "6. Résumé (périodes avec salaire versé renseigné)"
-      },
-      {
-        "page": 2,
-        "text": ["Nombre de périodes"]
-      },
-      {
-        "page": 2,
-        "text": "0"
-      },
-      {
-        "page": 2,
-        "text": ["Total salaire dû"]
-      },
-      {
-        "page": 2,
-        "text": "0 €"
-      },
-      {
-        "page": 2,
-        "text": ["Total salaire versé"]
-      },
-      {
-        "page": 2,
-        "text": "0 €"
-      },
-      {
-        "page": 2,
-        "text": ["Total arriérés (écarts annuels", "positifs)"]
-      },
-      {
-        "page": 2,
-        "text": "0 €"
-      },
-      {
-        "page": 2,
-        "text": "7. Détail par période"
-      },
-      {
-        "page": 2,
-        "text": "Aucune période avec salaire versé renseigné."
-      },
-      {
-        "page": 1,
-        "text": "Document indicatif généré automatiquement - ne remplace pas un conseil juridique professionnel."
-      },
-      {
-        "page": 1,
-        "text": "Page 1 / 2"
-      },
-      {
-        "page": 2,
-        "text": "Document indicatif généré automatiquement - ne remplace pas un conseil juridique professionnel."
-      },
-      {
-        "page": 2,
-        "text": "Page 2 / 2"
-      }
-    ],
-    "tables": [
-      {
-        "head": [],
-        "body": [
-          ["Salarié", "Camille Exemple"],
-          ["Employeur", "Entreprise Test SAS"],
-          ["Classification", "A2"],
-          ["Point territorial", "Saisie libre : 5,95 €"],
-          ["Date d'embauche", "20 mai 2025"]
-        ]
-      },
-      {
-        "head": [],
-        "body": [
-          ["Périmètre retenu", "SMH seul (assiette conventionnelle, Art. 140 CCNM)"],
-          [
-            "Méthodologie associée",
-            "Comparaison sur les minima conventionnels (recommandée pour une mise en demeure ciblée sur le SMH)."
-          ],
-          ["Lissage mensuel (réglage assistant)", "12 mois"]
-        ]
-      },
-      {
-        "head": [],
-        "body": [
-          ["Classification", "A2"],
-          ["Référence annuelle (périmètre SMH seul, indicatif)", "22 100 €"],
-          ["SMH annuel grille (base conventionnelle)", "22 100 €"],
-          ["Total annuel (tous éléments actifs, moteur)", "22 100 €"],
-          ["Assiette SMH indicative (base + inclus SMH)", "22 100 €"],
-          ["Type de forfait", "Horaire collectif (35h/sem.)"],
-          ["Temps de travail", "Temps plein (100 %)"],
-          ["Base de calcul (lissage)", "Temps plein 35h/sem. (151,67h/mois)"],
-          ["Répartition mensuelle (assistant)", "12 mois"],
-          ["Inclus SMH (actifs, libellés)", "base SMH"],
-          ["Exclus SMH (actifs, libellés)", "aucun"]
-        ]
-      },
-      {
-        "head": [],
-        "body": [
-          [
-            "Convention collective de la métallurgie (CCNM) · Textes conventionnels (UIMM)",
-            "https://uimm.lafabriquedelavenir.fr/textes-conventionnels-metallurgie/"
-          ],
-          ["Section syndicale - site public", "CFDT Kuhn Saverne - https://cfdt-kuhn.fr"]
-        ]
-      },
-      {
-        "head": [],
-        "body": [
-          ["Nombre de périodes", "0"],
-          ["Total salaire dû", "0 €"],
-          ["Total salaire versé", "0 €"],
-          ["Total arriérés (écarts annuels positifs)", "0 €"]
-        ]
-      }
-    ]
+ "periodes": [
+  {
+   "label": "mai 2025",
+   "periodKey": "2025-05",
+   "salaireDu": 745,
+   "mensuelDuBase": 1821,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
   },
-  "analytics": {
-    "totalArretees": 0,
-    "dateDebut": "",
-    "dateFin": "",
-    "groupe": "A",
-    "classe": 2,
-    "nbMois": 12,
-    "accord": "non"
+  {
+   "label": "juin 2025",
+   "periodKey": "2025-06",
+   "salaireDu": 1821,
+   "mensuelDuBase": 1821,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "juil. 2025",
+   "periodKey": "2025-07",
+   "salaireDu": 1821,
+   "mensuelDuBase": 1821,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "août 2025",
+   "periodKey": "2025-08",
+   "salaireDu": 1821,
+   "mensuelDuBase": 1821,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "sept. 2025",
+   "periodKey": "2025-09",
+   "salaireDu": 1821,
+   "mensuelDuBase": 1821,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "oct. 2025",
+   "periodKey": "2025-10",
+   "salaireDu": 1821,
+   "mensuelDuBase": 1821,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "nov. 2025",
+   "periodKey": "2025-11",
+   "salaireDu": 1821,
+   "mensuelDuBase": 1821,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "déc. 2025",
+   "periodKey": "2025-12",
+   "salaireDu": 1821,
+   "mensuelDuBase": 1821,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "janv. 2026",
+   "periodKey": "2026-01",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "févr. 2026",
+   "periodKey": "2026-02",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "mars 2026",
+   "periodKey": "2026-03",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "avr. 2026",
+   "periodKey": "2026-04",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "mai 2026",
+   "periodKey": "2026-05",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "juin 2026",
+   "periodKey": "2026-06",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "juil. 2026",
+   "periodKey": "2026-07",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "août 2026",
+   "periodKey": "2026-08",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "sept. 2026",
+   "periodKey": "2026-09",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "oct. 2026",
+   "periodKey": "2026-10",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
+  },
+  {
+   "label": "nov. 2026",
+   "periodKey": "2026-11",
+   "salaireDu": 1842,
+   "mensuelDuBase": 1842,
+   "primesVerseesCeMois": 0,
+   "primesVerseesLabels": [],
+   "estMois13eMois": false
   }
+ ],
+ "summary": null,
+ "legal": null,
+ "annex": {
+  "totalArretees": 0,
+  "pages": 2,
+  "sha256": "483e0989dadb4df3513f8917682556c01b1ab546b173974dd9ded52ff36f2705",
+  "texts": [
+   {
+    "page": 1,
+    "text": "Annexe — Rappel de salaire / arriérés"
+   },
+   {
+    "page": 1,
+    "text": "Détail indicatif des écarts par période (simulateur)"
+   },
+   {
+    "page": 1,
+    "text": "Convention collective nationale de la métallurgie (CCNM) 2026"
+   },
+   {
+    "page": 1,
+    "text": "Grille SMH effet 01/01/2026 · MAJ application 08/10/2026"
+   },
+   {
+    "page": 1,
+    "text": "Avenant du 20 février 2026 à la CCN Métallurgie (étendu par arrêté du 20 mai 2026, JO du 5 juin 2026)"
+   },
+   {
+    "page": 1,
+    "text": "Document établi le 15 novembre 2026"
+   },
+   {
+    "page": 1,
+    "text": "1. Informations du contrat (saisie assistant)"
+   },
+   {
+    "page": 1,
+    "text": [
+     "Salarié"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Camille Exemple"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Employeur"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Entreprise Test SAS"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Classification"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "A2"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Point territorial"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Saisie libre : 5,95 €"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Date d'embauche"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "20 mai 2025"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Périmètre retenu"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "SMH seul (assiette conventionnelle, Art. 140 CCNM)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Méthodologie associée"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Comparaison sur les minima conventionnels (recommandée pour une mise en demeure",
+     "ciblée sur le SMH)."
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Lissage mensuel (réglage assistant)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "12 mois"
+    ]
+   },
+   {
+    "page": 1,
+    "text": "2. Paramètres de calcul (moteur simulateur)"
+   },
+   {
+    "page": 1,
+    "text": [
+     "Classification"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "A2"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Référence annuelle (périmètre SMH",
+     "seul, indicatif)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "22 100 €"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "SMH annuel grille (base",
+     "conventionnelle)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "22 100 €"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Total annuel (tous éléments actifs,",
+     "moteur)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "22 100 €"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Assiette SMH indicative (base + inclus",
+     "SMH)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "22 100 €"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Type de forfait"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Horaire collectif (35h/sem.)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Temps de travail"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Temps plein (100 %)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Base de calcul (lissage)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Temps plein 35h/sem. (151,67h/mois)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Répartition mensuelle (assistant)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "12 mois"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Inclus SMH (actifs, libellés)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "base SMH"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "Exclus SMH (actifs, libellés)"
+    ]
+   },
+   {
+    "page": 1,
+    "text": [
+     "aucun"
+    ]
+   },
+   {
+    "page": 2,
+    "text": "3. Méthodologie (rappel)"
+   },
+   {
+    "page": 2,
+    "text": "Principe (Art. 140 CCNM, indicatif) : le SMH s'apprécie notamment sur l'année civile. L'assiette SMH du moteur inclut (éléments actifs) :"
+   },
+   {
+    "page": 2,
+    "text": "base SMH. Éléments exclus (actifs) : aucun élément hors SMH actif."
+   },
+   {
+    "page": 2,
+    "text": "Jeu de données : grilles SMH et barèmes débutants issus de la configuration simulateur ; années repérées sur la frise : 2025, 2026."
+   },
+   {
+    "page": 2,
+    "text": "Les montants « dû » par mois sur la frise sont issus du lissage 12 mois appliqué au total annuel du moteur (simplification UI - le calcul"
+   },
+   {
+    "page": 2,
+    "text": "juridique exact peut imposer un salaire dû mois par mois)."
+   },
+   {
+    "page": 2,
+    "text": "Formule documentaire : écart mensuel = salaire dû affiché - salaire versé saisi ; totaux = sommes sur les périodes renseignées."
+   },
+   {
+    "page": 2,
+    "text": "4. Références juridiques (indicatif)"
+   },
+   {
+    "page": 2,
+    "text": "Références indicatives (à contrôler sur les textes en vigueur et le dossier) : CCNM Art. 140 et 141 (SMH) ; Code du travail L. 3245-1"
+   },
+   {
+    "page": 2,
+    "text": "(reclassement des salaires, prescription), L. 2254-2 (nullité des clauses inférieures au minimum)."
+   },
+   {
+    "page": 2,
+    "text": "5. Ressources utiles (liens externes)"
+   },
+   {
+    "page": 2,
+    "text": [
+     "Convention collective de la métallurgie",
+     "(CCNM) · Textes conventionnels (UIMM)"
+    ]
+   },
+   {
+    "page": 2,
+    "text": [
+     "https://uimm.lafabriquedelavenir.fr/textes-conventionnels-metallurgie/"
+    ]
+   },
+   {
+    "page": 2,
+    "text": [
+     "Section syndicale - site public"
+    ]
+   },
+   {
+    "page": 2,
+    "text": [
+     "CFDT Kuhn Saverne - https://cfdt-kuhn.fr"
+    ]
+   },
+   {
+    "page": 2,
+    "text": "6. Résumé (périodes avec salaire versé renseigné)"
+   },
+   {
+    "page": 2,
+    "text": [
+     "Nombre de périodes"
+    ]
+   },
+   {
+    "page": 2,
+    "text": "0"
+   },
+   {
+    "page": 2,
+    "text": [
+     "Total salaire dû"
+    ]
+   },
+   {
+    "page": 2,
+    "text": "0 €"
+   },
+   {
+    "page": 2,
+    "text": [
+     "Total salaire versé"
+    ]
+   },
+   {
+    "page": 2,
+    "text": "0 €"
+   },
+   {
+    "page": 2,
+    "text": [
+     "Total arriérés (écarts annuels",
+     "positifs)"
+    ]
+   },
+   {
+    "page": 2,
+    "text": "0 €"
+   },
+   {
+    "page": 2,
+    "text": "7. Détail par période"
+   },
+   {
+    "page": 2,
+    "text": "Aucune période avec salaire versé renseigné."
+   },
+   {
+    "page": 1,
+    "text": "Document indicatif généré automatiquement - ne remplace pas un conseil juridique professionnel."
+   },
+   {
+    "page": 1,
+    "text": "Page 1 / 2"
+   },
+   {
+    "page": 2,
+    "text": "Document indicatif généré automatiquement - ne remplace pas un conseil juridique professionnel."
+   },
+   {
+    "page": 2,
+    "text": "Page 2 / 2"
+   }
+  ],
+  "tables": [
+   {
+    "head": [],
+    "body": [
+     [
+      "Salarié",
+      "Camille Exemple"
+     ],
+     [
+      "Employeur",
+      "Entreprise Test SAS"
+     ],
+     [
+      "Classification",
+      "A2"
+     ],
+     [
+      "Point territorial",
+      "Saisie libre : 5,95 €"
+     ],
+     [
+      "Date d'embauche",
+      "20 mai 2025"
+     ]
+    ]
+   },
+   {
+    "head": [],
+    "body": [
+     [
+      "Périmètre retenu",
+      "SMH seul (assiette conventionnelle, Art. 140 CCNM)"
+     ],
+     [
+      "Méthodologie associée",
+      "Comparaison sur les minima conventionnels (recommandée pour une mise en demeure ciblée sur le SMH)."
+     ],
+     [
+      "Lissage mensuel (réglage assistant)",
+      "12 mois"
+     ]
+    ]
+   },
+   {
+    "head": [],
+    "body": [
+     [
+      "Classification",
+      "A2"
+     ],
+     [
+      "Référence annuelle (périmètre SMH seul, indicatif)",
+      "22 100 €"
+     ],
+     [
+      "SMH annuel grille (base conventionnelle)",
+      "22 100 €"
+     ],
+     [
+      "Total annuel (tous éléments actifs, moteur)",
+      "22 100 €"
+     ],
+     [
+      "Assiette SMH indicative (base + inclus SMH)",
+      "22 100 €"
+     ],
+     [
+      "Type de forfait",
+      "Horaire collectif (35h/sem.)"
+     ],
+     [
+      "Temps de travail",
+      "Temps plein (100 %)"
+     ],
+     [
+      "Base de calcul (lissage)",
+      "Temps plein 35h/sem. (151,67h/mois)"
+     ],
+     [
+      "Répartition mensuelle (assistant)",
+      "12 mois"
+     ],
+     [
+      "Inclus SMH (actifs, libellés)",
+      "base SMH"
+     ],
+     [
+      "Exclus SMH (actifs, libellés)",
+      "aucun"
+     ]
+    ]
+   },
+   {
+    "head": [],
+    "body": [
+     [
+      "Convention collective de la métallurgie (CCNM) · Textes conventionnels (UIMM)",
+      "https://uimm.lafabriquedelavenir.fr/textes-conventionnels-metallurgie/"
+     ],
+     [
+      "Section syndicale - site public",
+      "CFDT Kuhn Saverne - https://cfdt-kuhn.fr"
+     ]
+    ]
+   },
+   {
+    "head": [],
+    "body": [
+     [
+      "Nombre de périodes",
+      "0"
+     ],
+     [
+      "Total salaire dû",
+      "0 €"
+     ],
+     [
+      "Total salaire versé",
+      "0 €"
+     ],
+     [
+      "Total arriérés (écarts annuels positifs)",
+      "0 €"
+     ]
+    ]
+   }
+  ]
+ },
+ "analytics": {
+  "totalArretees": 0,
+  "dateDebut": "",
+  "dateFin": "",
+  "groupe": "A",
+  "classe": 2,
+  "nbMois": 12,
+  "accord": "non"
+ }
 }

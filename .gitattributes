@@ -1,0 +1,4 @@
+# Fichiers figés comparés octet par octet par les tests : fins de ligne LF partout.
+tests/golden/__golden__/** text eol=lf
+e2e/**/*-snapshots/*.txt text eol=lf
+*.png binary
