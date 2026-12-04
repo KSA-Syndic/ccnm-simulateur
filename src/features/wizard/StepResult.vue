@@ -49,7 +49,7 @@ const resolved = computed(() => {
 
 const hintBlocks = computed(() => {
   const r = resolved.value;
-  const base = buildResultHintBlocks({
+  return buildResultHintBlocks({
     scenario: r.scenario,
     groupe: r.active.groupe,
     classe: r.active.classe,
@@ -59,7 +59,6 @@ const hintBlocks = computed(() => {
     agreement: r.accDoc,
     details: r.details,
   });
-  return base;
 });
 </script>
 

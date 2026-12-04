@@ -6,7 +6,6 @@ export function dispatchAppToast(
   type: AppToastType = 'info',
   duration = 4000,
 ): void {
-  if (typeof window === 'undefined') return;
   window.dispatchEvent(
     new CustomEvent('app:toast', {
       detail: { message, type, duration },

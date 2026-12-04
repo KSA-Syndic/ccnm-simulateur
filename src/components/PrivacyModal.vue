@@ -33,12 +33,7 @@ function accept() {
   open.value = false;
 }
 
-function dismissAfterDeny() {
-  open.value = false;
-  feedback.value = null;
-}
-
-function onModalClose() {
+function close() {
   open.value = false;
   feedback.value = null;
 }
@@ -47,7 +42,7 @@ defineExpose({ show });
 </script>
 
 <template>
-  <AppModal :open="open" :title="SIMULATOR_SHELL.privacyModalTitle" @close="onModalClose">
+  <AppModal :open="open" :title="SIMULATOR_SHELL.privacyModalTitle" @close="close">
     <p>{{ SIMULATOR_SHELL.privacyModalDescription }}</p>
     <p>{{ SIMULATOR_SHELL.privacyModalAnalyticsNote }}</p>
     <p v-if="feedback" class="privacy-feedback" role="status">
@@ -68,9 +63,7 @@ defineExpose({ show });
         <button type="button" class="book-btn btn-secondary" @click="deny">Refuser</button>
         <button type="button" class="book-btn btn-primary" @click="accept">Accepter</button>
       </template>
-      <button v-else type="button" class="book-btn btn-primary" @click="dismissAfterDeny">
-        Fermer
-      </button>
+      <button v-else type="button" class="book-btn btn-primary" @click="close">Fermer</button>
     </template>
   </AppModal>
 </template>

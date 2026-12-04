@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { estPetitEcran, PETIT_ECRAN } from '@/utils/media';
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
 import { useArreteesStore } from '../../stores/arretees';
 import { AppTooltip, NumericInput } from '../../components/ui';
@@ -79,10 +80,7 @@ const cordonStyle = computed(() => {
   };
 });
 
-function isMobilePanel(): boolean {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
-  return window.matchMedia('(max-width: 768px)').matches;
-}
+const isMobilePanel = estPetitEcran;
 
 function getChartWrapper(): HTMLElement | null {
   return document.querySelector('.curve-chart-wrapper');
@@ -310,7 +308,7 @@ onMounted(() => {
   window.addEventListener('keydown', onGlobalKeydown, true);
   observeChartWrapper();
   if (typeof window.matchMedia === 'function') {
-    mobileMq = window.matchMedia('(max-width: 768px)');
+    mobileMq = window.matchMedia(PETIT_ECRAN);
     mobileMq.addEventListener('change', onMobileMqChange);
   }
 });

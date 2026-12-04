@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { estPetitEcran } from '@/utils/media';
 import { ref, onMounted, watch, onBeforeUnmount, computed } from 'vue';
 import { createChart, type ChartConfiguration, type ChartType } from '../../infra/adapters/chartjs';
 import { useArreteesStore } from '../../stores/arretees';
@@ -16,10 +17,7 @@ const emit = defineEmits<{
 
 const currentIdx = computed(() => arreteesStore.currentPeriodIndex);
 
-function isCompactChart(): boolean {
-  if (typeof window === 'undefined') return false;
-  return window.matchMedia('(max-width: 768px)').matches;
-}
+const isCompactChart = estPetitEcran;
 
 /** Données et styles de points (mois courant mis en évidence) pour la frise actuelle. */
 function buildChartData() {

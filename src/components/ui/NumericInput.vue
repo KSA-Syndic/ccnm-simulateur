@@ -46,13 +46,7 @@ const inputEl = ref<HTMLInputElement | null>(null);
 
 defineExpose({
   focus: () => inputEl.value?.focus(),
-  select: () => {
-    try {
-      inputEl.value?.select();
-    } catch {
-      /* no-op */
-    }
-  },
+  select: () => inputEl.value?.select(),
 });
 
 function formatFromNumber(v: number): string {
@@ -203,12 +197,7 @@ function onKeydown(e: KeyboardEvent) {
   }
   emit('update:modelValue', next);
   text.value = formatFromNumber(next);
-  const el = e.target as HTMLInputElement;
-  try {
-    el.select();
-  } catch {
-    /* no-op */
-  }
+  (e.target as HTMLInputElement).select();
 }
 </script>
 

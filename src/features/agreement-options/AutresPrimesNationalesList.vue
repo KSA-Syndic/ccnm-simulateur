@@ -103,7 +103,7 @@ function setRate(row: NationalPrimeOverrideRow, v: number) {
 }
 
 function valueStep(row: NationalPrimeOverrideRow): number | string {
-  return row.valueStep ?? (row.valueField === 'coefficient' ? 0.01 : 0.01);
+  return row.valueStep ?? 0.01;
 }
 
 function quantityStep(row: NationalPrimeOverrideRow): number | string {

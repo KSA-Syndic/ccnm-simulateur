@@ -26,25 +26,15 @@ const syndicatDisplayName = computed(
 
 const hasSyndicatMail = computed(() => syndicatEmail.value.length > 0);
 
-const gmailComposeUrl = computed(() =>
-  buildGmailComposeUrl(
-    syndicatEmail.value,
-    POST_PDF_SYNDICAT.mailSubject,
-    POST_PDF_SYNDICAT.mailBody,
-  ),
-);
-
-const outlookComposeUrl = computed(() =>
-  buildOutlookComposeUrl(
-    syndicatEmail.value,
-    POST_PDF_SYNDICAT.mailSubject,
-    POST_PDF_SYNDICAT.mailBody,
-  ),
-);
-
-const mailtoHref = computed(() =>
-  buildMailtoHref(syndicatEmail.value, POST_PDF_SYNDICAT.mailSubject, POST_PDF_SYNDICAT.mailBody),
-);
+/** Liens de rédaction du courriel au syndicat (messagerie du poste, Gmail, Outlook). */
+const liensCourriel = computed(() => {
+  const { mailSubject, mailBody } = POST_PDF_SYNDICAT;
+  return {
+    mailto: buildMailtoHref(syndicatEmail.value, mailSubject, mailBody),
+    gmail: buildGmailComposeUrl(syndicatEmail.value, mailSubject, mailBody),
+    outlook: buildOutlookComposeUrl(syndicatEmail.value, mailSubject, mailBody),
+  };
+});
 
 function showSyndicatPrompt() {
   if (hasSyndicatMail.value) {
@@ -52,10 +42,6 @@ function showSyndicatPrompt() {
   } else {
     step.value = 'celebration';
   }
-}
-
-function showCelebration() {
-  step.value = 'celebration';
 }
 
 function close() {
@@ -77,7 +63,7 @@ function reopenSyndicat() {
   }
 }
 
-defineExpose({ showSyndicatPrompt, showCelebration });
+defineExpose({ showSyndicatPrompt });
 </script>
 
 <template>
@@ -103,7 +89,7 @@ defineExpose({ showSyndicatPrompt, showCelebration });
           <span class="syndicat-compose-label">{{ POST_PDF_SYNDICAT.syndicatFieldTo }}</span>
           <a
             class="syndicat-compose-mailto"
-            :href="mailtoHref"
+            :href="liensCourriel.mailto"
             rel="noopener noreferrer"
             :aria-label="POST_PDF_SYNDICAT.syndicatAddressMailtoAria"
             @click="scheduleGoCelebration"
@@ -158,7 +144,7 @@ defineExpose({ showSyndicatPrompt, showCelebration });
           <div class="syndicat-webmail-buttons">
             <a
               class="syndicat-webmail-btn syndicat-webmail-btn--gmail"
-              :href="gmailComposeUrl"
+              :href="liensCourriel.gmail"
               target="_blank"
               rel="noopener noreferrer"
               :aria-label="POST_PDF_SYNDICAT.gmailComposeAria"
@@ -176,7 +162,7 @@ defineExpose({ showSyndicatPrompt, showCelebration });
             </a>
             <a
               class="syndicat-webmail-btn syndicat-webmail-btn--outlook"
-              :href="outlookComposeUrl"
+              :href="liensCourriel.outlook"
               target="_blank"
               rel="noopener noreferrer"
               :aria-label="POST_PDF_SYNDICAT.outlookComposeAria"
