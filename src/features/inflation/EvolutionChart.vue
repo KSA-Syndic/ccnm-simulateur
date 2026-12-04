@@ -10,7 +10,7 @@ import {
   getYearsToRetirement,
   INFLATION_FALLBACK_PCT,
 } from '../../domain/evolution/projection';
-import { loadInflationSeries } from '../../domain/evolution/inflationFetch';
+import { loadInflationSeries } from '@/infra/inflation';
 import { WIZARD_LABELS } from '../../domain/ui/labels';
 import { formatFrDecimalFixed, formatMoney } from '../../domain/utils/format';
 import { buildWizardTooltipHtml } from '../../domain/ui/wizardTooltips';

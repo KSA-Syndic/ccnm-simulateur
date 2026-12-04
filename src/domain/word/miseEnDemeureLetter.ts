@@ -1,5 +1,5 @@
 import { escapeHTML, formatMoney } from '../utils/format';
-import { fileDateStamp, todayFrLong } from '../utils/date';
+import { todayFrLong } from '../utils/date';
 import type { ArreteesAnneeStub } from '../arretees/aggregateFromPeriodes';
 
 /** Champs attendus par le modèle Word (placeholders si vides). */
@@ -109,19 +109,4 @@ export function buildMiseEnDemeureWordHtml(
 
     <div class="disclaimer">Attention : ce document est généré par un outil indicatif. Les montants sont à vérifier. Ce document ne remplace pas un conseil juridique professionnel.</div>
 </body></html>`;
-}
-
-export function downloadWordDocument(html: string, basename = 'mise_en_demeure'): void {
-  const stamp = fileDateStamp();
-  const trimmed = html.trim();
-  const payload = trimmed.startsWith('\ufeff') ? trimmed : `\ufeff${trimmed}`;
-  const blob = new Blob([payload], { type: 'application/msword;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `${basename}_${stamp}.doc`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  window.setTimeout(() => URL.revokeObjectURL(url), 2500);
 }

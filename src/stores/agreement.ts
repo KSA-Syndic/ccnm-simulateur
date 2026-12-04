@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { extractURLParams } from '../domain/utils/url-params';
+import { readURLParams } from '@/infra/browser';
 import { getAgreement, resolveActiveAgreement } from '../domain/agreements/registry';
 import { getNbMoisImpose } from '../domain/agreements/interface';
 
@@ -25,7 +25,7 @@ export const useAgreementStore = defineStore('agreement', {
      * Accord déjà chargé (session restaurée) : la case « Appliquer » reste celle choisie par l’utilisateur.
      */
     bootstrapFromUrl(): void {
-      const accord = extractURLParams().accord;
+      const accord = readURLParams().accord;
       if (!accord) return;
       const loaded = getAgreement(accord);
       if (!loaded) {

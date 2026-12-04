@@ -24,16 +24,19 @@ export function parseBareHexHashAsBgcolor(hash: string): string | null {
   return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(hash) ? hash : null;
 }
 
-export function extractURLParams(): URLParamsResult {
-  const params = mergeLocationSearchAndHashSearch(window.location.search, window.location.hash);
+/** Paramètres d'URL du simulateur (`accord`, `bgcolor`, `iframe`). */
+export function parseURLParams(location: {
+  search: string;
+  hash: string;
+  inIframe: boolean;
+}): URLParamsResult {
+  const params = mergeLocationSearchAndHashSearch(location.search, location.hash);
   const rawBg = params.get('bgcolor');
   const bgcolorFromQuery = rawBg && rawBg.trim() !== '' ? rawBg : null;
-  const bgcolorFromHash = parseBareHexHashAsBgcolor(window.location.hash);
-  const bgcolor = bgcolorFromQuery ?? bgcolorFromHash;
 
   return {
     accord: params.get('accord'),
-    bgcolor,
-    iframe: params.get('iframe') === 'true' || window.self !== window.top,
+    bgcolor: bgcolorFromQuery ?? parseBareHexHashAsBgcolor(location.hash),
+    iframe: params.get('iframe') === 'true' || location.inIframe,
   };
 }

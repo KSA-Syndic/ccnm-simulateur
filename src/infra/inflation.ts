@@ -1,4 +1,4 @@
-import { CONFIG } from '../config';
+import { CONFIG } from '@/domain/config';
 
 const INFLATION_API_TIMEOUT_MS = 5000;
 

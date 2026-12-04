@@ -4,9 +4,9 @@ import { aggregateArreteesParAnneeFromPeriodeLabels } from '../domain/arretees/a
 import type { ExportDocumentsPayload } from '../domain/pdf/exportDocumentsPayload';
 import {
   buildMiseEnDemeureWordHtml,
-  downloadWordDocument,
   type MiseEnDemeureLetterInfos,
 } from '../domain/word/miseEnDemeureLetter';
+import { downloadWordDocument } from '@/infra/browser';
 
 function mapToLetterInfos(data: ExportDocumentsPayload): MiseEnDemeureLetterInfos {
   const out: MiseEnDemeureLetterInfos = {};

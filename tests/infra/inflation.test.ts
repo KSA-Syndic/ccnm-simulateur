@@ -3,7 +3,7 @@ import {
   fetchInflationSeries,
   parseEurostatHicpInflation,
   parseWorldBankInflationResponse,
-} from '@/domain/evolution/inflationFetch';
+} from '@/infra/inflation';
 import { CONFIG } from '@/domain/config';
 
 function eurostatJsonMinimal(): unknown {

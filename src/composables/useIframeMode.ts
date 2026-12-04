@@ -1,5 +1,6 @@
 import { ref } from 'vue';
-import { extractURLParams, type URLParamsResult } from '../domain/utils/url-params';
+import type { URLParamsResult } from '@/domain/utils/url-params';
+import { readURLParams } from '@/infra/browser';
 
 const isIframe = ref(false);
 
@@ -25,6 +26,6 @@ function applyUrlParamsToDocument(params: URLParamsResult): void {
 
 /** Read `iframe` / `bgcolor` from the URL and apply `body.iframe-mode` + background. Call once from `App.vue` setup (runs during mount, before paint). */
 export function useIframeMode() {
-  applyUrlParamsToDocument(extractURLParams());
+  applyUrlParamsToDocument(readURLParams());
   return { isIframe };
 }
