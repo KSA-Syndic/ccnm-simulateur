@@ -209,17 +209,6 @@ body.iframe-mode .simulator-container.iframe-container {
   display: block;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .step-content {
   padding: 30px;
 }
@@ -325,12 +314,6 @@ body.iframe-mode .simulator-container.iframe-container {
 .classification-result-mini.vertical {
   flex-direction: column;
   gap: 10px;
-}
-
-.classification-result-mini.compact {
-  padding: 10px;
-  margin-bottom: 0;
-  background: transparent;
 }
 
 .classification-badge.large {
@@ -475,13 +458,6 @@ body.iframe-mode .simulator-container.iframe-container {
   overflow: hidden;
 }
 
-.sub-field.hidden {
-  opacity: 0;
-  max-height: 0;
-  margin: 0;
-  padding: 0;
-}
-
 .sub-field:not(.hidden) {
   opacity: 1;
   max-height: 200px;
@@ -512,15 +488,6 @@ body.iframe-mode .simulator-container.iframe-container {
 /* Animation pour les groupes qui apparaissent */
 .form-group {
   transition: opacity 0.3s ease;
-}
-
-.form-group.hidden {
-  opacity: 0;
-  pointer-events: none;
-  max-height: 0;
-  overflow: hidden;
-  margin: 0;
-  padding: 0;
 }
 
 /* Actions des étapes */
@@ -929,19 +896,6 @@ body.iframe-mode .simulator-container.iframe-container {
   font-size: 1rem;
 }
 
-.floating-info-icon {
-  cursor: help;
-  color: var(--color-link);
-  display: inline-flex;
-  align-items: center;
-  opacity: 0.7;
-  transition: opacity 0.2s;
-}
-
-.floating-info-icon:hover {
-  opacity: 1;
-}
-
 .floating-input {
   margin-bottom: 8px;
 }
@@ -1017,62 +971,6 @@ body.iframe-mode .simulator-container.iframe-container {
   font-size: 0.85rem;
   margin: 6px 0 0;
   line-height: 1.4;
-}
-
-/* Modal pour saisie salaire */
-
-.modal {
-  background: white;
-  padding: var(--modal-padding, 1.5rem);
-  max-width: 550px;
-  width: 90%;
-  max-height: 90vh;
-  overflow-y: auto;
-  border: var(--modal-border-width) solid var(--modal-border-color);
-  border-radius: var(--modal-radius);
-  box-shadow: var(--modal-shadow);
-  transform: translateY(10px);
-  opacity: 0;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.modal h3 {
-  margin-top: 0;
-  margin-bottom: 20px;
-  color: var(--body-font-color);
-}
-
-.modal .form-group {
-  margin-bottom: 20px;
-}
-
-.modal .form-group label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 500;
-}
-
-/* Instructions juridiques interactives */
-.legal-instructions {
-  margin: 30px 0;
-  border: 1px solid var(--gray-200);
-  border-radius: var(--border-radius);
-}
-
-.legal-instructions summary {
-  padding: 15px;
-  cursor: pointer;
-  font-weight: 600;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
-  user-select: none;
-}
-
-.legal-instructions[open] summary {
-  border-radius: var(--border-radius) var(--border-radius) 0 0;
-  border-bottom: 1px solid var(--gray-200);
 }
 
 .legal-step {
@@ -1170,17 +1068,6 @@ body.iframe-mode .simulator-container.iframe-container {
   display: block;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateX(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 .carousel-slide .legal-step {
   margin: 0;
 }
@@ -1202,11 +1089,6 @@ body.iframe-mode .simulator-container.iframe-container {
   .curve-chart-wrapper {
     height: 300px;
     padding: 6px 4px;
-  }
-
-  .modal {
-    padding: 20px;
-    width: 95%;
   }
 
   #step-4 .step-content {
@@ -1690,10 +1572,6 @@ body.iframe-mode .simulator-container.iframe-container {
   left: 1.25rem;
   border: 8px solid transparent;
   border-top-color: var(--color-primary);
-}
-
-#age-input-wrapper.hidden {
-  display: none;
 }
 
 /* ============================================
@@ -2200,13 +2078,6 @@ body.iframe-mode .simulator-container.iframe-container {
   border-left: 4px solid var(--color-success);
 }
 
-/* ============================================
-   UTILITAIRES
-   ============================================ */
-.hidden {
-  display: none !important;
-}
-
 /* Footer */
 .simulator-footer {
   padding: 20px 24px;
@@ -2437,34 +2308,6 @@ body.iframe-mode .simulator-container.iframe-container {
     gap: 4px 6px;
   }
 }
-
-/* ============================================
-   Conditions de travail (Non-Cadres)
-   ============================================ */
-
-.conditions-travail {
-  border: 1px solid var(--gray-300);
-  border-radius: var(--border-radius);
-  padding: 15px 20px;
-  margin-top: 20px;
-  background: var(--gray-100);
-}
-
-.conditions-travail legend {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--gray-500);
-  padding: 0 8px;
-}
-
-.conditions-travail .form-group {
-  margin-bottom: 12px;
-}
-
-.conditions-travail .form-group:last-child {
-  margin-bottom: 0;
-}
-
 /* Sous-accordéon dans « Conditions de travail » — summary aligné sur .conditions-details */
 .conditions-details .conditions-autres-modalites {
   margin: 12px -15px 0;
@@ -2657,33 +2500,4 @@ body.iframe-mode .simulator-container.iframe-container {
     width: 50px;
     padding: 3px 5px;
   }
-
-  .toast {
-    right: 10px;
-    left: 10px;
-    max-width: none;
-    bottom: 10px;
-  }
-}
-
-/* ============================================
-   TOAST NOTIFICATIONS
-   ============================================ */
-.toast {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  padding: 12px 18px;
-  background: white;
-  border-radius: 0;
-  box-shadow: none;
-  font-size: 0.9rem;
-  z-index: 10000;
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.3s ease,
-    transform 0.3s ease;
-  max-width: 400px;
-  border-left: 4px solid var(--gray-400);
 }
