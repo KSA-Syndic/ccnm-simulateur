@@ -8,7 +8,11 @@ import { storeToRefs } from 'pinia';
 import { useRemunerationStore } from '@/stores/remuneration';
 import { LEGAL_DISCLAIMER_RESULT, WIZARD_LABELS } from '../../domain/ui/labels';
 import { buildResultHintBlocks } from '../../domain/hints/engine';
-import { resolveWizardRemunerationElements } from '../../domain/remuneration/compute';
+import {
+  resolveWizardRemunerationElements,
+  type WizardRemunerationResolved,
+} from '../../domain/remuneration/compute';
+import { useWizardStore } from '../../stores/wizard';
 import ResultDetails from '../results/ResultDetails.vue';
 import HintDisplay from '../results/HintDisplay.vue';
 import EvolutionChart from '../inflation/EvolutionChart.vue';
@@ -16,6 +20,7 @@ import AccordOptionsPanel from '../agreement-options/AccordOptionsPanel.vue';
 
 const disclaimerResult = LEGAL_DISCLAIMER_RESULT;
 
+const wizard = useWizardStore();
 const agreement = useAgreementStore();
 const situation = useSituationStore();
 const ui = useUiStore();
@@ -30,8 +35,17 @@ function onRecommencer() {
   goToStep(1);
 }
 
-/** Calcul unique de l'étape : détail affiché et hints. */
-const resolved = computed(() => resolveWizardRemunerationElements(wizardInput.value));
+/**
+ * Calcul unique de l'étape (détail affiché et hints), refait seulement quand l'étape est
+ * visible : les étapes restent montées, une frappe aux étapes 1 et 2 ne relance pas le moteur.
+ */
+let dernierCalcul: WizardRemunerationResolved | null = null;
+const resolved = computed(() => {
+  if (wizard.currentStep === 3 || !dernierCalcul) {
+    dernierCalcul = resolveWizardRemunerationElements(wizardInput.value);
+  }
+  return dernierCalcul;
+});
 
 const hintBlocks = computed(() => {
   const r = resolved.value;

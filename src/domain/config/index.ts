@@ -560,6 +560,8 @@ export const CONSTANTS = {
   /** Entrée en vigueur de la CCNM : 1er janvier 2024 à minuit, heure locale. */
   DATE_CCNM_EFFET: new Date(2024, 0, 1),
   AGE_RETRAITE: 64,
+  /** Ancienneté maximale saisissable (années). */
+  ANCIENNETE_MAX: 50,
   /** Prescription des salaires (Code du travail L. 3245-1). */
   PRESCRIPTION_ANNEES: 3,
 } as const;

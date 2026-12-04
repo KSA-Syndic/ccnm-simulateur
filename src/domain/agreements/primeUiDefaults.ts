@@ -2,6 +2,16 @@ import { CONFIG } from '../config';
 import type { Agreement, PrimeDef } from './agreement';
 import { getPrimes, resolvePrimeSemanticId } from './agreement';
 
+/** Primes horaires et majorations de l'accord, avec champ « heures / mois ». */
+export function getPrimesHoraires(agreement: Agreement | null | undefined): PrimeDef[] {
+  return getPrimes(agreement).filter(
+    (p) =>
+      (p.valueType === 'horaire' || p.valueType === 'majorationHoraire') &&
+      p.stateKeyHeures &&
+      p.stateKeyActif,
+  );
+}
+
 /** Heures par défaut affichées / injectées à l’activation d’une modalité horaire. */
 export function resolvePrimeDefaultHours(prime: PrimeDef): number {
   if (prime.autoHeures === true) {

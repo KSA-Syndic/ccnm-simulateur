@@ -110,32 +110,4 @@ describe('StepSituation', () => {
     expect(wNc.find('#point-territorial').exists()).toBe(false);
     wNc.unmount();
   });
-
-  it('cadre en forfait jours : réinitialise heures sup (watcher forfait/cadre)', () => {
-    const pinia = createFreshPinia();
-    useWizardStore(pinia).$patch({ groupe: 'F', classe: 11, currentStep: 2, maxStepReached: 2 });
-    useSituationStore(pinia).$patch({
-      forfait: 'jours',
-      travailHeuresSup: true,
-      heuresSup: 12,
-    });
-
-    const w = mount(StepSituation, { global: { plugins: [pinia] }, attachTo: document.body });
-
-    const s = useSituationStore(pinia);
-    expect(s.travailHeuresSup).toBe(false);
-    expect(s.heuresSup).toBe(0);
-    w.unmount();
-  });
-
-  it('non-cadre : force le forfait à 35h si valeur résiduelle hors 35h', () => {
-    const pinia = createFreshPinia();
-    useWizardStore(pinia).$patch({ groupe: 'A', classe: 2, currentStep: 2, maxStepReached: 2 });
-    useSituationStore(pinia).$patch({ forfait: 'jours' });
-
-    const w = mount(StepSituation, { global: { plugins: [pinia] }, attachTo: document.body });
-
-    expect(useSituationStore(pinia).forfait).toBe('35h');
-    w.unmount();
-  });
 });

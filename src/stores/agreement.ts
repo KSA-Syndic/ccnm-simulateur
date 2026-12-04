@@ -1,7 +1,13 @@
 import { defineStore } from 'pinia';
 import { readURLParams } from '@/infra/browser';
 import { getAgreement, resolveActiveAgreement } from '../domain/agreements/registry';
-import { getNbMoisImpose } from '../domain/agreements/agreement';
+import { getNbMoisImpose, type PrimeDef } from '../domain/agreements/agreement';
+import {
+  getPrimesHoraires,
+  seedAgreementPrimeUiDefaults,
+  withDefaultActivePrimes,
+} from '../domain/agreements/primeUiDefaults';
+import { useSituationStore } from './situation';
 
 export const useAgreementStore = defineStore('agreement', {
   state: () => ({
@@ -35,6 +41,24 @@ export const useAgreementStore = defineStore('agreement', {
       if (this.activeAccordId === loaded.id) return;
       this.activeAccordId = loaded.id;
       this.accordActif = true;
+    },
+    /** Heures et taux préremplis d'une prime horaire, sans écraser une saisie. */
+    seedPrime(prime: PrimeDef): void {
+      const situation = useSituationStore();
+      const next = seedAgreementPrimeUiDefaults(prime, {
+        agreementInputs: this.inputs,
+        nationalPrimeOverrides: situation.nationalPrimeOverrides,
+      });
+      this.inputs = next.agreementInputs;
+      situation.nationalPrimeOverrides = next.nationalPrimeOverrides;
+    },
+    /** À l'application d'un accord : primes cochées par défaut, heures et taux préremplis. */
+    applyDefaults(): void {
+      const doc = this.activeAgreement;
+      if (!doc) return;
+      const inputs = withDefaultActivePrimes(doc, this.inputs);
+      if (inputs) this.inputs = inputs;
+      getPrimesHoraires(doc).forEach((p) => this.seedPrime(p));
     },
   },
   persist: {

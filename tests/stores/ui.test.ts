@@ -31,7 +31,7 @@ describe('useUiStore', () => {
     setActivePinia(undefined);
   });
 
-  it('resetAll réinitialise les stores enregistrés et vide sessionStorage', () => {
+  it('resetAll réinitialise les stores sans toucher aux données des autres pages', () => {
     const pinia = createFreshPinia();
     sessionStorage.setItem('dummy', 'x');
     setActivePinia(pinia);
@@ -59,7 +59,7 @@ describe('useUiStore', () => {
     expect(arretees.dateEmbauche).toBe('');
     expect(arretees.surSMHSeul).toBe(true);
     expect(ui.nbMois).toBe(12);
-    expect(sessionStorage.length).toBe(0);
+    expect(sessionStorage.getItem('dummy')).toBe('x');
 
     setActivePinia(undefined);
   });

@@ -14,7 +14,10 @@ onErrorCaptured((err: Error) => {
 function handleReset() {
   hasError.value = false;
   errorMessage.value = '';
-  sessionStorage.clear();
+  // Saisies enregistrées par le simulateur (une par store) : la page repart d'un état vierge.
+  for (const store of ['wizard', 'situation', 'agreement', 'arretees-v2', 'ui']) {
+    sessionStorage.removeItem(store);
+  }
   window.location.reload();
 }
 </script>

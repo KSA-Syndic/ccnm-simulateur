@@ -2,9 +2,10 @@
 import { useWizardStore } from '../../stores/wizard';
 import { useSituationStore } from '../../stores/situation';
 import { useWizardNavigation } from '../../composables/useWizardNavigation';
-import { CONFIG } from '../../domain/config';
+import { CONFIG, CONSTANTS } from '../../domain/config';
 import { formatFrDecimalFixed, formatMoney } from '../../domain/utils/format';
 import { isCadre } from '../../domain/classification/engine';
+import { experienceProMinimale } from '../../domain/situation/regles';
 import {
   getBaremeDebutantTranche,
   getSmhForClasse,
@@ -43,20 +44,9 @@ const statutLabel = computed(() => {
 });
 
 /** Ancienneté en années entières positives : plancher de l'expérience professionnelle. */
-const ancienneteEntiere = computed(() =>
-  Math.max(0, Math.floor(Number(situation.anciennete) || 0)),
-);
+const ancienneteEntiere = computed(() => experienceProMinimale(situation.anciennete));
 
 const minExperiencePro = computed(() => (showCadreDebutant.value ? ancienneteEntiere.value : 0));
-
-watch(
-  () => situation.anciennete,
-  () => {
-    if (showCadreDebutant.value && situation.experiencePro < ancienneteEntiere.value) {
-      situation.experiencePro = ancienneteEntiere.value;
-    }
-  },
-);
 
 function onExperienceProBlur() {
   if (situation.experiencePro < ancienneteEntiere.value) {
@@ -115,25 +105,6 @@ const territoireOptions: SearchSelectOption[] = [
 ];
 const saisieLibrePoint = computed(() => situation.territoireId === TERRITOIRE_SAISIE_LIBRE);
 
-watch(
-  [() => situation.forfait, () => isCadre(wizard.classe)],
-  () => {
-    const cadre = isCadre(wizard.classe);
-    const cadreForfaitJours = cadre && situation.forfait === 'jours';
-    if (cadreForfaitJours) {
-      situation.travailHeuresSup = false;
-      situation.heuresSup = 0;
-    } else {
-      situation.travailJoursSupForfait = false;
-      situation.joursSupForfait = 0;
-    }
-    if (!cadre && situation.forfait !== '35h') {
-      situation.forfait = '35h';
-    }
-  },
-  { flush: 'sync', immediate: true },
-);
-
 const experienceProTooltip = computed(() => {
   const t = WIZARD_TOOLTIPS.experiencePro;
   const seuil = CONFIG.BAREME_DEBUTANTS_SEUIL_EXP_PRO;
@@ -149,14 +120,8 @@ function onExperienceProBlockedByMin() {
   dispatchAppToast(WIZARD_TOASTS.experienceProMinAnciennete, 'info');
 }
 
-const ANCIENNETE_MAX = 50;
-
 function onAncienneteBlockedByMax() {
-  dispatchAppToast(wizardToastAncienneteMax(ANCIENNETE_MAX), 'info');
-}
-
-function validate() {
-  nextStep();
+  dispatchAppToast(wizardToastAncienneteMax(CONSTANTS.ANCIENNETE_MAX), 'info');
 }
 </script>
 
@@ -191,7 +156,7 @@ function validate() {
             v-model="situation.anciennete"
             mode="integer"
             :min="0"
-            :max="ANCIENNETE_MAX"
+            :max="CONSTANTS.ANCIENNETE_MAX"
             @blocked-by-max="onAncienneteBlockedByMax"
           />
         </div>
@@ -263,7 +228,7 @@ function validate() {
         <button type="button" class="book-btn btn-secondary" @click="prevStep">
           <span class="btn-icon btn-icon-left">‹</span> Retour
         </button>
-        <button type="button" class="book-btn btn-primary" @click="validate">
+        <button type="button" class="book-btn btn-primary" @click="nextStep">
           Calculer <span class="btn-icon btn-icon-right">›</span>
         </button>
       </div>

@@ -8,6 +8,7 @@ import {
   type Agreement,
   type PrimeDef,
 } from '../agreements/agreement';
+import { getPrimesHoraires } from '../agreements/primeUiDefaults';
 import { resolvePrimeDefaultHours, resolvePrimeOfficialValue } from '../agreements/primeUiDefaults';
 import { nationalPrimeOverrideValue } from '../convention/nationalModalityState';
 
@@ -185,13 +186,7 @@ export function buildAccordSummaryTooltip(
 
   const overrides = options?.nationalPrimeOverrides ?? {};
 
-  const primesListed = getPrimes(doc).filter(
-    (p) =>
-      (p.valueType === 'horaire' || p.valueType === 'majorationHoraire') &&
-      p.stateKeyHeures &&
-      p.stateKeyActif,
-  );
-  for (const p of primesListed) {
+  for (const p of getPrimesHoraires(doc)) {
     const actif = p.stateKeyActif ? Boolean(inputs[p.stateKeyActif]) : false;
     let detail = actif ? 'activée' : 'désactivée';
     if (actif) {

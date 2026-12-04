@@ -1,4 +1,4 @@
-import { defineStore, getActivePinia } from 'pinia';
+import { defineStore } from 'pinia';
 import { resetAnalyticsSession } from '@/infra/analytics';
 import { useAgreementStore } from './agreement';
 import { useArreteesStore } from './arretees';
@@ -19,19 +19,17 @@ export const useUiStore = defineStore('ui', {
     },
   },
   actions: {
+    /** « Recommencer » : toutes les saisies remises à zéro, accord de l'URL rechargé. */
     resetAll() {
       resetAnalyticsSession();
-      const pinia = getActivePinia();
-      if (pinia) {
-        useWizardStore(pinia).$reset();
-        useSituationStore(pinia).$reset();
-        useAgreementStore(pinia).$reset();
-        useArreteesStore(pinia).$reset();
-        useAgreementStore(pinia).bootstrapFromUrl();
-      }
+      useWizardStore().$reset();
+      useSituationStore().$reset();
+      useArreteesStore().$reset();
+      const agreement = useAgreementStore();
+      agreement.$reset();
+      agreement.bootstrapFromUrl();
       this.nbMois = 12;
       this.wizardSessionKey += 1;
-      sessionStorage.clear();
     },
   },
   persist: {

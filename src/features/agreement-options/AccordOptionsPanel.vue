@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { watch, computed } from 'vue';
+import { computed } from 'vue';
 import { useAgreementStore } from '../../stores/agreement';
 import { useSituationStore } from '../../stores/situation';
 import { CONFIG } from '../../domain/config';
 import { AppTooltip } from '../../components/ui';
 import { buildAccordSummaryTooltip } from '../../domain/tooltip/builders';
-import { withDefaultActivePrimes } from '../../domain/agreements/primeUiDefaults';
 import AccordBadge from './AccordBadge.vue';
 
 const agreement = useAgreementStore();
@@ -20,15 +19,6 @@ const accordTooltipHtml = computed(() => {
     nationalPrimeOverrides: situation.nationalPrimeOverrides,
   });
 });
-
-function ensureDefaultActivePrimes() {
-  const doc = agreement.activeAgreement;
-  if (!doc) return;
-  const next = withDefaultActivePrimes(doc, agreement.inputs);
-  if (next) agreement.inputs = next;
-}
-
-watch(() => agreement.activeAgreement, ensureDefaultActivePrimes, { immediate: true });
 </script>
 
 <template>

@@ -3,6 +3,8 @@ import { defineAsyncComponent, onMounted, watch } from 'vue';
 import { storeToRefs } from 'pinia';
 import { useWizardStore } from '../stores/wizard';
 import { useUiStore } from '../stores/ui';
+import { useAgreementStore } from '../stores/agreement';
+import { useSituationRules } from '../composables/useSituationRules';
 import { setupUmamiAnalytics, trackResultatSalaireOnce } from '../infra/analytics';
 import SimulatorLayout from './SimulatorLayout.vue';
 import StepClassification from '../features/wizard/StepClassification.vue';
@@ -24,6 +26,18 @@ const { wizardSessionKey } = storeToRefs(ui);
 onMounted(() => {
   setupUmamiAnalytics();
 });
+
+useSituationRules();
+
+/** Accord appliqué (ou session recommencée) : valeurs par défaut de ses primes. */
+const agreement = useAgreementStore();
+watch(
+  () => [agreement.activeAgreement, wizardSessionKey.value],
+  () => agreement.applyDefaults(),
+  {
+    immediate: true,
+  },
+);
 
 watch(
   currentStep,

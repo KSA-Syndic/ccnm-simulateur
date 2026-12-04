@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue';
+import { computed } from 'vue';
 import { useAgreementStore } from '../../stores/agreement';
 import { useSituationStore } from '../../stores/situation';
 import { resolvePrimeSemanticId, type PrimeDef } from '../../domain/agreements/agreement';
@@ -8,9 +8,9 @@ import AccordBadge from './AccordBadge.vue';
 import { CONFIG } from '../../domain/config';
 import { buildPrimeConditionTooltip } from '../../domain/tooltip/builders';
 import {
+  getPrimesHoraires,
   resolvePrimeDefaultHours,
   resolvePrimeOfficialValue,
-  seedAgreementPrimeUiDefaults,
   shouldShowPrimeHoursField,
   shouldShowPrimeOfficialValueField,
 } from '../../domain/agreements/primeUiDefaults';
@@ -24,16 +24,7 @@ const conventionLabel = computed(() => CONFIG.TOOLTIP_TEXTS.origins.ccnm);
 
 const doc = computed(() => agreementStore.activeAgreement);
 
-const hourlyPrimes = computed(() => {
-  const primes = doc.value?.primes;
-  if (!primes?.length) return [];
-  return primes.filter(
-    (p) =>
-      (p.valueType === 'horaire' || p.valueType === 'majorationHoraire') &&
-      p.stateKeyHeures &&
-      p.stateKeyActif,
-  );
-});
+const hourlyPrimes = computed(() => getPrimesHoraires(doc.value));
 
 function hoursKey(p: PrimeDef): string {
   return p.stateKeyHeures ?? '';
@@ -75,36 +66,11 @@ function setOfficialRate(p: PrimeDef, v: number) {
   };
 }
 
-function applySeedForPrime(p: PrimeDef) {
-  const next = seedAgreementPrimeUiDefaults(p, {
-    agreementInputs: agreementStore.inputs,
-    nationalPrimeOverrides: situationStore.nationalPrimeOverrides,
-  });
-  agreementStore.inputs = next.agreementInputs;
-  situationStore.nationalPrimeOverrides = next.nationalPrimeOverrides;
-}
-
-function seedAllVisiblePrimes() {
-  if (!doc.value || !agreementStore.accordActif) return;
-  for (const p of hourlyPrimes.value) {
-    applySeedForPrime(p);
-  }
-}
-
-watch(
-  () =>
-    [agreementStore.accordActif, agreementStore.activeAccordId, hourlyPrimes.value.length] as const,
-  () => {
-    seedAllVisiblePrimes();
-  },
-  { immediate: true },
-);
-
 function setActif(p: PrimeDef, on: boolean) {
   const k = p.stateKeyActif;
   if (!k) return;
   agreementStore.inputs = { ...agreementStore.inputs, [k]: on };
-  if (on) applySeedForPrime(p);
+  if (on) agreementStore.seedPrime(p);
 }
 
 function isActif(p: PrimeDef): boolean {
