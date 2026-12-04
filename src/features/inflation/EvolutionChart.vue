@@ -56,7 +56,14 @@ function resolvedYears(): number {
   return Number.parseInt(projectionYears.value, 10) || 10;
 }
 
-async function renderChart() {
+/** Rendus mis en file : deux mises à jour proches ne dessinent jamais en même temps sur le canevas. */
+let renduEnCours: Promise<void> = Promise.resolve();
+function renderChart(): Promise<void> {
+  renduEnCours = renduEnCours.then(dessiner, dessiner);
+  return renduEnCours;
+}
+
+async function dessiner() {
   const years = resolvedYears();
   const input = wizardInput.value;
   const aug = Number(augmentationAnnuelle.value) || 0;
@@ -82,57 +89,51 @@ async function renderChart() {
     avgInflationPct: avgInfl,
   });
 
+  const pointRadius = years > 20 ? 2 : 4;
+  const data = {
+    labels,
+    datasets: [
+      {
+        label: salaryLabel,
+        data: salaryLine.map((p) => p.salary),
+        borderColor: '#2563eb',
+        backgroundColor: 'rgba(37, 99, 235, 0.15)',
+        fill: true,
+        tension: 0.3,
+        borderWidth: 2,
+        pointRadius,
+        pointHoverRadius: 6,
+      },
+      {
+        label: inflationLabel,
+        data: inflLine.map((p) => p.salary),
+        borderColor: '#dc2626',
+        backgroundColor: 'rgba(220, 38, 38, 0.1)',
+        fill: true,
+        tension: 0.3,
+        borderWidth: 2,
+        pointRadius,
+        pointHoverRadius: 6,
+      },
+    ],
+  };
+
   await nextTick();
   if (!canvasRef.value) return;
-
   if (chartInstance) {
-    chartInstance.destroy();
-    chartInstance = null;
+    chartInstance.data = data;
+    chartInstance.update();
+    return;
   }
-
   chartInstance = await createChart(canvasRef.value, {
     type: 'line',
-    data: {
-      labels,
-      datasets: [
-        {
-          label: salaryLabel,
-          data: salaryLine.map((p) => p.salary),
-          borderColor: '#2563eb',
-          backgroundColor: 'rgba(37, 99, 235, 0.15)',
-          fill: true,
-          tension: 0.3,
-          borderWidth: 2,
-          pointRadius: years > 20 ? 2 : 4,
-          pointHoverRadius: 6,
-        },
-        {
-          label: inflationLabel,
-          data: inflLine.map((p) => p.salary),
-          borderColor: '#dc2626',
-          backgroundColor: 'rgba(220, 38, 38, 0.1)',
-          fill: true,
-          tension: 0.3,
-          borderWidth: 2,
-          pointRadius: years > 20 ? 2 : 4,
-          pointHoverRadius: 6,
-        },
-      ],
-    },
+    data,
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      plugins: {
-        legend: { display: true },
-      },
+      plugins: { legend: { display: true } },
       scales: {
-        y: {
-          ticks: {
-            callback(val) {
-              return formatMoney(Number(val));
-            },
-          },
-        },
+        y: { ticks: { callback: (val) => formatMoney(Number(val)) } },
       },
     },
   });
