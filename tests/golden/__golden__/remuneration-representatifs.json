@@ -1,0 +1,2898 @@
+{
+  "profil:A1-smh": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1831.67,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1690.77,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Prime d'ancienneté de branche à partir de 3 ans (CCNM). Avec un accord d'entreprise, une prime d'ancienneté d'entreprise peut aussi compter pour la comparaison au SMH une fois le seuil atteint."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 21980,
+        "total": 21980
+      },
+      {
+        "year": 2027,
+        "salary": 22420,
+        "total": 21980
+      },
+      {
+        "year": 2028,
+        "salary": 22868,
+        "total": 21980
+      },
+      {
+        "year": 2029,
+        "salary": 23652,
+        "total": 22287.98
+      },
+      {
+        "year": 2030,
+        "salary": 24236,
+        "total": 22390.64
+      },
+      {
+        "year": 2031,
+        "salary": 24834,
+        "total": 22493.3
+      }
+    ]
+  },
+  "profil:A2-kuhn-majoration-nuit-poste": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": "kuhn",
+    "nbMoisImpose": 13,
+    "details": [
+      {
+        "semanticId": "majorationNuitPosteMatin",
+        "label": "Majoration heures de nuit (poste matin/AM)",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 173.91,
+        "inclusDansSMH": false,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Taux horaire de base : 12,08 €<br>• Montant mensuel estimé : 14,50 €<br>• Montant annuel affiché : 173,91 €<br>Heures : 8 h / mois.<br>Majoration : 15 %.<br>Calcul : heures × taux horaire × majoration, annualisé."
+      }
+    ],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 22153.91,
+      "totalMonthly": 1846.16,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 173.91,
+          "items": ["Majoration heures de nuit (poste matin/AM) = 173.91"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 22153.91,
+      "totalMonthly": 1704.15,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 173.91,
+          "items": ["Majoration heures de nuit (poste matin/AM) = 173.91"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": ["Majoration heures de nuit (poste matin/AM)"]
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "success",
+        "html": "\n                <strong>🏢 Accord Kuhn appliqué</strong><br>\n                Éléments : Majoration heures de nuit.<br>\n                <small>Accord d'entreprise censé améliorer la convention : prime d'ancienneté dès 2 ans (au lieu de 3), prime vacances, prime équipe, 13e mois et majorations (nuit, dimanche).</small>\n            "
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base.</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Majoration heures de nuit (poste matin/AM).</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 22154,
+        "total": 22153.91
+      },
+      {
+        "year": 2027,
+        "salary": 22597,
+        "total": 22153.91
+      },
+      {
+        "year": 2028,
+        "salary": 23049,
+        "total": 22153.91
+      },
+      {
+        "year": 2029,
+        "salary": 23510,
+        "total": 22153.91
+      },
+      {
+        "year": 2030,
+        "salary": 23980,
+        "total": 22153.91
+      },
+      {
+        "year": 2031,
+        "salary": 24460,
+        "total": 22153.91
+      }
+    ]
+  },
+  "profil:A2-kuhn-prime-equipe": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": "kuhn",
+    "nbMoisImpose": 13,
+    "details": [
+      {
+        "semanticId": "primeEquipe",
+        "label": "Prime d'équipe",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 1565.24,
+        "inclusDansSMH": false,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Montant unitaire : 0,86 €<br>• Montant annuel affiché : 1 565,24 €<br>Quantité : 151,67 h / mois (référence retenue pour le calcul).<br>Horaire avec pause 20 min, durée effective ≥ 6 h/poste, horaire collectif posté (équipes successives). Base de calcul : 151,67 h/mois (35 h/semaine)."
+      }
+    ],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 23545.24,
+      "totalMonthly": 1962.11,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1565.24,
+          "items": ["Prime d'équipe = 1565.24"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 23545.24,
+      "totalMonthly": 1811.18,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1565.24,
+          "items": ["Prime d'équipe = 1565.24"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": ["Prime d'équipe"]
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "success",
+        "html": "\n                <strong>🏢 Accord Kuhn appliqué</strong><br>\n                Éléments : Prime d'équipe.<br>\n                <small>Accord d'entreprise censé améliorer la convention : prime d'ancienneté dès 2 ans (au lieu de 3), prime vacances, prime équipe, 13e mois et majorations (nuit, dimanche).</small>\n            "
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base.</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Prime d'équipe.</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 23545,
+        "total": 23545.24
+      },
+      {
+        "year": 2027,
+        "salary": 24016,
+        "total": 23545.24
+      },
+      {
+        "year": 2028,
+        "salary": 24496,
+        "total": 23545.24
+      },
+      {
+        "year": 2029,
+        "salary": 24986,
+        "total": 23545.24
+      },
+      {
+        "year": 2030,
+        "salary": 25486,
+        "total": 23545.24
+      },
+      {
+        "year": 2031,
+        "salary": 25996,
+        "total": 23545.24
+      }
+    ]
+  },
+  "profil:C5-10ans-prime": {
+    "active": {
+      "groupe": "C",
+      "classe": 5
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 24510,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [
+      {
+        "semanticId": "primeAnciennete",
+        "label": "Prime d'ancienneté conventionnelle",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 1557.6,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)",
+        "conditionTexte": "Prime d'ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Point territorial retenu : 5,90 €<br>• Prime mensuelle estimée : 129,80 €<br>• Montant annuel affiché : 1 557,60 €<br>Ancienneté dans l&#39;entreprise : 10 ans (10 retenus pour le calcul, plafond 15 ans).<br>Coefficient barème classe 5 : 2,20.<br>Calcul : point territorial × coefficient × années retenues, puis × 12. Seuil conventionnel : 3 ans.<br>Base de calcul : Prime d&#39;ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)</span></div>"
+      }
+    ],
+    "agg12": {
+      "baseSMH": 24510,
+      "totalAnnual": 26067.6,
+      "totalMonthly": 2172.3,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1557.6,
+          "items": ["Prime d'ancienneté conventionnelle = 1557.6"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 24510,
+      "totalAnnual": 26067.6,
+      "totalMonthly": 2005.2,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1557.6,
+          "items": ["Prime d'ancienneté conventionnelle = 1557.6"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 24510,
+      "inclus": [],
+      "exclus": ["Prime d'ancienneté conventionnelle"]
+    },
+    "tauxHoraireBase": 13.4668,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Une prime d'ancienneté d'entreprise (accord) entre dans la comparaison au SMH ; la prime d'ancienneté de branche seule en est exclue. Les majorations et primes hors assiette s'ajoutent en plus."
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base.</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Prime d'ancienneté conventionnelle.</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 26068,
+        "total": 26067.6
+      },
+      {
+        "year": 2027,
+        "salary": 26748,
+        "total": 26223.37
+      },
+      {
+        "year": 2028,
+        "salary": 27445,
+        "total": 26379.13
+      },
+      {
+        "year": 2029,
+        "salary": 28159,
+        "total": 26534.89
+      },
+      {
+        "year": 2030,
+        "salary": 28891,
+        "total": 26690.65
+      },
+      {
+        "year": 2031,
+        "salary": 29641,
+        "total": 26846.41
+      }
+    ]
+  },
+  "profil:F11-cadre-forfait-jours": {
+    "active": {
+      "groupe": "F",
+      "classe": 11
+    },
+    "scenario": "cadre",
+    "baseSMH": 35200,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [
+      {
+        "semanticId": "forfaitJours",
+        "label": "Forfait Jours (+30%)",
+        "kind": "forfait",
+        "source": "convention",
+        "amount": 10560,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Assiette annuelle : 35 200,00 €<br>• Montant annuel affiché : 10 560,00 €<br>Majoration forfait jours : pourcentage appliqué au minimum conventionnel annuel (cadre).<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      }
+    ],
+    "agg12": {
+      "baseSMH": 35200,
+      "totalAnnual": 45760,
+      "totalMonthly": 3813.34,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Forfaits",
+          "subtotal": 10560,
+          "items": ["Forfait Jours (+30%) = 10560"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 35200,
+      "totalAnnual": 45760,
+      "totalMonthly": 3520,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Forfaits",
+          "subtotal": 10560,
+          "items": ["Forfait Jours (+30%) = 10560"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 45760,
+      "inclus": ["Forfait Jours (+30%)"],
+      "exclus": []
+    },
+    "tauxHoraireBase": 19.3403,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel."
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base, Forfait Jours (+30%).</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 45760,
+        "total": 45760
+      },
+      {
+        "year": 2027,
+        "salary": 46675,
+        "total": 45760
+      },
+      {
+        "year": 2028,
+        "salary": 47609,
+        "total": 45760
+      },
+      {
+        "year": 2029,
+        "salary": 48561,
+        "total": 45760
+      },
+      {
+        "year": 2030,
+        "salary": 49532,
+        "total": 45760
+      },
+      {
+        "year": 2031,
+        "salary": 50523,
+        "total": 45760
+      }
+    ]
+  },
+  "profil:I18-cadre": {
+    "active": {
+      "groupe": "I",
+      "classe": 18
+    },
+    "scenario": "cadre",
+    "baseSMH": 68450,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 68450,
+      "totalAnnual": 68450,
+      "totalMonthly": 5704.17,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 68450,
+      "totalAnnual": 68450,
+      "totalMonthly": 5265.39,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 68450,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 37.6091,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 68450,
+        "total": 68450
+      },
+      {
+        "year": 2027,
+        "salary": 69819,
+        "total": 68450
+      },
+      {
+        "year": 2028,
+        "salary": 71215,
+        "total": 68450
+      },
+      {
+        "year": 2029,
+        "salary": 72640,
+        "total": 68450
+      },
+      {
+        "year": 2030,
+        "salary": 74092,
+        "total": 68450
+      },
+      {
+        "year": 2031,
+        "salary": 75574,
+        "total": 68450
+      }
+    ]
+  },
+  "profil:F11-debutant-forfait-jours": {
+    "active": {
+      "groupe": "F",
+      "classe": 11
+    },
+    "scenario": "cadre-debutant",
+    "baseSMH": 32240,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [
+      {
+        "semanticId": "forfaitJours",
+        "label": "Forfait Jours (+30%)",
+        "kind": "forfait",
+        "source": "convention",
+        "amount": 9672,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Assiette annuelle : 32 240,00 €<br>• Montant annuel affiché : 9 672,00 €<br>Majoration forfait jours : pourcentage appliqué au minimum conventionnel annuel (cadre).<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      }
+    ],
+    "agg12": {
+      "baseSMH": 32240,
+      "totalAnnual": 41912,
+      "totalMonthly": 3492.67,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Forfaits",
+          "subtotal": 9672,
+          "items": ["Forfait Jours (+30%) = 9672"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 32240,
+      "totalAnnual": 41912,
+      "totalMonthly": 3224,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Forfaits",
+          "subtotal": 9672,
+          "items": ["Forfait Jours (+30%) = 9672"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 41912,
+      "inclus": ["Forfait Jours (+30%)"],
+      "exclus": []
+    },
+    "tauxHoraireBase": 17.7139,
+    "hints": [
+      {
+        "type": "warning",
+        "html": "\n                <strong>📋 Barème salariés débutants</strong><br>\n                Classe F11 avec moins de 6 ans d'expérience professionnelle.<br>\n                <small>SMH standard (35 200 €) applicable à partir de 6 ans d'expérience.</small>\n            "
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base, Forfait Jours (+30%).</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 41912,
+        "total": 41912
+      },
+      {
+        "year": 2027,
+        "salary": 42750,
+        "total": 41912
+      },
+      {
+        "year": 2028,
+        "salary": 47609,
+        "total": 45760
+      },
+      {
+        "year": 2029,
+        "salary": 48561,
+        "total": 45760
+      },
+      {
+        "year": 2030,
+        "salary": 49532,
+        "total": 45760
+      },
+      {
+        "year": 2031,
+        "salary": 50523,
+        "total": 45760
+      }
+    ]
+  },
+  "profil:density-01": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1831.67,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1690.77,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Prime d'ancienneté de branche à partir de 3 ans (CCNM). Avec un accord d'entreprise, une prime d'ancienneté d'entreprise peut aussi compter pour la comparaison au SMH une fois le seuil atteint."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 21980,
+        "total": 21980
+      },
+      {
+        "year": 2027,
+        "salary": 22420,
+        "total": 21980
+      },
+      {
+        "year": 2028,
+        "salary": 22868,
+        "total": 21980
+      },
+      {
+        "year": 2029,
+        "salary": 23652,
+        "total": 22287.98
+      },
+      {
+        "year": 2030,
+        "salary": 24236,
+        "total": 22390.64
+      },
+      {
+        "year": 2031,
+        "salary": 24834,
+        "total": 22493.3
+      }
+    ]
+  },
+  "profil:density-02": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1831.67,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1690.77,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Prime d'ancienneté de branche à partir de 3 ans (CCNM). Avec un accord d'entreprise, une prime d'ancienneté d'entreprise peut aussi compter pour la comparaison au SMH une fois le seuil atteint."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 21980,
+        "total": 21980
+      },
+      {
+        "year": 2027,
+        "salary": 22420,
+        "total": 21980
+      },
+      {
+        "year": 2028,
+        "salary": 22868,
+        "total": 21980
+      },
+      {
+        "year": 2029,
+        "salary": 23652,
+        "total": 22287.98
+      },
+      {
+        "year": 2030,
+        "salary": 24236,
+        "total": 22390.64
+      },
+      {
+        "year": 2031,
+        "salary": 24834,
+        "total": 22493.3
+      }
+    ]
+  },
+  "profil:density-03": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1831.67,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1690.77,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Prime d'ancienneté de branche à partir de 3 ans (CCNM). Avec un accord d'entreprise, une prime d'ancienneté d'entreprise peut aussi compter pour la comparaison au SMH une fois le seuil atteint."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 21980,
+        "total": 21980
+      },
+      {
+        "year": 2027,
+        "salary": 22420,
+        "total": 21980
+      },
+      {
+        "year": 2028,
+        "salary": 22868,
+        "total": 21980
+      },
+      {
+        "year": 2029,
+        "salary": 23652,
+        "total": 22287.98
+      },
+      {
+        "year": 2030,
+        "salary": 24236,
+        "total": 22390.64
+      },
+      {
+        "year": 2031,
+        "salary": 24834,
+        "total": 22493.3
+      }
+    ]
+  },
+  "profil:density-04": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1831.67,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1690.77,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Prime d'ancienneté de branche à partir de 3 ans (CCNM). Avec un accord d'entreprise, une prime d'ancienneté d'entreprise peut aussi compter pour la comparaison au SMH une fois le seuil atteint."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 21980,
+        "total": 21980
+      },
+      {
+        "year": 2027,
+        "salary": 22420,
+        "total": 21980
+      },
+      {
+        "year": 2028,
+        "salary": 22868,
+        "total": 21980
+      },
+      {
+        "year": 2029,
+        "salary": 23652,
+        "total": 22287.98
+      },
+      {
+        "year": 2030,
+        "salary": 24236,
+        "total": 22390.64
+      },
+      {
+        "year": 2031,
+        "salary": 24834,
+        "total": 22493.3
+      }
+    ]
+  },
+  "profil:density-05": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1831.67,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1690.77,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Prime d'ancienneté de branche à partir de 3 ans (CCNM). Avec un accord d'entreprise, une prime d'ancienneté d'entreprise peut aussi compter pour la comparaison au SMH une fois le seuil atteint."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 21980,
+        "total": 21980
+      },
+      {
+        "year": 2027,
+        "salary": 22420,
+        "total": 21980
+      },
+      {
+        "year": 2028,
+        "salary": 22868,
+        "total": 21980
+      },
+      {
+        "year": 2029,
+        "salary": 23652,
+        "total": 22287.98
+      },
+      {
+        "year": 2030,
+        "salary": 24236,
+        "total": 22390.64
+      },
+      {
+        "year": 2031,
+        "salary": 24834,
+        "total": 22493.3
+      }
+    ]
+  },
+  "profil:density-06": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1831.67,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1690.77,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Prime d'ancienneté de branche à partir de 3 ans (CCNM). Avec un accord d'entreprise, une prime d'ancienneté d'entreprise peut aussi compter pour la comparaison au SMH une fois le seuil atteint."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 21980,
+        "total": 21980
+      },
+      {
+        "year": 2027,
+        "salary": 22420,
+        "total": 21980
+      },
+      {
+        "year": 2028,
+        "salary": 22868,
+        "total": 21980
+      },
+      {
+        "year": 2029,
+        "salary": 23652,
+        "total": 22287.98
+      },
+      {
+        "year": 2030,
+        "salary": 24236,
+        "total": 22390.64
+      },
+      {
+        "year": 2031,
+        "salary": 24834,
+        "total": 22493.3
+      }
+    ]
+  },
+  "profil:density-07": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1831.67,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1690.77,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Prime d'ancienneté de branche à partir de 3 ans (CCNM). Avec un accord d'entreprise, une prime d'ancienneté d'entreprise peut aussi compter pour la comparaison au SMH une fois le seuil atteint."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 21980,
+        "total": 21980
+      },
+      {
+        "year": 2027,
+        "salary": 22420,
+        "total": 21980
+      },
+      {
+        "year": 2028,
+        "salary": 22868,
+        "total": 21980
+      },
+      {
+        "year": 2029,
+        "salary": 23652,
+        "total": 22287.98
+      },
+      {
+        "year": 2030,
+        "salary": 24236,
+        "total": 22390.64
+      },
+      {
+        "year": 2031,
+        "salary": 24834,
+        "total": 22493.3
+      }
+    ]
+  },
+  "rep:A1-defaut": {
+    "active": {
+      "groupe": "A",
+      "classe": 1
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 21980,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1831.67,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 21980,
+      "totalAnnual": 21980,
+      "totalMonthly": 1690.77,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 21980,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 12.0767,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Prime d'ancienneté de branche à partir de 3 ans (CCNM). Avec un accord d'entreprise, une prime d'ancienneté d'entreprise peut aussi compter pour la comparaison au SMH une fois le seuil atteint."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 21980,
+        "total": 21980
+      },
+      {
+        "year": 2027,
+        "salary": 22420,
+        "total": 21980
+      },
+      {
+        "year": 2028,
+        "salary": 22868,
+        "total": 21980
+      },
+      {
+        "year": 2029,
+        "salary": 23655,
+        "total": 22290.59
+      },
+      {
+        "year": 2030,
+        "salary": 24240,
+        "total": 22394.12
+      },
+      {
+        "year": 2031,
+        "salary": 24839,
+        "total": 22497.65
+      }
+    ]
+  },
+  "rep:C5-anc7-conditions": {
+    "active": {
+      "groupe": "C",
+      "classe": 5
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 24510,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [
+      {
+        "semanticId": "primeAnciennete",
+        "label": "Prime d'ancienneté conventionnelle",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 1099.57,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)",
+        "conditionTexte": "Prime d'ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Point territorial retenu : 5,95 €<br>• Prime mensuelle estimée : 91,64 €<br>• Montant annuel affiché : 1 099,57 €<br>Ancienneté dans l&#39;entreprise : 7 ans (7 retenus pour le calcul, plafond 15 ans).<br>Coefficient barème classe 5 : 2,20.<br>Calcul : point territorial × coefficient × années retenues, puis × 12. Seuil conventionnel : 3 ans.<br>Base de calcul : Prime d&#39;ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)</span></div>"
+      },
+      {
+        "semanticId": "majorationNuit",
+        "label": "Majoration de nuit conventionnelle",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 290.89,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM art. 140 (sujétion — hors assiette SMH)",
+        "conditionTexte": "+15% du taux horaire (heures mensuelles × base × taux, annualisées).",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 13,47 €<br>• Montant mensuel estimé : 24,25 €<br>• Montant annuel affiché : 290,89 €<br>Heures de nuit / mois : 12 h / mois.<br>Majoration nuit (15 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : +15% du taux horaire (heures mensuelles × base × taux, annualisées).<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM art. 140 (sujétion — hors assiette SMH)</span></div>"
+      },
+      {
+        "semanticId": "majorationDimanche",
+        "label": "Majoration du dimanche conventionnelle",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 1131.22,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM",
+        "conditionTexte": "+100% du taux horaire de base du minimum (SMH), comme les autres sujétions : heures mensuelles × base × taux, annualisées.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 13,47 €<br>• Montant mensuel estimé : 94,27 €<br>• Montant annuel affiché : 1 131,22 €<br>Heures le dimanche / mois : 7 h / mois.<br>Majoration dimanche (100 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : +100% du taux horaire de base du minimum (SMH), comme les autres sujétions : heures mensuelles × base × taux, annualisées.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM</span></div>"
+      },
+      {
+        "semanticId": "majorationHeuresSup25",
+        "label": "Majoration heures supplémentaires (+25%)",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 565.61,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM art. 140 (majorations HS — hors assiette SMH)",
+        "conditionTexte": "Majoration sur la 1re tranche d'heures supplémentaires (jusqu'à 34.67 h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 13,47 €<br>• Montant mensuel estimé : 47,14 €<br>• Montant annuel affiché : 565,61 €<br>Heures sup. à +25 % (jusqu&#39;à 34.67 h/mois) : 14 h / mois.<br>Majoration (+25 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : Majoration sur la 1re tranche d&#39;heures supplémentaires (jusqu&#39;à 34.67 h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM art. 140 (majorations HS — hors assiette SMH)</span></div>"
+      }
+    ],
+    "agg12": {
+      "baseSMH": 24510,
+      "totalAnnual": 27597.29,
+      "totalMonthly": 2299.78,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Majorations",
+          "subtotal": 1987.7200000000003,
+          "items": [
+            "Majoration de nuit conventionnelle = 290.89",
+            "Majoration du dimanche conventionnelle = 1131.22",
+            "Majoration heures supplémentaires (+25%) = 565.61"
+          ]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1099.57,
+          "items": ["Prime d'ancienneté conventionnelle = 1099.57"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 24510,
+      "totalAnnual": 27597.29,
+      "totalMonthly": 2122.87,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Majorations",
+          "subtotal": 1987.7200000000003,
+          "items": [
+            "Majoration de nuit conventionnelle = 290.89",
+            "Majoration du dimanche conventionnelle = 1131.22",
+            "Majoration heures supplémentaires (+25%) = 565.61"
+          ]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1099.57,
+          "items": ["Prime d'ancienneté conventionnelle = 1099.57"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 24510,
+      "inclus": [],
+      "exclus": [
+        "Prime d'ancienneté conventionnelle",
+        "Majoration de nuit conventionnelle",
+        "Majoration du dimanche conventionnelle",
+        "Majoration heures supplémentaires (+25%)"
+      ]
+    },
+    "tauxHoraireBase": 13.4668,
+    "hints": [
+      {
+        "type": "info",
+        "html": "\n                <strong>Majorations CCNM appliquées</strong><br>\n                Taux CCNM : nuit +15%, dimanche +100%.<br>\n                <small>Activez un accord d'entreprise pour les taux entreprise.</small>\n            "
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base.</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Prime d'ancienneté conventionnelle, Majoration de nuit conventionnelle, Majoration du dimanche conventionnelle, Majoration heures supplémentaires (+25%).</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 27597,
+        "total": 27597.29
+      },
+      {
+        "year": 2027,
+        "salary": 28309,
+        "total": 27754.36
+      },
+      {
+        "year": 2028,
+        "salary": 29039,
+        "total": 27911.45
+      },
+      {
+        "year": 2029,
+        "salary": 29787,
+        "total": 28068.52
+      },
+      {
+        "year": 2030,
+        "salary": 30552,
+        "total": 28225.6
+      },
+      {
+        "year": 2031,
+        "salary": 31337,
+        "total": 28382.68
+      }
+    ]
+  },
+  "rep:C5-anc7-conditions-kuhn": {
+    "active": {
+      "groupe": "C",
+      "classe": 5
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 24510,
+    "accord": "kuhn",
+    "nbMoisImpose": 13,
+    "details": [
+      {
+        "semanticId": "primeAnciennete",
+        "label": "Prime ancienneté Kuhn",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 1715.7,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Salaire de base annuel (assiette) : 24 510,00 €<br>• Montant annuel affiché : 1 715,70 €<br>Ancienneté dans l&#39;entreprise : 7 ans (plafond accord 25 ans).<br>Prime d&#39;ancienneté selon l&#39;accord Kuhn : 7,00 % du salaire de base annuel (barème par palier, seuil 2 ans).<br>Cette prime d&#39;entreprise entre dans l&#39;assiette servant à comparer votre rémunération au minimum conventionnel, à la différence de la seule prime d&#39;ancienneté prévue par la CCNM.<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      },
+      {
+        "semanticId": "primeEquipe",
+        "label": "Prime d'équipe",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 1565.24,
+        "inclusDansSMH": false,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Montant unitaire : 0,86 €<br>• Montant annuel affiché : 1 565,24 €<br>Quantité : 151,67 h / mois (référence retenue pour le calcul).<br>Horaire avec pause 20 min, durée effective ≥ 6 h/poste, horaire collectif posté (équipes successives). Base de calcul : 151,67 h/mois (35 h/semaine)."
+      },
+      {
+        "semanticId": "majorationNuit",
+        "label": "Majoration nuit Kuhn",
+        "kind": "majoration",
+        "source": "accord",
+        "amount": 387.85,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM art. 140 (sujétion — hors assiette SMH)",
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Taux horaire de base : 13,47 €<br>• Montant mensuel estimé : 32,33 €<br>• Montant annuel affiché : 387,85 €<br>Heures de nuit / mois : 12 h / mois.<br>Majoration nuit (20 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM art. 140 (sujétion — hors assiette SMH)</span></div>"
+      },
+      {
+        "semanticId": "majorationDimanche",
+        "label": "Majoration du dimanche conventionnelle",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 1131.22,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM",
+        "conditionTexte": "+100% du taux horaire de base du minimum (SMH), comme les autres sujétions : heures mensuelles × base × taux, annualisées.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 13,47 €<br>• Montant mensuel estimé : 94,27 €<br>• Montant annuel affiché : 1 131,22 €<br>Heures le dimanche / mois : 7 h / mois.<br>Majoration dimanche (100 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : +100% du taux horaire de base du minimum (SMH), comme les autres sujétions : heures mensuelles × base × taux, annualisées.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM</span></div>"
+      },
+      {
+        "semanticId": "majorationHeuresSup25",
+        "label": "Majoration heures supplémentaires (+25%)",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 565.61,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM art. 140 (majorations HS — hors assiette SMH)",
+        "conditionTexte": "Majoration sur la 1re tranche d'heures supplémentaires (jusqu'à 34.67 h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 13,47 €<br>• Montant mensuel estimé : 47,14 €<br>• Montant annuel affiché : 565,61 €<br>Heures sup. à +25 % (jusqu&#39;à 34.67 h/mois) : 14 h / mois.<br>Majoration (+25 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : Majoration sur la 1re tranche d&#39;heures supplémentaires (jusqu&#39;à 34.67 h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM art. 140 (majorations HS — hors assiette SMH)</span></div>"
+      },
+      {
+        "semanticId": "primeVacances",
+        "label": "Prime de vacances (juillet)",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 525,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Montant annuel affiché : 525,00 €<br>Contrat ≥ 50 % temps légal. Non versée si contrat suspendu sur toute la période de référence (1er juin N-1 au 31 mai N).<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      },
+      {
+        "semanticId": "majorationNuitPosteMatin",
+        "label": "Majoration heures de nuit (poste matin/AM)",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 121.21,
+        "inclusDansSMH": false,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Taux horaire de base : 13,47 €<br>• Montant mensuel estimé : 10,11 €<br>• Montant annuel affiché : 121,21 €<br>Heures : 5 h / mois.<br>Majoration : 15 %.<br>Calcul : heures × taux horaire × majoration, annualisé."
+      }
+    ],
+    "agg12": {
+      "baseSMH": 24510,
+      "totalAnnual": 28281.13,
+      "totalMonthly": 2356.77,
+      "includedInSmh": ["Prime ancienneté Kuhn = 1715.7", "Prime de vacances (juillet) = 525"],
+      "sections": [
+        {
+          "label": "Majorations",
+          "subtotal": 2084.6800000000003,
+          "items": [
+            "Majoration nuit Kuhn = 387.85",
+            "Majoration du dimanche conventionnelle = 1131.22",
+            "Majoration heures supplémentaires (+25%) = 565.61"
+          ]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1686.45,
+          "items": [
+            "Prime d'équipe = 1565.24",
+            "Majoration heures de nuit (poste matin/AM) = 121.21"
+          ]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 24510,
+      "totalAnnual": 28281.13,
+      "totalMonthly": 2175.48,
+      "includedInSmh": ["Prime ancienneté Kuhn = 1715.7", "Prime de vacances (juillet) = 525"],
+      "sections": [
+        {
+          "label": "Majorations",
+          "subtotal": 2084.6800000000003,
+          "items": [
+            "Majoration nuit Kuhn = 387.85",
+            "Majoration du dimanche conventionnelle = 1131.22",
+            "Majoration heures supplémentaires (+25%) = 565.61"
+          ]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1686.45,
+          "items": [
+            "Prime d'équipe = 1565.24",
+            "Majoration heures de nuit (poste matin/AM) = 121.21"
+          ]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 26751,
+      "inclus": ["Prime ancienneté Kuhn", "Prime de vacances (juillet)"],
+      "exclus": [
+        "Prime d'équipe",
+        "Majoration nuit Kuhn",
+        "Majoration du dimanche conventionnelle",
+        "Majoration heures supplémentaires (+25%)",
+        "Majoration heures de nuit (poste matin/AM)"
+      ]
+    },
+    "tauxHoraireBase": 13.4668,
+    "hints": [
+      {
+        "type": "success",
+        "html": "\n                <strong>🏢 Accord Kuhn appliqué</strong><br>\n                Éléments : Prime ancienneté Kuhn, Prime d'équipe, Majoration nuit Kuhn, Prime de vacances, Majoration heures de nuit.<br>\n                <small>Accord d'entreprise censé améliorer la convention : prime d'ancienneté dès 2 ans (au lieu de 3), prime vacances, prime équipe, 13e mois et majorations (nuit, dimanche).</small>\n            "
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base, Prime ancienneté Kuhn, Prime de vacances (juillet).</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Prime d'équipe, Majoration nuit Kuhn, Majoration du dimanche conventionnelle, Majoration heures supplémentaires (+25%), Majoration heures de nuit (poste matin/AM).</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 28281,
+        "total": 28281.13
+      },
+      {
+        "year": 2027,
+        "salary": 28847,
+        "total": 28281.13
+      },
+      {
+        "year": 2028,
+        "salary": 29424,
+        "total": 28281.13
+      },
+      {
+        "year": 2029,
+        "salary": 30012,
+        "total": 28281.13
+      },
+      {
+        "year": 2030,
+        "salary": 30612,
+        "total": 28281.13
+      },
+      {
+        "year": 2031,
+        "salary": 31225,
+        "total": 28281.13
+      }
+    ]
+  },
+  "rep:B4-toutes-modalites": {
+    "active": {
+      "groupe": "B",
+      "classe": 4
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 23620,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [
+      {
+        "semanticId": "primeAnciennete",
+        "label": "Prime d'ancienneté conventionnelle",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 696.15,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)",
+        "conditionTexte": "Prime d'ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Point territorial retenu : 5,95 €<br>• Prime mensuelle estimée : 58,02 €<br>• Montant annuel affiché : 696,15 €<br>Ancienneté dans l&#39;entreprise : 5 ans (5 retenus pour le calcul, plafond 15 ans).<br>Coefficient barème classe 4 : 1,95.<br>Calcul : point territorial × coefficient × années retenues, puis × 12. Seuil conventionnel : 3 ans.<br>Base de calcul : Prime d&#39;ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)</span></div>"
+      },
+      {
+        "semanticId": "majorationInterventionAstreinte",
+        "label": "Intervention sous astreinte (travail effectif)",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 973.34,
+        "inclusDansSMH": false,
+        "sourceArticle": "Code du travail L3121-9, L3121-10 ; CCNM (travail effectif)",
+        "conditionTexte": "Les heures d'intervention pendant une astreinte sont du travail effectif.",
+        "tooltip": "<strong>Code du travail :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 81,12 €<br>• Montant annuel affiché : 973,34 €<br>Heures : 5 h / mois.<br>Majoration : 25 %.<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : Les heures d&#39;intervention pendant une astreinte sont du travail effectif.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">Code du travail L3121-9, L3121-10 ; CCNM (travail effectif)</span></div>"
+      },
+      {
+        "semanticId": "primeAstreintePeriodeReposQuotidien",
+        "label": "Astreinte (périodes sur repos quotidien, hors TTE)",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 778.67,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM (organisation du travail, astreinte hors temps de travail effectif)",
+        "conditionTexte": "Périodes d'astreinte sur les temps de repos quotidiens prévus par l'emploi du temps, hors travail effectif.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Équivalent SMH par période (1 h × taux horaire) : 12,98 €<br>• Taux horaire SMH de base : 12,98 €<br>• Montant annuel affiché : 778,67 €<br>5 périodes / mois.<br>Nombre de périodes concernées par mois. Le montant par période suit le taux SMH horaire de votre classe.<br>Base de calcul : Périodes d&#39;astreinte sur les temps de repos quotidiens prévus par l&#39;emploi du temps, hors travail effectif.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM (organisation du travail, astreinte hors temps de travail effectif)</span></div>"
+      },
+      {
+        "semanticId": "primeAstreintePeriodeJourRepos",
+        "label": "Astreinte (périodes jour de repos, hors TTE)",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 1557.34,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM (organisation du travail, astreinte hors temps de travail effectif)",
+        "conditionTexte": "Périodes d'astreinte un jour de repos, hors travail effectif.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Équivalent SMH par période (2 h × taux horaire) : 25,96 €<br>• Taux horaire SMH de base : 12,98 €<br>• Montant annuel affiché : 1 557,34 €<br>5 périodes / mois.<br>Nombre de périodes concernées par mois. Le montant par période applique le coefficient « jour de repos » sur le SMH horaire.<br>Base de calcul : Périodes d&#39;astreinte un jour de repos, hors travail effectif.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM (organisation du travail, astreinte hors temps de travail effectif)</span></div>"
+      },
+      {
+        "semanticId": "primePanierNuit",
+        "label": "Prime panier nuit",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 450,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM Art. 147 ; barème fiscal repas (ACOSS / Urssaf)",
+        "conditionTexte": "Indemnité de repas de nuit lorsque les critères de la branche et la durée minimale de poste sont réunis.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Montant unitaire : 7,50 €<br>• Montant annuel affiché : 450,00 €<br>Quantité : 5 h / mois (référence retenue pour le calcul).<br>Une unité correspond en principe à un poste éligible. Le montant unitaire suit le barème repas de nuit applicable pour l&#39;année affichée (référence type ACOSS / Urssaf) ; un employeur peut prévoir un montant plus favorable.<br>Base de calcul : Indemnité de repas de nuit lorsque les critères de la branche et la durée minimale de poste sont réunis.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM Art. 147 ; barème fiscal repas (ACOSS / Urssaf)</span></div>"
+      },
+      {
+        "semanticId": "primeHabillageDeshabillage",
+        "label": "Prime habillage / déshabillage",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 337.43,
+        "inclusDansSMH": false,
+        "sourceArticle": "Code du travail L3121-3 ; CCNM",
+        "conditionTexte": "Contrepartie lorsque la tenue est imposée et que l'habillage ou le déshabillage s'effectue sur le lieu de travail.",
+        "tooltip": "<strong>Code du travail :</strong><br>• Montant unitaire : 12,98 €<br>• Montant annuel affiché : 337,43 €<br>Quantité : 2,17 h / mois (référence retenue pour le calcul).<br>Le simulateur applique chaque semaine l&#39;équivalent d&#39;une demi-heure au taux SMH horaire de votre classe.<br>Base de calcul : Contrepartie lorsque la tenue est imposée et que l&#39;habillage ou le déshabillage s&#39;effectue sur le lieu de travail.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">Code du travail L3121-3 ; CCNM</span></div>"
+      },
+      {
+        "semanticId": "primeDeplacementProfessionnel",
+        "label": "Prime déplacements professionnels",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 778.67,
+        "inclusDansSMH": false,
+        "sourceArticle": "Code du travail L3121-4 ; CCNM",
+        "conditionTexte": "Temps de trajet professionnel dépassant le temps habituel : indemnisation du temps excédentaire.",
+        "tooltip": "<strong>Code du travail :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 64,89 €<br>• Montant annuel affiché : 778,67 €<br>Heures : 5 h / mois.<br>Majoration : 0 %.<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : Temps de trajet professionnel dépassant le temps habituel : indemnisation du temps excédentaire.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">Code du travail L3121-4 ; CCNM</span></div>"
+      },
+      {
+        "semanticId": "primeInventionBrevetable",
+        "label": "Invention de mission (brevetable)",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 1500,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM (invention de mission brevetable)",
+        "conditionTexte": "Rémunération minimale assimilée par invention de mission donnant lieu à brevet.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Montant unitaire : 300,00 €<br>• Montant annuel affiché : 1 500,00 €<br>Quantité : 5 h / mois (référence retenue pour le calcul).<br>Nombre d&#39;inventions concernées sur l&#39;année. Le minimum conventionnel par invention figure dans le détail du calcul.<br>Base de calcul : Rémunération minimale assimilée par invention de mission donnant lieu à brevet.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM (invention de mission brevetable)</span></div>"
+      },
+      {
+        "semanticId": "majorationNuit",
+        "label": "Majoration de nuit conventionnelle",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 280.33,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM art. 140 (sujétion — hors assiette SMH)",
+        "conditionTexte": "+15% du taux horaire (heures mensuelles × base × taux, annualisées).",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 23,37 €<br>• Montant annuel affiché : 280,33 €<br>Heures de nuit / mois : 12 h / mois.<br>Majoration nuit (15 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : +15% du taux horaire (heures mensuelles × base × taux, annualisées).<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM art. 140 (sujétion — hors assiette SMH)</span></div>"
+      },
+      {
+        "semanticId": "majorationDimanche",
+        "label": "Majoration du dimanche conventionnelle",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 1090.14,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM",
+        "conditionTexte": "+100% du taux horaire de base du minimum (SMH), comme les autres sujétions : heures mensuelles × base × taux, annualisées.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 90,85 €<br>• Montant annuel affiché : 1 090,14 €<br>Heures le dimanche / mois : 7 h / mois.<br>Majoration dimanche (100 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : +100% du taux horaire de base du minimum (SMH), comme les autres sujétions : heures mensuelles × base × taux, annualisées.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM</span></div>"
+      },
+      {
+        "semanticId": "majorationHeuresSup25",
+        "label": "Majoration heures supplémentaires (+25%)",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 545.07,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM art. 140 (majorations HS — hors assiette SMH)",
+        "conditionTexte": "Majoration sur la 1re tranche d'heures supplémentaires (jusqu'à 34.67 h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 45,43 €<br>• Montant annuel affiché : 545,07 €<br>Heures sup. à +25 % (jusqu&#39;à 34.67 h/mois) : 14 h / mois.<br>Majoration (+25 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : Majoration sur la 1re tranche d&#39;heures supplémentaires (jusqu&#39;à 34.67 h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM art. 140 (majorations HS — hors assiette SMH)</span></div>"
+      }
+    ],
+    "agg12": {
+      "baseSMH": 23620,
+      "totalAnnual": 32607.14,
+      "totalMonthly": 2717.27,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Majorations",
+          "subtotal": 1915.54,
+          "items": [
+            "Majoration de nuit conventionnelle = 280.33",
+            "Majoration du dimanche conventionnelle = 1090.14",
+            "Majoration heures supplémentaires (+25%) = 545.07"
+          ]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 7071.6,
+          "items": [
+            "Prime d'ancienneté conventionnelle = 696.15",
+            "Intervention sous astreinte (travail effectif) = 973.34",
+            "Astreinte (périodes sur repos quotidien, hors TTE) = 778.67",
+            "Astreinte (périodes jour de repos, hors TTE) = 1557.34",
+            "Prime panier nuit = 450",
+            "Prime habillage / déshabillage = 337.43",
+            "Prime déplacements professionnels = 778.67",
+            "Invention de mission (brevetable) = 1500"
+          ]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 23620,
+      "totalAnnual": 32607.14,
+      "totalMonthly": 2508.25,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Majorations",
+          "subtotal": 1915.54,
+          "items": [
+            "Majoration de nuit conventionnelle = 280.33",
+            "Majoration du dimanche conventionnelle = 1090.14",
+            "Majoration heures supplémentaires (+25%) = 545.07"
+          ]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 7071.6,
+          "items": [
+            "Prime d'ancienneté conventionnelle = 696.15",
+            "Intervention sous astreinte (travail effectif) = 973.34",
+            "Astreinte (périodes sur repos quotidien, hors TTE) = 778.67",
+            "Astreinte (périodes jour de repos, hors TTE) = 1557.34",
+            "Prime panier nuit = 450",
+            "Prime habillage / déshabillage = 337.43",
+            "Prime déplacements professionnels = 778.67",
+            "Invention de mission (brevetable) = 1500"
+          ]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 23620,
+      "inclus": [],
+      "exclus": [
+        "Prime d'ancienneté conventionnelle",
+        "Intervention sous astreinte (travail effectif)",
+        "Astreinte (périodes sur repos quotidien, hors TTE)",
+        "Astreinte (périodes jour de repos, hors TTE)",
+        "Prime panier nuit",
+        "Prime habillage / déshabillage",
+        "Prime déplacements professionnels",
+        "Invention de mission (brevetable)",
+        "Majoration de nuit conventionnelle",
+        "Majoration du dimanche conventionnelle",
+        "Majoration heures supplémentaires (+25%)"
+      ]
+    },
+    "tauxHoraireBase": 12.9778,
+    "hints": [
+      {
+        "type": "info",
+        "html": "\n                <strong>Majorations CCNM appliquées</strong><br>\n                Taux CCNM : nuit +15%, dimanche +100%.<br>\n                <small>Activez un accord d'entreprise pour les taux entreprise.</small>\n            "
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base.</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Prime d'ancienneté conventionnelle, Intervention sous astreinte (travail effectif), Astreinte (périodes sur repos quotidien, hors TTE), Astreinte (périodes jour de repos, hors TTE), Prime panier nuit, Prime habillage / déshabillage, Prime déplacements professionnels, Invention de mission (brevetable), Majoration de nuit conventionnelle, Majoration du dimanche conventionnelle, Majoration heures supplémentaires (+25%).</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 32607,
+        "total": 32607.14
+      },
+      {
+        "year": 2027,
+        "salary": 33401,
+        "total": 32746.38
+      },
+      {
+        "year": 2028,
+        "salary": 34214,
+        "total": 32885.6
+      },
+      {
+        "year": 2029,
+        "salary": 35046,
+        "total": 33024.84
+      },
+      {
+        "year": 2030,
+        "salary": 35898,
+        "total": 33164.07
+      },
+      {
+        "year": 2031,
+        "salary": 36770,
+        "total": 33303.29
+      }
+    ]
+  },
+  "rep:B4-toutes-modalites-kuhn-overrides": {
+    "active": {
+      "groupe": "B",
+      "classe": 4
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 23620,
+    "accord": "kuhn",
+    "nbMoisImpose": 13,
+    "details": [
+      {
+        "semanticId": "primeAnciennete",
+        "label": "Prime ancienneté Kuhn",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 1181,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Salaire de base annuel (assiette) : 23 620,00 €<br>• Montant annuel affiché : 1 181,00 €<br>Ancienneté dans l&#39;entreprise : 5 ans (plafond accord 25 ans).<br>Prime d&#39;ancienneté selon l&#39;accord Kuhn : 5 % du salaire de base annuel (barème par palier, seuil 2 ans).<br>Cette prime d&#39;entreprise entre dans l&#39;assiette servant à comparer votre rémunération au minimum conventionnel, à la différence de la seule prime d&#39;ancienneté prévue par la CCNM.<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      },
+      {
+        "semanticId": "primeEquipe",
+        "label": "Prime d'équipe",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 1565.24,
+        "inclusDansSMH": false,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Montant unitaire : 0,86 €<br>• Montant annuel affiché : 1 565,24 €<br>Quantité : 151,67 h / mois (référence retenue pour le calcul).<br>Horaire avec pause 20 min, durée effective ≥ 6 h/poste, horaire collectif posté (équipes successives). Base de calcul : 151,67 h/mois (35 h/semaine)."
+      },
+      {
+        "semanticId": "majorationInterventionAstreinte",
+        "label": "Intervention sous astreinte (travail effectif)",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 973.34,
+        "inclusDansSMH": false,
+        "sourceArticle": "Code du travail L3121-9, L3121-10 ; CCNM (travail effectif)",
+        "conditionTexte": "Les heures d'intervention pendant une astreinte sont du travail effectif.",
+        "tooltip": "<strong>Code du travail :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 81,12 €<br>• Montant annuel affiché : 973,34 €<br>Heures : 5 h / mois.<br>Majoration : 25 %.<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : Les heures d&#39;intervention pendant une astreinte sont du travail effectif.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">Code du travail L3121-9, L3121-10 ; CCNM (travail effectif)</span></div>"
+      },
+      {
+        "semanticId": "primeAstreintePeriodeReposQuotidien",
+        "label": "Astreinte (périodes sur repos quotidien, hors TTE)",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 778.67,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM (organisation du travail, astreinte hors temps de travail effectif)",
+        "conditionTexte": "Périodes d'astreinte sur les temps de repos quotidiens prévus par l'emploi du temps, hors travail effectif.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Équivalent SMH par période (1 h × taux horaire) : 12,98 €<br>• Taux horaire SMH de base : 12,98 €<br>• Montant annuel affiché : 778,67 €<br>5 périodes / mois.<br>Nombre de périodes concernées par mois. Le montant par période suit le taux SMH horaire de votre classe.<br>Base de calcul : Périodes d&#39;astreinte sur les temps de repos quotidiens prévus par l&#39;emploi du temps, hors travail effectif.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM (organisation du travail, astreinte hors temps de travail effectif)</span></div>"
+      },
+      {
+        "semanticId": "primeAstreintePeriodeJourRepos",
+        "label": "Astreinte (périodes jour de repos, hors TTE)",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 1557.34,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM (organisation du travail, astreinte hors temps de travail effectif)",
+        "conditionTexte": "Périodes d'astreinte un jour de repos, hors travail effectif.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Équivalent SMH par période (2 h × taux horaire) : 25,96 €<br>• Taux horaire SMH de base : 12,98 €<br>• Montant annuel affiché : 1 557,34 €<br>5 périodes / mois.<br>Nombre de périodes concernées par mois. Le montant par période applique le coefficient « jour de repos » sur le SMH horaire.<br>Base de calcul : Périodes d&#39;astreinte un jour de repos, hors travail effectif.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM (organisation du travail, astreinte hors temps de travail effectif)</span></div>"
+      },
+      {
+        "semanticId": "primePanierNuit",
+        "label": "Prime panier nuit",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 450,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM Art. 147 ; barème fiscal repas (ACOSS / Urssaf)",
+        "conditionTexte": "Indemnité de repas de nuit lorsque les critères de la branche et la durée minimale de poste sont réunis.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Montant unitaire : 7,50 €<br>• Montant annuel affiché : 450,00 €<br>Quantité : 5 h / mois (référence retenue pour le calcul).<br>Une unité correspond en principe à un poste éligible. Le montant unitaire suit le barème repas de nuit applicable pour l&#39;année affichée (référence type ACOSS / Urssaf) ; un employeur peut prévoir un montant plus favorable.<br>Base de calcul : Indemnité de repas de nuit lorsque les critères de la branche et la durée minimale de poste sont réunis.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM Art. 147 ; barème fiscal repas (ACOSS / Urssaf)</span></div>"
+      },
+      {
+        "semanticId": "primeHabillageDeshabillage",
+        "label": "Prime habillage / déshabillage",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 337.43,
+        "inclusDansSMH": false,
+        "sourceArticle": "Code du travail L3121-3 ; CCNM",
+        "conditionTexte": "Contrepartie lorsque la tenue est imposée et que l'habillage ou le déshabillage s'effectue sur le lieu de travail.",
+        "tooltip": "<strong>Code du travail :</strong><br>• Montant unitaire : 12,98 €<br>• Montant annuel affiché : 337,43 €<br>Quantité : 2,17 h / mois (référence retenue pour le calcul).<br>Le simulateur applique chaque semaine l&#39;équivalent d&#39;une demi-heure au taux SMH horaire de votre classe.<br>Base de calcul : Contrepartie lorsque la tenue est imposée et que l&#39;habillage ou le déshabillage s&#39;effectue sur le lieu de travail.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">Code du travail L3121-3 ; CCNM</span></div>"
+      },
+      {
+        "semanticId": "primeDeplacementProfessionnel",
+        "label": "Prime déplacements professionnels",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 778.67,
+        "inclusDansSMH": false,
+        "sourceArticle": "Code du travail L3121-4 ; CCNM",
+        "conditionTexte": "Temps de trajet professionnel dépassant le temps habituel : indemnisation du temps excédentaire.",
+        "tooltip": "<strong>Code du travail :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 64,89 €<br>• Montant annuel affiché : 778,67 €<br>Heures : 5 h / mois.<br>Majoration : 0 %.<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : Temps de trajet professionnel dépassant le temps habituel : indemnisation du temps excédentaire.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">Code du travail L3121-4 ; CCNM</span></div>"
+      },
+      {
+        "semanticId": "primeInventionBrevetable",
+        "label": "Invention de mission (brevetable)",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 1500,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM (invention de mission brevetable)",
+        "conditionTexte": "Rémunération minimale assimilée par invention de mission donnant lieu à brevet.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Montant unitaire : 300,00 €<br>• Montant annuel affiché : 1 500,00 €<br>Quantité : 5 h / mois (référence retenue pour le calcul).<br>Nombre d&#39;inventions concernées sur l&#39;année. Le minimum conventionnel par invention figure dans le détail du calcul.<br>Base de calcul : Rémunération minimale assimilée par invention de mission donnant lieu à brevet.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM (invention de mission brevetable)</span></div>"
+      },
+      {
+        "semanticId": "majorationNuit",
+        "label": "Majoration nuit Kuhn",
+        "kind": "majoration",
+        "source": "accord",
+        "amount": 373.77,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM art. 140 (sujétion — hors assiette SMH)",
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 31,15 €<br>• Montant annuel affiché : 373,77 €<br>Heures de nuit / mois : 12 h / mois.<br>Majoration nuit (20 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM art. 140 (sujétion — hors assiette SMH)</span></div>"
+      },
+      {
+        "semanticId": "majorationDimanche",
+        "label": "Majoration du dimanche conventionnelle",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 1090.14,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM",
+        "conditionTexte": "+100% du taux horaire de base du minimum (SMH), comme les autres sujétions : heures mensuelles × base × taux, annualisées.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 90,85 €<br>• Montant annuel affiché : 1 090,14 €<br>Heures le dimanche / mois : 7 h / mois.<br>Majoration dimanche (100 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : +100% du taux horaire de base du minimum (SMH), comme les autres sujétions : heures mensuelles × base × taux, annualisées.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM</span></div>"
+      },
+      {
+        "semanticId": "majorationHeuresSup25",
+        "label": "Majoration heures supplémentaires (+25%)",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 545.07,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM art. 140 (majorations HS — hors assiette SMH)",
+        "conditionTexte": "Majoration sur la 1re tranche d'heures supplémentaires (jusqu'à 34.67 h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 45,43 €<br>• Montant annuel affiché : 545,07 €<br>Heures sup. à +25 % (jusqu&#39;à 34.67 h/mois) : 14 h / mois.<br>Majoration (+25 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : Majoration sur la 1re tranche d&#39;heures supplémentaires (jusqu&#39;à 34.67 h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM art. 140 (majorations HS — hors assiette SMH)</span></div>"
+      },
+      {
+        "semanticId": "primeVacances",
+        "label": "Prime de vacances (juillet)",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 525,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Montant annuel affiché : 525,00 €<br>Contrat ≥ 50 % temps légal. Non versée si contrat suspendu sur toute la période de référence (1er juin N-1 au 31 mai N).<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      },
+      {
+        "semanticId": "majorationNuitPosteMatin",
+        "label": "Majoration heures de nuit (poste matin/AM)",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 116.81,
+        "inclusDansSMH": false,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Taux horaire de base : 12,98 €<br>• Montant mensuel estimé : 9,74 €<br>• Montant annuel affiché : 116,81 €<br>Heures : 5 h / mois.<br>Majoration : 15 %.<br>Calcul : heures × taux horaire × majoration, annualisé."
+      }
+    ],
+    "agg12": {
+      "baseSMH": 23620,
+      "totalAnnual": 33686.48,
+      "totalMonthly": 2807.21,
+      "includedInSmh": ["Prime ancienneté Kuhn = 1181", "Prime de vacances (juillet) = 525"],
+      "sections": [
+        {
+          "label": "Majorations",
+          "subtotal": 2008.98,
+          "items": [
+            "Majoration nuit Kuhn = 373.77",
+            "Majoration du dimanche conventionnelle = 1090.14",
+            "Majoration heures supplémentaires (+25%) = 545.07"
+          ]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 8057.500000000001,
+          "items": [
+            "Prime d'équipe = 1565.24",
+            "Intervention sous astreinte (travail effectif) = 973.34",
+            "Astreinte (périodes sur repos quotidien, hors TTE) = 778.67",
+            "Astreinte (périodes jour de repos, hors TTE) = 1557.34",
+            "Prime panier nuit = 450",
+            "Prime habillage / déshabillage = 337.43",
+            "Prime déplacements professionnels = 778.67",
+            "Invention de mission (brevetable) = 1500",
+            "Majoration heures de nuit (poste matin/AM) = 116.81"
+          ]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 23620,
+      "totalAnnual": 33686.48,
+      "totalMonthly": 2591.27,
+      "includedInSmh": ["Prime ancienneté Kuhn = 1181", "Prime de vacances (juillet) = 525"],
+      "sections": [
+        {
+          "label": "Majorations",
+          "subtotal": 2008.98,
+          "items": [
+            "Majoration nuit Kuhn = 373.77",
+            "Majoration du dimanche conventionnelle = 1090.14",
+            "Majoration heures supplémentaires (+25%) = 545.07"
+          ]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 8057.500000000001,
+          "items": [
+            "Prime d'équipe = 1565.24",
+            "Intervention sous astreinte (travail effectif) = 973.34",
+            "Astreinte (périodes sur repos quotidien, hors TTE) = 778.67",
+            "Astreinte (périodes jour de repos, hors TTE) = 1557.34",
+            "Prime panier nuit = 450",
+            "Prime habillage / déshabillage = 337.43",
+            "Prime déplacements professionnels = 778.67",
+            "Invention de mission (brevetable) = 1500",
+            "Majoration heures de nuit (poste matin/AM) = 116.81"
+          ]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 25326,
+      "inclus": ["Prime ancienneté Kuhn", "Prime de vacances (juillet)"],
+      "exclus": [
+        "Prime d'équipe",
+        "Intervention sous astreinte (travail effectif)",
+        "Astreinte (périodes sur repos quotidien, hors TTE)",
+        "Astreinte (périodes jour de repos, hors TTE)",
+        "Prime panier nuit",
+        "Prime habillage / déshabillage",
+        "Prime déplacements professionnels",
+        "Invention de mission (brevetable)",
+        "Majoration nuit Kuhn",
+        "Majoration du dimanche conventionnelle",
+        "Majoration heures supplémentaires (+25%)",
+        "Majoration heures de nuit (poste matin/AM)"
+      ]
+    },
+    "tauxHoraireBase": 12.9778,
+    "hints": [
+      {
+        "type": "success",
+        "html": "\n                <strong>🏢 Accord Kuhn appliqué</strong><br>\n                Éléments : Prime ancienneté Kuhn, Prime d'équipe, Majoration nuit Kuhn, Prime de vacances, Majoration heures de nuit.<br>\n                <small>Accord d'entreprise censé améliorer la convention : prime d'ancienneté dès 2 ans (au lieu de 3), prime vacances, prime équipe, 13e mois et majorations (nuit, dimanche).</small>\n            "
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base, Prime ancienneté Kuhn, Prime de vacances (juillet).</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Prime d'équipe, Intervention sous astreinte (travail effectif), Astreinte (périodes sur repos quotidien, hors TTE), Astreinte (périodes jour de repos, hors TTE), Prime panier nuit, Prime habillage / déshabillage, Prime déplacements professionnels, Invention de mission (brevetable), Majoration nuit Kuhn, Majoration du dimanche conventionnelle, Majoration heures supplémentaires (+25%), Majoration heures de nuit (poste matin/AM).</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 33686,
+        "total": 33686.48
+      },
+      {
+        "year": 2027,
+        "salary": 34360,
+        "total": 33686.48
+      },
+      {
+        "year": 2028,
+        "salary": 35047,
+        "total": 33686.48
+      },
+      {
+        "year": 2029,
+        "salary": 35748,
+        "total": 33686.48
+      },
+      {
+        "year": 2030,
+        "salary": 36463,
+        "total": 33686.48
+      },
+      {
+        "year": 2031,
+        "salary": 37193,
+        "total": 33686.48
+      }
+    ]
+  },
+  "rep:F11-debutant-jours": {
+    "active": {
+      "groupe": "F",
+      "classe": 11
+    },
+    "scenario": "cadre-debutant",
+    "baseSMH": 28430,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [
+      {
+        "semanticId": "forfaitJours",
+        "label": "Forfait Jours (+30%)",
+        "kind": "forfait",
+        "source": "convention",
+        "amount": 8529,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Assiette annuelle : 28 430,00 €<br>• Montant annuel affiché : 8 529,00 €<br>Majoration forfait jours : pourcentage appliqué au minimum conventionnel annuel (cadre).<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      },
+      {
+        "semanticId": "rachatJoursForfait",
+        "label": "Rachat jours de repos forfait jours",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 574,
+        "inclusDansSMH": false,
+        "sourceArticle": "Code du travail L.3121-59",
+        "conditionTexte": "Indemnisation des jours travaillés au-delà du contingent conventionnel (forfait jours) ; majoration minimale paramétrée (accord le cas échéant).",
+        "tooltip": "<strong>Code du travail :</strong><br>Indemnisation des jours travaillés au-delà du contingent conventionnel (forfait jours) ; majoration minimale paramétrée (accord le cas échéant).<br>Base de calcul : Indemnisation des jours travaillés au-delà du contingent conventionnel (forfait jours) ; majoration minimale paramétrée (accord le cas échéant).<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">Code du travail L.3121-59</span></div>"
+      }
+    ],
+    "agg12": {
+      "baseSMH": 28430,
+      "totalAnnual": 37533,
+      "totalMonthly": 3127.75,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Forfaits",
+          "subtotal": 8529,
+          "items": ["Forfait Jours (+30%) = 8529"]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 574,
+          "items": ["Rachat jours de repos forfait jours = 574"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 28430,
+      "totalAnnual": 37533,
+      "totalMonthly": 2887.16,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Forfaits",
+          "subtotal": 8529,
+          "items": ["Forfait Jours (+30%) = 8529"]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 574,
+          "items": ["Rachat jours de repos forfait jours = 574"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 36959,
+      "inclus": ["Forfait Jours (+30%)"],
+      "exclus": ["Rachat jours de repos forfait jours"]
+    },
+    "tauxHoraireBase": 15.6206,
+    "hints": [
+      {
+        "type": "warning",
+        "html": "\n                <strong>📋 Barème salariés débutants</strong><br>\n                Classe F11 avec moins de 6 ans d'expérience professionnelle.<br>\n                <small>SMH standard (35 200 €) applicable à partir de 6 ans d'expérience.</small>\n            "
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base, Forfait Jours (+30%).</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Rachat jours de repos forfait jours.</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 37533,
+        "total": 37533
+      },
+      {
+        "year": 2027,
+        "salary": 40199,
+        "total": 39410.6
+      },
+      {
+        "year": 2028,
+        "salary": 41003,
+        "total": 39410.6
+      },
+      {
+        "year": 2029,
+        "salary": 45168,
+        "total": 42563
+      },
+      {
+        "year": 2030,
+        "salary": 46072,
+        "total": 42563
+      },
+      {
+        "year": 2031,
+        "salary": 51308,
+        "total": 46471
+      }
+    ]
+  },
+  "rep:F12-debutant-heures-kuhn": {
+    "active": {
+      "groupe": "F",
+      "classe": 12
+    },
+    "scenario": "cadre-debutant",
+    "baseSMH": 31437,
+    "accord": "kuhn",
+    "nbMoisImpose": 13,
+    "details": [
+      {
+        "semanticId": "primeEquipe",
+        "label": "Prime d'équipe",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 1565.24,
+        "inclusDansSMH": false,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Montant unitaire : 0,86 €<br>• Montant annuel affiché : 1 565,24 €<br>Quantité : 151,67 h / mois (référence retenue pour le calcul).<br>Horaire avec pause 20 min, durée effective ≥ 6 h/poste, horaire collectif posté (équipes successives). Base de calcul : 151,67 h/mois (35 h/semaine)."
+      },
+      {
+        "semanticId": "majorationHeuresSup25",
+        "label": "Majoration heures supplémentaires (+25%)",
+        "kind": "majoration",
+        "source": "convention",
+        "amount": 310.91,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM art. 140 (majorations HS — hors assiette SMH)",
+        "conditionTexte": "Majoration sur la 1re tranche d'heures supplémentaires (jusqu'à 34.67 h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Taux horaire de base : 17,28 €<br>• Montant mensuel estimé : 25,91 €<br>• Montant annuel affiché : 310,91 €<br>Heures sup. à +25 % (jusqu&#39;à 34.67 h/mois) : 6 h / mois.<br>Majoration (+25 %)<br>Calcul : heures × taux horaire × majoration, annualisé.<br>Base de calcul : Majoration sur la 1re tranche d&#39;heures supplémentaires (jusqu&#39;à 34.67 h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM art. 140 (majorations HS — hors assiette SMH)</span></div>"
+      },
+      {
+        "semanticId": "forfaitHeures",
+        "label": "Forfait Heures (+15%)",
+        "kind": "forfait",
+        "source": "convention",
+        "amount": 4715.55,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Assiette annuelle : 31 437,00 €<br>• Montant annuel affiché : 4 715,55 €<br>Majoration forfait heures : pourcentage appliqué au minimum conventionnel annuel (cadre).<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      }
+    ],
+    "agg12": {
+      "baseSMH": 31437,
+      "totalAnnual": 38028.71,
+      "totalMonthly": 3169.06,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Majorations",
+          "subtotal": 310.91,
+          "items": ["Majoration heures supplémentaires (+25%) = 310.91"]
+        },
+        {
+          "label": "Forfaits",
+          "subtotal": 4715.55,
+          "items": ["Forfait Heures (+15%) = 4715.55"]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1565.24,
+          "items": ["Prime d'équipe = 1565.24"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 31437,
+      "totalAnnual": 38028.71,
+      "totalMonthly": 2925.29,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Majorations",
+          "subtotal": 310.91,
+          "items": ["Majoration heures supplémentaires (+25%) = 310.91"]
+        },
+        {
+          "label": "Forfaits",
+          "subtotal": 4715.55,
+          "items": ["Forfait Heures (+15%) = 4715.55"]
+        },
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1565.24,
+          "items": ["Prime d'équipe = 1565.24"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 36153,
+      "inclus": ["Forfait Heures (+15%)"],
+      "exclus": ["Prime d'équipe", "Majoration heures supplémentaires (+25%)"]
+    },
+    "tauxHoraireBase": 17.2727,
+    "hints": [
+      {
+        "type": "warning",
+        "html": "\n                <strong>📋 Barème salariés débutants</strong><br>\n                Classe F12 avec moins de 6 ans d'expérience professionnelle.<br>\n                <small>SMH standard (37 000 €) applicable à partir de 6 ans d'expérience.</small>\n            "
+      },
+      {
+        "type": "success",
+        "html": "\n                <strong>🏢 Accord Kuhn appliqué</strong><br>\n                Éléments : Prime d'équipe.<br>\n                <small>Accord d'entreprise censé améliorer la convention : prime d'ancienneté dès 2 ans (au lieu de 3), prime vacances, prime équipe, 13e mois et majorations (nuit, dimanche).</small>\n            "
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base, Forfait Heures (+15%).</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Prime d'équipe, Majoration heures supplémentaires (+25%).</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 38029,
+        "total": 38028.71
+      },
+      {
+        "year": 2027,
+        "salary": 41765,
+        "total": 40945.83
+      },
+      {
+        "year": 2028,
+        "salary": 42600,
+        "total": 40945.83
+      },
+      {
+        "year": 2029,
+        "salary": 47204,
+        "total": 44481.17
+      },
+      {
+        "year": 2030,
+        "salary": 48148,
+        "total": 44481.17
+      },
+      {
+        "year": 2031,
+        "salary": 49111,
+        "total": 44481.17
+      }
+    ]
+  },
+  "rep:I18-cadre-jours": {
+    "active": {
+      "groupe": "I",
+      "classe": 18
+    },
+    "scenario": "cadre",
+    "baseSMH": 68450,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [
+      {
+        "semanticId": "forfaitJours",
+        "label": "Forfait Jours (+30%)",
+        "kind": "forfait",
+        "source": "convention",
+        "amount": 20535,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Assiette annuelle : 68 450,00 €<br>• Montant annuel affiché : 20 535,00 €<br>Majoration forfait jours : pourcentage appliqué au minimum conventionnel annuel (cadre).<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      }
+    ],
+    "agg12": {
+      "baseSMH": 68450,
+      "totalAnnual": 88985,
+      "totalMonthly": 7415.42,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Forfaits",
+          "subtotal": 20535,
+          "items": ["Forfait Jours (+30%) = 20535"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 68450,
+      "totalAnnual": 88985,
+      "totalMonthly": 6845,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Forfaits",
+          "subtotal": 20535,
+          "items": ["Forfait Jours (+30%) = 20535"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 88985,
+      "inclus": ["Forfait Jours (+30%)"],
+      "exclus": []
+    },
+    "tauxHoraireBase": 37.6091,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel."
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base, Forfait Jours (+30%).</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 88985,
+        "total": 88985
+      },
+      {
+        "year": 2027,
+        "salary": 90765,
+        "total": 88985
+      },
+      {
+        "year": 2028,
+        "salary": 92580,
+        "total": 88985
+      },
+      {
+        "year": 2029,
+        "salary": 94432,
+        "total": 88985
+      },
+      {
+        "year": 2030,
+        "salary": 96320,
+        "total": 88985
+      },
+      {
+        "year": 2031,
+        "salary": 98247,
+        "total": 88985
+      }
+    ]
+  },
+  "rep:D7-temps-partiel-55-kuhn": {
+    "active": {
+      "groupe": "D",
+      "classe": 7
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 14674.01,
+    "accord": "kuhn",
+    "nbMoisImpose": 13,
+    "details": [
+      {
+        "semanticId": "primeAnciennete",
+        "label": "Prime ancienneté Kuhn",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 586.97,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Salaire de base annuel (assiette) : 14 674,01 €<br>• Montant annuel affiché : 586,97 €<br>Ancienneté dans l&#39;entreprise : 4 ans (plafond accord 25 ans).<br>Prime d&#39;ancienneté selon l&#39;accord Kuhn : 4 % du salaire de base annuel (barème par palier, seuil 2 ans).<br>Cette prime d&#39;entreprise entre dans l&#39;assiette servant à comparer votre rémunération au minimum conventionnel, à la différence de la seule prime d&#39;ancienneté prévue par la CCNM.<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      },
+      {
+        "semanticId": "primeEquipe",
+        "label": "Prime d'équipe",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 860.88,
+        "inclusDansSMH": false,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Montant unitaire : 0,86 €<br>• Montant annuel affiché : 860,88 €<br>Quantité : 83,42 h / mois (référence retenue pour le calcul).<br>Horaire avec pause 20 min, durée effective ≥ 6 h/poste, horaire collectif posté (équipes successives). Base de calcul : 151,67 h/mois (35 h/semaine).<br> Prorata temps partiel : 55,00 %."
+      },
+      {
+        "semanticId": "primeVacances",
+        "label": "Prime de vacances (juillet)",
+        "kind": "prime",
+        "source": "accord",
+        "amount": 525,
+        "inclusDansSMH": true,
+        "sourceArticle": null,
+        "conditionTexte": null,
+        "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Montant annuel affiché : 525,00 €<br>Contrat ≥ 50 % temps légal. Non versée si contrat suspendu sur toute la période de référence (1er juin N-1 au 31 mai N).<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+      }
+    ],
+    "agg12": {
+      "baseSMH": 14674.01,
+      "totalAnnual": 15534.89,
+      "totalMonthly": 1294.58,
+      "includedInSmh": ["Prime ancienneté Kuhn = 586.97", "Prime de vacances (juillet) = 525"],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 860.88,
+          "items": ["Prime d'équipe = 860.88"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 14674.01,
+      "totalAnnual": 15534.89,
+      "totalMonthly": 1195,
+      "includedInSmh": ["Prime ancienneté Kuhn = 586.97", "Prime de vacances (juillet) = 525"],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 860.88,
+          "items": ["Prime d'équipe = 860.88"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 15786,
+      "inclus": ["Prime ancienneté Kuhn", "Prime de vacances (juillet)"],
+      "exclus": ["Prime d'équipe"]
+    },
+    "tauxHoraireBase": 14.6591,
+    "hints": [
+      {
+        "type": "success",
+        "html": "\n                <strong>🏢 Accord Kuhn appliqué</strong><br>\n                Éléments : Prime ancienneté Kuhn, Prime d'équipe, Prime de vacances.<br>\n                <small>Accord d'entreprise censé améliorer la convention : prime d'ancienneté dès 2 ans (au lieu de 3), prime vacances, prime équipe, 13e mois et majorations (nuit, dimanche).</small>\n            "
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base, Prime ancienneté Kuhn, Prime de vacances (juillet).</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Prime d'équipe.</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 15535,
+        "total": 15534.89
+      },
+      {
+        "year": 2027,
+        "salary": 15846,
+        "total": 15534.89
+      },
+      {
+        "year": 2028,
+        "salary": 16162,
+        "total": 15534.89
+      },
+      {
+        "year": 2029,
+        "salary": 16486,
+        "total": 15534.89
+      },
+      {
+        "year": 2030,
+        "salary": 16815,
+        "total": 15534.89
+      },
+      {
+        "year": 2031,
+        "salary": 17152,
+        "total": 15534.89
+      }
+    ]
+  },
+  "rep:E9-zone-ain": {
+    "active": {
+      "groupe": "E",
+      "classe": 9
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 30760,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [
+      {
+        "semanticId": "primeAnciennete",
+        "label": "Prime d'ancienneté conventionnelle",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 1211.76,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)",
+        "conditionTexte": "Prime d'ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Point territorial retenu : 5,10 €<br>• Prime mensuelle estimée : 100,98 €<br>• Montant annuel affiché : 1 211,76 €<br>Ancienneté dans l&#39;entreprise : 6 ans (6 retenus pour le calcul, plafond 15 ans).<br>Coefficient barème classe 9 : 3,30.<br>Calcul : point territorial × coefficient × années retenues, puis × 12. Seuil conventionnel : 3 ans.<br>Base de calcul : Prime d&#39;ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)</span></div>"
+      }
+    ],
+    "agg12": {
+      "baseSMH": 30760,
+      "totalAnnual": 31971.76,
+      "totalMonthly": 2664.32,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1211.76,
+          "items": ["Prime d'ancienneté conventionnelle = 1211.76"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 30760,
+      "totalAnnual": 31971.76,
+      "totalMonthly": 2459.37,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1211.76,
+          "items": ["Prime d'ancienneté conventionnelle = 1211.76"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 30760,
+      "inclus": [],
+      "exclus": ["Prime d'ancienneté conventionnelle"]
+    },
+    "tauxHoraireBase": 16.9008,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Une prime d'ancienneté d'entreprise (accord) entre dans la comparaison au SMH ; la prime d'ancienneté de branche seule en est exclue. Les majorations et primes hors assiette s'ajoutent en plus."
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base.</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Prime d'ancienneté conventionnelle.</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 31972,
+        "total": 31971.76
+      },
+      {
+        "year": 2027,
+        "salary": 32817,
+        "total": 32173.72
+      },
+      {
+        "year": 2028,
+        "salary": 33684,
+        "total": 32375.68
+      },
+      {
+        "year": 2029,
+        "salary": 34572,
+        "total": 32577.64
+      },
+      {
+        "year": 2030,
+        "salary": 35482,
+        "total": 32779.6
+      },
+      {
+        "year": 2031,
+        "salary": 36414,
+        "total": 32981.56
+      }
+    ]
+  },
+  "rep:E9-point-libre": {
+    "active": {
+      "groupe": "E",
+      "classe": 9
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 30760,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [
+      {
+        "semanticId": "primeAnciennete",
+        "label": "Prime d'ancienneté conventionnelle",
+        "kind": "prime",
+        "source": "convention",
+        "amount": 1287.8,
+        "inclusDansSMH": false,
+        "sourceArticle": "CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)",
+        "conditionTexte": "Prime d'ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).",
+        "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Point territorial retenu : 5,42 €<br>• Prime mensuelle estimée : 107,32 €<br>• Montant annuel affiché : 1 287,80 €<br>Ancienneté dans l&#39;entreprise : 6 ans (6 retenus pour le calcul, plafond 15 ans).<br>Coefficient barème classe 9 : 3,30.<br>Calcul : point territorial × coefficient × années retenues, puis × 12. Seuil conventionnel : 3 ans.<br>Base de calcul : Prime d&#39;ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)</span></div>"
+      }
+    ],
+    "agg12": {
+      "baseSMH": 30760,
+      "totalAnnual": 32047.8,
+      "totalMonthly": 2670.65,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1287.8,
+          "items": ["Prime d'ancienneté conventionnelle = 1287.8"]
+        }
+      ]
+    },
+    "agg13": {
+      "baseSMH": 30760,
+      "totalAnnual": 32047.8,
+      "totalMonthly": 2465.22,
+      "includedInSmh": [],
+      "sections": [
+        {
+          "label": "Primes hors SMH",
+          "subtotal": 1287.8,
+          "items": ["Prime d'ancienneté conventionnelle = 1287.8"]
+        }
+      ]
+    },
+    "assietteSmh": {
+      "total": 30760,
+      "inclus": [],
+      "exclus": ["Prime d'ancienneté conventionnelle"]
+    },
+    "tauxHoraireBase": 16.9008,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Une prime d'ancienneté d'entreprise (accord) entre dans la comparaison au SMH ; la prime d'ancienneté de branche seule en est exclue. Les majorations et primes hors assiette s'ajoutent en plus."
+      }
+    ],
+    "hintsAssietteSmh": [
+      {
+        "type": "info",
+        "html": "<span><strong>Inclus :</strong><br>Base.</span>"
+      },
+      {
+        "type": "info",
+        "html": "<span><strong>Exclus :</strong><br>Prime d'ancienneté conventionnelle.</span>"
+      }
+    ],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 32048,
+        "total": 32047.8
+      },
+      {
+        "year": 2027,
+        "salary": 32908,
+        "total": 32262.43
+      },
+      {
+        "year": 2028,
+        "salary": 33789,
+        "total": 32477.06
+      },
+      {
+        "year": 2029,
+        "salary": 34693,
+        "total": 32691.69
+      },
+      {
+        "year": 2030,
+        "salary": 35619,
+        "total": 32906.32
+      },
+      {
+        "year": 2031,
+        "salary": 36568,
+        "total": 33120.96
+      }
+    ]
+  },
+  "rep:A2-estimation": {
+    "active": {
+      "groupe": "A",
+      "classe": 2
+    },
+    "scenario": "non-cadre",
+    "baseSMH": 22100,
+    "accord": null,
+    "nbMoisImpose": null,
+    "details": [],
+    "agg12": {
+      "baseSMH": 22100,
+      "totalAnnual": 22100,
+      "totalMonthly": 1841.67,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "agg13": {
+      "baseSMH": 22100,
+      "totalAnnual": 22100,
+      "totalMonthly": 1700,
+      "includedInSmh": [],
+      "sections": []
+    },
+    "assietteSmh": {
+      "total": 22100,
+      "inclus": [],
+      "exclus": []
+    },
+    "tauxHoraireBase": 12.1426,
+    "hints": [
+      {
+        "type": "info",
+        "html": "Ce montant est le minimum conventionnel. Prime d'ancienneté de branche à partir de 3 ans (CCNM). Avec un accord d'entreprise, une prime d'ancienneté d'entreprise peut aussi compter pour la comparaison au SMH une fois le seuil atteint."
+      }
+    ],
+    "hintsAssietteSmh": [],
+    "projection5ans": [
+      {
+        "year": 2026,
+        "salary": 22100,
+        "total": 22100
+      },
+      {
+        "year": 2027,
+        "salary": 22542,
+        "total": 22100
+      },
+      {
+        "year": 2028,
+        "salary": 22993,
+        "total": 22100
+      },
+      {
+        "year": 2029,
+        "salary": 23816,
+        "total": 22442.72
+      },
+      {
+        "year": 2030,
+        "salary": 24416,
+        "total": 22556.97
+      },
+      {
+        "year": 2031,
+        "salary": 25031,
+        "total": 22671.21
+      }
+    ]
+  }
+}

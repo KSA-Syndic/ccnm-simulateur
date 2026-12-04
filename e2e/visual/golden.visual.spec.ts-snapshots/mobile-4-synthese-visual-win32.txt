@@ -1,0 +1,59 @@
+Calcul des arriérés de salaire
+
+Saisissez vos salaires réels mois par mois pour calculer précisément vos arriérés
+
+Informations nécessaires
+Date d'embauche
+Options et autres informations
+Saisie de vos salaires par mois
+
+Saisissez votre salaire mensuel brut pour chaque mois. Le graphique ci-dessous montre l'évolution du salaire dû au fil du temps.
+
+Saisissez le total brut de vos bulletins (toutes rubriques). Le « dû » est le minimum conventionnel calculé par le simulateur (indicatif). 
+
+Inclus :
+Base (grille du minimum hiérarchique).
+Exclus :
+majorations et primes variables selon vos modalités.
+
+35 / 35 mois saisis
+Saisie groupée des salaires
+Calculer les arriérés
+Résultats du calcul
+Résumé par année civile
+Période
+janv. 2024 → nov. 2026
+Années avec écart
+3 sur 3
+Total des arriérés
+4 366 €
+ANNÉE
+PERÇU → DÛ
+ÉCART
+2024 (12 Mois)
+23 430 € → 24 257 €
+- 827 €
+2025 (12 Mois)
+23 430 € → 24 782 €
+- 1 352 €
+2026 (11 Mois)
+21 425 € → 23 612 €
+- 2 187 €
+Détail mois par mois
+Générer mon rapport d'arriérés
+Guide juridique et prochaines étapes
+1 / 6
+1
+Vérification des informations
+
+Avant toute démarche, vérifiez attentivement que toutes les informations sont correctes :
+
+Votre classification (Groupe/Classe)
+Votre ancienneté dans l'entreprise
+Les dates (embauche, changement de classification, rupture si applicable)
+Les salaires saisis mois par mois
+
+Conseil : Comparez avec vos bulletins de paie et votre contrat de travail.
+
+‹
+Retour

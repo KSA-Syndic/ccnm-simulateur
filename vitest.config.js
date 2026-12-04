@@ -2,6 +2,9 @@ import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 import { resolve } from 'path';
 
+// Dates : mêmes résultats en local et en CI (frise, mois, libellés).
+process.env.TZ = 'Europe/Paris';
+
 export default defineConfig({
     plugins: [vue()],
     resolve: {

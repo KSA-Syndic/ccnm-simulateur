@@ -13,6 +13,13 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { browserName: 'chromium' },
+      testIgnore: /visual\//,
+    },
+    {
+      // Filet visuel du refacto : `npm run e2e:visual` (baselines locales).
+      name: 'visual',
+      use: { browserName: 'chromium' },
+      testMatch: /visual\/.*\.spec\.ts/,
     },
   ],
   webServer: {

@@ -1,0 +1,1195 @@
+{
+  "periodes": [
+    {
+      "label": "janv. 2025",
+      "periodKey": "2025-01",
+      "salaireDu": 2778,
+      "salaireVerse": 2738,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "févr. 2025",
+      "periodKey": "2025-02",
+      "salaireDu": 3055,
+      "salaireVerse": 2990,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "mars 2025",
+      "periodKey": "2025-03",
+      "salaireDu": 3055,
+      "salaireVerse": 2965,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "avr. 2025",
+      "periodKey": "2025-04",
+      "salaireDu": 3055,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "mai 2025",
+      "periodKey": "2025-05",
+      "salaireDu": 3055,
+      "salaireVerse": 2990,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "juin 2025",
+      "periodKey": "2025-06",
+      "salaireDu": 3055,
+      "salaireVerse": 2965,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "juil. 2025",
+      "periodKey": "2025-07",
+      "salaireDu": 3055,
+      "salaireVerse": 3015,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "août 2025",
+      "periodKey": "2025-08",
+      "salaireDu": 3055,
+      "salaireVerse": 2990,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "sept. 2025",
+      "periodKey": "2025-09",
+      "salaireDu": 3055,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "oct. 2025",
+      "periodKey": "2025-10",
+      "salaireDu": 3055,
+      "salaireVerse": 3015,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "nov. 2025",
+      "periodKey": "2025-11",
+      "salaireDu": 3055,
+      "salaireVerse": 2990,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "déc. 2025",
+      "periodKey": "2025-12",
+      "salaireDu": 3055,
+      "salaireVerse": 2965,
+      "mensuelDuBase": 3055,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "janv. 2026",
+      "periodKey": "2026-01",
+      "salaireDu": 3080,
+      "salaireVerse": 3040,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "févr. 2026",
+      "periodKey": "2026-02",
+      "salaireDu": 3080,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "mars 2026",
+      "periodKey": "2026-03",
+      "salaireDu": 3080,
+      "salaireVerse": 2990,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "avr. 2026",
+      "periodKey": "2026-04",
+      "salaireDu": 3080,
+      "salaireVerse": 3040,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "mai 2026",
+      "periodKey": "2026-05",
+      "salaireDu": 3080,
+      "salaireVerse": 3015,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "juin 2026",
+      "periodKey": "2026-06",
+      "salaireDu": 3080,
+      "salaireVerse": 2990,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "juil. 2026",
+      "periodKey": "2026-07",
+      "salaireDu": 3080,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "août 2026",
+      "periodKey": "2026-08",
+      "salaireDu": 3080,
+      "salaireVerse": 3015,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "sept. 2026",
+      "periodKey": "2026-09",
+      "salaireDu": 3080,
+      "salaireVerse": 2990,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "oct. 2026",
+      "periodKey": "2026-10",
+      "salaireDu": 3080,
+      "salaireVerse": 3040,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    },
+    {
+      "label": "nov. 2026",
+      "periodKey": "2026-11",
+      "salaireDu": 3080,
+      "salaireVerse": 3015,
+      "mensuelDuBase": 3080,
+      "primesVerseesCeMois": 0,
+      "primesVerseesLabels": [],
+      "estMois13eMois": false
+    }
+  ],
+  "summary": {
+    "totalArretees": 1235,
+    "detailsParAnnee": [
+      {
+        "annee": 2025,
+        "nbMoisSaisis": 10,
+        "totalDu": 30273,
+        "totalReel": 29623,
+        "ecart": 650
+      },
+      {
+        "annee": 2026,
+        "nbMoisSaisis": 9,
+        "totalDu": 27720,
+        "totalReel": 27135,
+        "ecart": 585
+      }
+    ],
+    "detailMois": [
+      {
+        "periode": "janv. 2025",
+        "salaireMensuelReel": 2738,
+        "salaireMensuelDu": 2778,
+        "difference": 40,
+        "periodKey": "2025-01",
+        "mensuelDuBase": 3055,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "févr. 2025",
+        "salaireMensuelReel": 2990,
+        "salaireMensuelDu": 3055,
+        "difference": 65,
+        "periodKey": "2025-02",
+        "mensuelDuBase": 3055,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "mars 2025",
+        "salaireMensuelReel": 2965,
+        "salaireMensuelDu": 3055,
+        "difference": 90,
+        "periodKey": "2025-03",
+        "mensuelDuBase": 3055,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "mai 2025",
+        "salaireMensuelReel": 2990,
+        "salaireMensuelDu": 3055,
+        "difference": 65,
+        "periodKey": "2025-05",
+        "mensuelDuBase": 3055,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "juin 2025",
+        "salaireMensuelReel": 2965,
+        "salaireMensuelDu": 3055,
+        "difference": 90,
+        "periodKey": "2025-06",
+        "mensuelDuBase": 3055,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "juil. 2025",
+        "salaireMensuelReel": 3015,
+        "salaireMensuelDu": 3055,
+        "difference": 40,
+        "periodKey": "2025-07",
+        "mensuelDuBase": 3055,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "août 2025",
+        "salaireMensuelReel": 2990,
+        "salaireMensuelDu": 3055,
+        "difference": 65,
+        "periodKey": "2025-08",
+        "mensuelDuBase": 3055,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "oct. 2025",
+        "salaireMensuelReel": 3015,
+        "salaireMensuelDu": 3055,
+        "difference": 40,
+        "periodKey": "2025-10",
+        "mensuelDuBase": 3055,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "nov. 2025",
+        "salaireMensuelReel": 2990,
+        "salaireMensuelDu": 3055,
+        "difference": 65,
+        "periodKey": "2025-11",
+        "mensuelDuBase": 3055,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "déc. 2025",
+        "salaireMensuelReel": 2965,
+        "salaireMensuelDu": 3055,
+        "difference": 90,
+        "periodKey": "2025-12",
+        "mensuelDuBase": 3055,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "janv. 2026",
+        "salaireMensuelReel": 3040,
+        "salaireMensuelDu": 3080,
+        "difference": 40,
+        "periodKey": "2026-01",
+        "mensuelDuBase": 3080,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "mars 2026",
+        "salaireMensuelReel": 2990,
+        "salaireMensuelDu": 3080,
+        "difference": 90,
+        "periodKey": "2026-03",
+        "mensuelDuBase": 3080,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "avr. 2026",
+        "salaireMensuelReel": 3040,
+        "salaireMensuelDu": 3080,
+        "difference": 40,
+        "periodKey": "2026-04",
+        "mensuelDuBase": 3080,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "mai 2026",
+        "salaireMensuelReel": 3015,
+        "salaireMensuelDu": 3080,
+        "difference": 65,
+        "periodKey": "2026-05",
+        "mensuelDuBase": 3080,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "juin 2026",
+        "salaireMensuelReel": 2990,
+        "salaireMensuelDu": 3080,
+        "difference": 90,
+        "periodKey": "2026-06",
+        "mensuelDuBase": 3080,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "août 2026",
+        "salaireMensuelReel": 3015,
+        "salaireMensuelDu": 3080,
+        "difference": 65,
+        "periodKey": "2026-08",
+        "mensuelDuBase": 3080,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "sept. 2026",
+        "salaireMensuelReel": 2990,
+        "salaireMensuelDu": 3080,
+        "difference": 90,
+        "periodKey": "2026-09",
+        "mensuelDuBase": 3080,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "oct. 2026",
+        "salaireMensuelReel": 3040,
+        "salaireMensuelDu": 3080,
+        "difference": 40,
+        "periodKey": "2026-10",
+        "mensuelDuBase": 3080,
+        "primesVerseesCeMois": 0
+      },
+      {
+        "periode": "nov. 2026",
+        "salaireMensuelReel": 3015,
+        "salaireMensuelDu": 3080,
+        "difference": 65,
+        "periodKey": "2026-11",
+        "mensuelDuBase": 3080,
+        "primesVerseesCeMois": 0
+      }
+    ],
+    "dateDebutLabel": "janv. 2025",
+    "dateFinLabel": "nov. 2026",
+    "anneesAvecEcartCount": 2,
+    "nbAnnees": 2,
+    "conformeAuSMH": false
+  },
+  "legal": {
+    "neg": [],
+    "pos": [],
+    "hasAny": false
+  },
+  "annex": {
+    "totalArretees": 1235,
+    "pages": 3,
+    "sha256": "d50ca1c33a0123bba69389dfa49f259b80f98e92835de50ddda14d500c3f8957",
+    "texts": [
+      {
+        "page": 1,
+        "text": "Annexe — Rappel de salaire / arriérés"
+      },
+      {
+        "page": 1,
+        "text": "Détail indicatif des écarts par période (simulateur)"
+      },
+      {
+        "page": 1,
+        "text": "Convention collective nationale de la métallurgie (CCNM) 2026"
+      },
+      {
+        "page": 1,
+        "text": "Grille SMH effet 01/01/2026 · MAJ application 08/10/2026"
+      },
+      {
+        "page": 1,
+        "text": "Avenant du 20 février 2026 à la CCN Métallurgie (étendu par arrêté du 20 mai 2026, JO du 5 juin 2026)"
+      },
+      {
+        "page": 1,
+        "text": "Document établi le 15 novembre 2026"
+      },
+      {
+        "page": 1,
+        "text": "1. Informations du contrat (saisie assistant)"
+      },
+      {
+        "page": 1,
+        "text": ["Salarié"]
+      },
+      {
+        "page": 1,
+        "text": ["Camille Exemple"]
+      },
+      {
+        "page": 1,
+        "text": ["Employeur"]
+      },
+      {
+        "page": 1,
+        "text": ["Entreprise Test SAS"]
+      },
+      {
+        "page": 1,
+        "text": ["Classification"]
+      },
+      {
+        "page": 1,
+        "text": ["F11"]
+      },
+      {
+        "page": 1,
+        "text": ["Date d'embauche"]
+      },
+      {
+        "page": 1,
+        "text": ["6 janvier 2025"]
+      },
+      {
+        "page": 1,
+        "text": ["Périmètre retenu"]
+      },
+      {
+        "page": 1,
+        "text": ["SMH seul (assiette conventionnelle, Art. 140 CCNM)"]
+      },
+      {
+        "page": 1,
+        "text": ["Méthodologie associée"]
+      },
+      {
+        "page": 1,
+        "text": [
+          "Comparaison sur les minima conventionnels (recommandée pour une mise en demeure",
+          "ciblée sur le SMH)."
+        ]
+      },
+      {
+        "page": 1,
+        "text": ["Lissage mensuel (réglage assistant)"]
+      },
+      {
+        "page": 1,
+        "text": ["12 mois"]
+      },
+      {
+        "page": 1,
+        "text": "2. Paramètres de calcul (moteur simulateur)"
+      },
+      {
+        "page": 1,
+        "text": ["Classification"]
+      },
+      {
+        "page": 1,
+        "text": ["F11 (cadre)"]
+      },
+      {
+        "page": 1,
+        "text": ["Expérience professionnelle"]
+      },
+      {
+        "page": 1,
+        "text": ["1 an(s)"]
+      },
+      {
+        "page": 1,
+        "text": ["Référence annuelle (périmètre SMH", "seul, indicatif)"]
+      },
+      {
+        "page": 1,
+        "text": ["36 959 €"]
+      },
+      {
+        "page": 1,
+        "text": ["SMH barème débutants (< 2 ans)"]
+      },
+      {
+        "page": 1,
+        "text": ["28 430 €"]
+      },
+      {
+        "page": 1,
+        "text": ["Total annuel (tous éléments actifs,", "moteur)"]
+      },
+      {
+        "page": 1,
+        "text": ["36 959 €"]
+      },
+      {
+        "page": 1,
+        "text": ["Assiette SMH indicative (base + inclus", "SMH)"]
+      },
+      {
+        "page": 1,
+        "text": ["36 959 €"]
+      },
+      {
+        "page": 1,
+        "text": ["Type de forfait"]
+      },
+      {
+        "page": 1,
+        "text": ["Forfait jours (+30 %)"]
+      },
+      {
+        "page": 1,
+        "text": ["Temps de travail"]
+      },
+      {
+        "page": 1,
+        "text": ["Temps plein (100 %)"]
+      },
+      {
+        "page": 1,
+        "text": ["Base de calcul (lissage)"]
+      },
+      {
+        "page": 1,
+        "text": ["218 jours/an"]
+      },
+      {
+        "page": 1,
+        "text": ["Répartition mensuelle (assistant)"]
+      },
+      {
+        "page": 1,
+        "text": ["12 mois"]
+      },
+      {
+        "page": 1,
+        "text": ["Inclus SMH (actifs, libellés)"]
+      },
+      {
+        "page": 1,
+        "text": ["Forfait Jours (+30%)"]
+      },
+      {
+        "page": 1,
+        "text": ["Exclus SMH (actifs, libellés)"]
+      },
+      {
+        "page": 1,
+        "text": ["aucun"]
+      },
+      {
+        "page": 2,
+        "text": "3. Méthodologie (rappel)"
+      },
+      {
+        "page": 2,
+        "text": "Principe (Art. 140 CCNM, indicatif) : le SMH s'apprécie notamment sur l'année civile. L'assiette SMH du moteur inclut (éléments actifs) :"
+      },
+      {
+        "page": 2,
+        "text": "forfait jours (+30%). Éléments exclus (actifs) : aucun élément hors SMH actif."
+      },
+      {
+        "page": 2,
+        "text": "Jeu de données : grilles SMH et barèmes débutants issus de la configuration simulateur ; années repérées sur la frise : 2025, 2026."
+      },
+      {
+        "page": 2,
+        "text": "Les montants « dû » par mois sur la frise sont issus du lissage 12 mois appliqué au total annuel du moteur (simplification UI - le calcul"
+      },
+      {
+        "page": 2,
+        "text": "juridique exact peut imposer un salaire dû mois par mois)."
+      },
+      {
+        "page": 2,
+        "text": "Formule documentaire : écart mensuel = salaire dû affiché - salaire versé saisi ; totaux = sommes sur les périodes renseignées."
+      },
+      {
+        "page": 2,
+        "text": "4. Références juridiques (indicatif)"
+      },
+      {
+        "page": 2,
+        "text": "Références indicatives (à contrôler sur les textes en vigueur et le dossier) : CCNM Art. 140 et 141 (SMH) ; Code du travail L. 3245-1"
+      },
+      {
+        "page": 2,
+        "text": "(reclassement des salaires, prescription), L. 2254-2 (nullité des clauses inférieures au minimum)."
+      },
+      {
+        "page": 2,
+        "text": "5. Ressources utiles (liens externes)"
+      },
+      {
+        "page": 2,
+        "text": ["Convention collective de la métallurgie", "(CCNM) · Textes conventionnels (UIMM)"]
+      },
+      {
+        "page": 2,
+        "text": ["https://uimm.lafabriquedelavenir.fr/textes-conventionnels-metallurgie/"]
+      },
+      {
+        "page": 2,
+        "text": ["Section syndicale - site public"]
+      },
+      {
+        "page": 2,
+        "text": ["CFDT Kuhn Saverne - https://cfdt-kuhn.fr"]
+      },
+      {
+        "page": 2,
+        "text": "6. Résumé (périodes avec salaire versé renseigné)"
+      },
+      {
+        "page": 2,
+        "text": ["Nombre de périodes"]
+      },
+      {
+        "page": 2,
+        "text": "19"
+      },
+      {
+        "page": 2,
+        "text": ["Total salaire dû"]
+      },
+      {
+        "page": 2,
+        "text": "57 993 €"
+      },
+      {
+        "page": 2,
+        "text": ["Total salaire versé"]
+      },
+      {
+        "page": 2,
+        "text": "56 758 €"
+      },
+      {
+        "page": 2,
+        "text": ["Arriérés 2025 (10 mois)"]
+      },
+      {
+        "page": 2,
+        "text": "+ 650 €"
+      },
+      {
+        "page": 2,
+        "text": ["Arriérés 2026 (9 mois)"]
+      },
+      {
+        "page": 2,
+        "text": "+ 585 €"
+      },
+      {
+        "page": 2,
+        "text": ["Total arriérés (écarts annuels", "positifs)"]
+      },
+      {
+        "page": 2,
+        "text": "+ 1 235 €"
+      },
+      {
+        "page": 2,
+        "text": "7. Détail par période"
+      },
+      {
+        "page": 2,
+        "text": ["Période"]
+      },
+      {
+        "page": 2,
+        "text": ["Salaire dû"]
+      },
+      {
+        "page": 2,
+        "text": ["Salaire versé"]
+      },
+      {
+        "page": 2,
+        "text": ["Écart"]
+      },
+      {
+        "page": 2,
+        "text": ["janv. 2025"]
+      },
+      {
+        "page": 2,
+        "text": "2 778 €"
+      },
+      {
+        "page": 2,
+        "text": "2 738 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 40 €"
+      },
+      {
+        "page": 2,
+        "text": ["févr. 2025"]
+      },
+      {
+        "page": 2,
+        "text": "3 055 €"
+      },
+      {
+        "page": 2,
+        "text": "2 990 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 65 €"
+      },
+      {
+        "page": 2,
+        "text": ["mars 2025"]
+      },
+      {
+        "page": 2,
+        "text": "3 055 €"
+      },
+      {
+        "page": 2,
+        "text": "2 965 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 90 €"
+      },
+      {
+        "page": 2,
+        "text": ["mai 2025"]
+      },
+      {
+        "page": 2,
+        "text": "3 055 €"
+      },
+      {
+        "page": 2,
+        "text": "2 990 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 65 €"
+      },
+      {
+        "page": 2,
+        "text": ["juin 2025"]
+      },
+      {
+        "page": 2,
+        "text": "3 055 €"
+      },
+      {
+        "page": 2,
+        "text": "2 965 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 90 €"
+      },
+      {
+        "page": 2,
+        "text": ["juil. 2025"]
+      },
+      {
+        "page": 2,
+        "text": "3 055 €"
+      },
+      {
+        "page": 2,
+        "text": "3 015 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 40 €"
+      },
+      {
+        "page": 2,
+        "text": ["août 2025"]
+      },
+      {
+        "page": 2,
+        "text": "3 055 €"
+      },
+      {
+        "page": 2,
+        "text": "2 990 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 65 €"
+      },
+      {
+        "page": 2,
+        "text": ["oct. 2025"]
+      },
+      {
+        "page": 2,
+        "text": "3 055 €"
+      },
+      {
+        "page": 2,
+        "text": "3 015 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 40 €"
+      },
+      {
+        "page": 2,
+        "text": ["nov. 2025"]
+      },
+      {
+        "page": 2,
+        "text": "3 055 €"
+      },
+      {
+        "page": 2,
+        "text": "2 990 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 65 €"
+      },
+      {
+        "page": 2,
+        "text": ["déc. 2025"]
+      },
+      {
+        "page": 2,
+        "text": "3 055 €"
+      },
+      {
+        "page": 2,
+        "text": "2 965 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 90 €"
+      },
+      {
+        "page": 2,
+        "text": ["janv. 2026"]
+      },
+      {
+        "page": 2,
+        "text": "3 080 €"
+      },
+      {
+        "page": 2,
+        "text": "3 040 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 40 €"
+      },
+      {
+        "page": 2,
+        "text": ["mars 2026"]
+      },
+      {
+        "page": 2,
+        "text": "3 080 €"
+      },
+      {
+        "page": 2,
+        "text": "2 990 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 90 €"
+      },
+      {
+        "page": 2,
+        "text": ["avr. 2026"]
+      },
+      {
+        "page": 2,
+        "text": "3 080 €"
+      },
+      {
+        "page": 2,
+        "text": "3 040 €"
+      },
+      {
+        "page": 2,
+        "text": "+ 40 €"
+      },
+      {
+        "page": 3,
+        "text": ["Période"]
+      },
+      {
+        "page": 3,
+        "text": ["Salaire dû"]
+      },
+      {
+        "page": 3,
+        "text": ["Salaire versé"]
+      },
+      {
+        "page": 3,
+        "text": ["Écart"]
+      },
+      {
+        "page": 3,
+        "text": ["mai 2026"]
+      },
+      {
+        "page": 3,
+        "text": "3 080 €"
+      },
+      {
+        "page": 3,
+        "text": "3 015 €"
+      },
+      {
+        "page": 3,
+        "text": "+ 65 €"
+      },
+      {
+        "page": 3,
+        "text": ["juin 2026"]
+      },
+      {
+        "page": 3,
+        "text": "3 080 €"
+      },
+      {
+        "page": 3,
+        "text": "2 990 €"
+      },
+      {
+        "page": 3,
+        "text": "+ 90 €"
+      },
+      {
+        "page": 3,
+        "text": ["août 2026"]
+      },
+      {
+        "page": 3,
+        "text": "3 080 €"
+      },
+      {
+        "page": 3,
+        "text": "3 015 €"
+      },
+      {
+        "page": 3,
+        "text": "+ 65 €"
+      },
+      {
+        "page": 3,
+        "text": ["sept. 2026"]
+      },
+      {
+        "page": 3,
+        "text": "3 080 €"
+      },
+      {
+        "page": 3,
+        "text": "2 990 €"
+      },
+      {
+        "page": 3,
+        "text": "+ 90 €"
+      },
+      {
+        "page": 3,
+        "text": ["oct. 2026"]
+      },
+      {
+        "page": 3,
+        "text": "3 080 €"
+      },
+      {
+        "page": 3,
+        "text": "3 040 €"
+      },
+      {
+        "page": 3,
+        "text": "+ 40 €"
+      },
+      {
+        "page": 3,
+        "text": ["nov. 2026"]
+      },
+      {
+        "page": 3,
+        "text": "3 080 €"
+      },
+      {
+        "page": 3,
+        "text": "3 015 €"
+      },
+      {
+        "page": 3,
+        "text": "+ 65 €"
+      },
+      {
+        "page": 1,
+        "text": "Document indicatif généré automatiquement - ne remplace pas un conseil juridique professionnel."
+      },
+      {
+        "page": 1,
+        "text": "Page 1 / 3"
+      },
+      {
+        "page": 2,
+        "text": "Document indicatif généré automatiquement - ne remplace pas un conseil juridique professionnel."
+      },
+      {
+        "page": 2,
+        "text": "Page 2 / 3"
+      },
+      {
+        "page": 3,
+        "text": "Document indicatif généré automatiquement - ne remplace pas un conseil juridique professionnel."
+      },
+      {
+        "page": 3,
+        "text": "Page 3 / 3"
+      }
+    ],
+    "tables": [
+      {
+        "head": [],
+        "body": [
+          ["Salarié", "Camille Exemple"],
+          ["Employeur", "Entreprise Test SAS"],
+          ["Classification", "F11"],
+          ["Date d'embauche", "6 janvier 2025"]
+        ]
+      },
+      {
+        "head": [],
+        "body": [
+          ["Périmètre retenu", "SMH seul (assiette conventionnelle, Art. 140 CCNM)"],
+          [
+            "Méthodologie associée",
+            "Comparaison sur les minima conventionnels (recommandée pour une mise en demeure ciblée sur le SMH)."
+          ],
+          ["Lissage mensuel (réglage assistant)", "12 mois"]
+        ]
+      },
+      {
+        "head": [],
+        "body": [
+          ["Classification", "F11 (cadre)"],
+          ["Expérience professionnelle", "1 an(s)"],
+          ["Référence annuelle (périmètre SMH seul, indicatif)", "36 959 €"],
+          ["SMH barème débutants (< 2 ans)", "28 430 €"],
+          ["Total annuel (tous éléments actifs, moteur)", "36 959 €"],
+          ["Assiette SMH indicative (base + inclus SMH)", "36 959 €"],
+          ["Type de forfait", "Forfait jours (+30 %)"],
+          ["Temps de travail", "Temps plein (100 %)"],
+          ["Base de calcul (lissage)", "218 jours/an"],
+          ["Répartition mensuelle (assistant)", "12 mois"],
+          ["Inclus SMH (actifs, libellés)", "Forfait Jours (+30%)"],
+          ["Exclus SMH (actifs, libellés)", "aucun"]
+        ]
+      },
+      {
+        "head": [],
+        "body": [
+          [
+            "Convention collective de la métallurgie (CCNM) · Textes conventionnels (UIMM)",
+            "https://uimm.lafabriquedelavenir.fr/textes-conventionnels-metallurgie/"
+          ],
+          ["Section syndicale - site public", "CFDT Kuhn Saverne - https://cfdt-kuhn.fr"]
+        ]
+      },
+      {
+        "head": [],
+        "body": [
+          ["Nombre de périodes", "19"],
+          ["Total salaire dû", "57 993 €"],
+          ["Total salaire versé", "56 758 €"],
+          ["Arriérés 2025 (10 mois)", "+ 650 €"],
+          ["Arriérés 2026 (9 mois)", "+ 585 €"],
+          ["Total arriérés (écarts annuels positifs)", "+ 1 235 €"]
+        ]
+      },
+      {
+        "head": [["Période", "Salaire dû", "Salaire versé", "Écart"]],
+        "body": [
+          ["janv. 2025", "2 778 €", "2 738 €", "+ 40 €"],
+          ["févr. 2025", "3 055 €", "2 990 €", "+ 65 €"],
+          ["mars 2025", "3 055 €", "2 965 €", "+ 90 €"],
+          ["mai 2025", "3 055 €", "2 990 €", "+ 65 €"],
+          ["juin 2025", "3 055 €", "2 965 €", "+ 90 €"],
+          ["juil. 2025", "3 055 €", "3 015 €", "+ 40 €"],
+          ["août 2025", "3 055 €", "2 990 €", "+ 65 €"],
+          ["oct. 2025", "3 055 €", "3 015 €", "+ 40 €"],
+          ["nov. 2025", "3 055 €", "2 990 €", "+ 65 €"],
+          ["déc. 2025", "3 055 €", "2 965 €", "+ 90 €"],
+          ["janv. 2026", "3 080 €", "3 040 €", "+ 40 €"],
+          ["mars 2026", "3 080 €", "2 990 €", "+ 90 €"],
+          ["avr. 2026", "3 080 €", "3 040 €", "+ 40 €"],
+          ["mai 2026", "3 080 €", "3 015 €", "+ 65 €"],
+          ["juin 2026", "3 080 €", "2 990 €", "+ 90 €"],
+          ["août 2026", "3 080 €", "3 015 €", "+ 65 €"],
+          ["sept. 2026", "3 080 €", "2 990 €", "+ 90 €"],
+          ["oct. 2026", "3 080 €", "3 040 €", "+ 40 €"],
+          ["nov. 2026", "3 080 €", "3 015 €", "+ 65 €"]
+        ]
+      }
+    ]
+  },
+  "analytics": {
+    "totalArretees": 1235,
+    "dateDebut": "2025-01-01",
+    "dateFin": "2026-11-01",
+    "groupe": "F",
+    "classe": 11,
+    "nbMois": 12,
+    "accord": "non"
+  }
+}
