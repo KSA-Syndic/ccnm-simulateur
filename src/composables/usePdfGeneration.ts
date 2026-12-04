@@ -4,7 +4,8 @@ import { useSituationStore } from '../stores/situation';
 import { useAgreementStore } from '../stores/agreement';
 import { useUiStore } from '../stores/ui';
 import { computePdfRemunerationBreakdown } from '../domain/remuneration/compute';
-import { useWizardRemunerationInput } from './useWizardRemunerationInput';
+import { storeToRefs } from 'pinia';
+import { useRemunerationStore } from '@/stores/remuneration';
 import { buildPdfArrieresAnalyticsPayload, trackPdfArrieres } from '../infra/analytics';
 import { fileDateStamp } from '../domain/utils/date';
 import type { ExportDocumentsPayload } from '../domain/pdf/exportDocumentsPayload';
@@ -14,7 +15,7 @@ import { renderArreteesAnnex } from '../domain/pdf/arreteesAnnex';
 /** Export de l'annexe PDF arriérés : rassemble les données des stores, dessine, enregistre. */
 export function usePdfGeneration() {
   const generating = ref(false);
-  const wizardInput = useWizardRemunerationInput();
+  const { input: wizardInput } = storeToRefs(useRemunerationStore());
 
   async function generatePdf(infos: ExportDocumentsPayload) {
     generating.value = true;

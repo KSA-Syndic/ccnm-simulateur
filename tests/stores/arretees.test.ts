@@ -1,54 +1,61 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import '@/accords';
 import { useArreteesStore } from '@/stores/arretees';
-import type { ArreteesSummaryVue } from '@/domain/arretees/aggregateFromPeriodes';
+import { useWizardStore } from '@/stores/wizard';
 import { createFreshPinia } from '../helpers/pinia';
 
+/** Store des arriérés sur l'étape 4, embauche en janvier 2025 (frise de janvier à mars 2025). */
+function arreteesEtape4() {
+  const pinia = createFreshPinia();
+  useWizardStore(pinia).currentStep = 4;
+  const a = useArreteesStore(pinia);
+  a.dateEmbauche = '2025-01-01';
+  return a;
+}
+
 describe('useArreteesStore', () => {
-  it('setSalaireVerse met à jour la période ciblée', () => {
-    const pinia = createFreshPinia();
-    const a = useArreteesStore(pinia);
-    a.$patch({
-      periodes: [
-        { label: '2020', salaireDu: 30000, salaireVerse: undefined },
-        { label: '2021', salaireDu: 31000, salaireVerse: 28000 },
-      ],
-    });
-    a.setSalaireVerse(0, 29_500);
-    expect(a.periodes[0]?.salaireVerse).toBe(29_500);
-    expect(a.periodes[1]?.salaireVerse).toBe(28_000);
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2025, 2, 15));
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('frise calculée depuis la date d’embauche, salaire dû renseigné', () => {
+    const a = arreteesEtape4();
+    expect(a.periodes.map((p) => p.periodKey)).toEqual(['2025-01', '2025-02', '2025-03']);
+    expect(a.periodes.every((p) => p.salaireDu > 0)).toBe(true);
   });
 
-  it('setSalaireVerse réinitialise le résumé après calcul', () => {
-    const pinia = createFreshPinia();
-    const a = useArreteesStore(pinia);
-    const stubSummary = {
-      totalArretees: 200,
-      detailsParAnnee: [],
-      detailMois: [],
-      dateDebutLabel: 'x',
-      dateFinLabel: 'y',
-      anneesAvecEcartCount: 0,
-      nbAnnees: 0,
-      conformeAuSMH: false,
-    } as ArreteesSummaryVue;
-    a.$patch({
-      periodes: [
-        { label: 'janv. 2024', salaireDu: 3000, salaireVerse: 2800, periodKey: '2024-01' },
-      ],
-      summary: stubSummary,
-    });
-    a.setSalaireVerse(0, 2900);
+  it('setSalaireVerse met à jour la période ciblée', () => {
+    const a = arreteesEtape4();
+    a.setSalaireVerse(1, 1900);
+    expect(a.periodes.map((p) => p.salaireVerse)).toEqual([undefined, 1900, undefined]);
+    expect(a.salairesVerses).toEqual({ '2025-02': 1900 });
+  });
+
+  it('la synthèse suit la frise et disparaît à la saisie suivante', () => {
+    const a = arreteesEtape4();
+    a.setSalaireVerse(0, 1500);
+    a.summaryRequested = true;
+    expect(a.summary?.totalArretees).toBeGreaterThan(0);
+    a.setSalaireVerse(0, 1600);
     expect(a.summary).toBeNull();
   });
 
-  it('setSalaireVerse ignore un index hors tableau', () => {
-    const pinia = createFreshPinia();
-    const a = useArreteesStore(pinia);
-    a.$patch({
-      periodes: [{ label: '2020', salaireDu: 1000, salaireVerse: undefined }],
-    });
+  it('setSalaireVerse ignore un index hors frise', () => {
+    const a = arreteesEtape4();
     a.setSalaireVerse(99, 5000);
-    expect(a.periodes[0]?.salaireVerse).toBeUndefined();
+    expect(a.salairesVerses).toEqual({});
+  });
+
+  it('frise non recalculée tant que l’étape 4 est masquée', () => {
+    const a = arreteesEtape4();
+    const frise = a.periodesDues;
+    useWizardStore().currentStep = 2;
+    a.surSMHSeul = false;
+    expect(a.periodesDues).toBe(frise);
+    useWizardStore().currentStep = 4;
+    expect(a.periodesDues).not.toBe(frise);
   });
 
   it('changementClassification : complet seulement avec date et classe antérieure', () => {

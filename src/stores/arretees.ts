@@ -1,13 +1,25 @@
 import { defineStore } from 'pinia';
-import type { ArreteesSummaryVue } from '@/domain/arretees/aggregateFromPeriodes';
 import {
+  buildArreteesSummaryFromPeriodes,
+  type ArreteesSummaryVue,
+} from '@/domain/arretees/aggregateFromPeriodes';
+import {
+  appliquerSalairesVerses,
+  buildFriseArretees,
   resolveDateRupture,
   type ArreteePeriode,
   type ChangementClassification,
 } from '@/domain/arretees/timeline';
 import { getGroupeForClasse } from '@/domain/classification/engine';
+import { useRemunerationStore } from './remuneration';
+import { useUiStore } from './ui';
+import { useWizardStore } from './wizard';
 
-export type { ArreteePeriode };
+/**
+ * Dernière frise calculée par store (jusqu'à 120 mois de calcul) : réutilisée tant que ses
+ * paramètres ne changent pas, ou que l'étape 4 est masquée.
+ */
+const friseEnCache = new WeakMap<object, { signature: string; frise: ArreteePeriode[] }>();
 
 export const useArreteesStore = defineStore('arretees', {
   state: () => ({
@@ -19,10 +31,11 @@ export const useArreteesStore = defineStore('arretees', {
     dateRupture: '',
     accordEcrit: false,
     surSMHSeul: true,
-    periodes: [] as ArreteePeriode[],
+    /** Salaires versés saisis, par mois `YYYY-MM`. */
+    salairesVerses: {} as Record<string, number>,
     currentPeriodIndex: -1,
-    /** Synthèse affichée après « Calculer les arriérés » (null tant que non calculé). */
-    summary: null as ArreteesSummaryVue | null,
+    /** « Calculer les arriérés » demandé depuis la dernière saisie ou modification de la frise. */
+    summaryRequested: false,
   }),
   getters: {
     /** Changement de classification applicable (date d'effet + classe antérieure), sinon `null`. */
@@ -38,17 +51,44 @@ export const useArreteesStore = defineStore('arretees', {
         ? resolveDateRupture(state.dateEmbauche, state.dateRupture)
         : null;
     },
+    /** Mois de la frise et salaire dû ; recalculés seulement sur l'étape 4. */
+    periodesDues(): ArreteePeriode[] {
+      if (!this.dateEmbauche) return [];
+      const cache = friseEnCache.get(this);
+      if (cache && useWizardStore().currentStep !== 4) return cache.frise;
+      const params = {
+        wizardInput: useRemunerationStore().input,
+        dateEmbauche: this.dateEmbauche,
+        nbMois: useUiStore().nbMoisEffectif,
+        smhSeul: this.surSMHSeul,
+        changementClassification: this.changementClassification,
+        dateRupture: this.dateRuptureEffective,
+      };
+      const signature = JSON.stringify(params);
+      if (cache?.signature === signature) return cache.frise;
+      const frise = buildFriseArretees(params);
+      friseEnCache.set(this, { signature, frise });
+      return frise;
+    },
+    periodes(): ArreteePeriode[] {
+      return appliquerSalairesVerses(this.periodesDues, this.salairesVerses);
+    },
+    /** Synthèse affichée après « Calculer les arriérés ». */
+    summary(): ArreteesSummaryVue | null {
+      return this.summaryRequested ? buildArreteesSummaryFromPeriodes(this.periodes) : null;
+    },
   },
   actions: {
     setSalaireVerse(index: number, amount: number) {
-      const p = this.periodes[index];
-      if (p) {
-        p.salaireVerse = amount;
-        this.summary = null;
-      }
+      const key = this.periodes[index]?.periodKey;
+      if (!key) return;
+      this.salairesVerses = { ...this.salairesVerses, [key]: amount };
+      this.summaryRequested = false;
     },
   },
   persist: {
+    // Clé distincte de l'ancien format (frise et synthèse enregistrées telles quelles).
+    key: 'arretees-v2',
     storage: sessionStorage,
   },
 });

@@ -20,14 +20,15 @@ import {
 } from '../../domain/convention/nationalModalityState';
 import { resolveWizardTauxHoraireBase } from '../../domain/remuneration/compute';
 import { roundHourlyRate, roundToCents } from '../../domain/utils/rounding';
-import { useWizardRemunerationInput } from '../../composables/useWizardRemunerationInput';
+import { storeToRefs } from 'pinia';
+import { useRemunerationStore } from '@/stores/remuneration';
 import { NumericInput, AppTooltip } from '../../components/ui';
 import { CONFIG } from '../../domain/config';
 import { buildLegalTooltipContent } from '../../domain/tooltip/builders';
 
 const situation = useSituationStore();
 const wizard = useWizardStore();
-const wizardInput = useWizardRemunerationInput();
+const { input: wizardInput } = storeToRefs(useRemunerationStore());
 
 const rows = computed(() => {
   const profil = { isCadre: isCadre(wizard.classe), forfait: situation.forfait };

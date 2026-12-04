@@ -1,16 +1,17 @@
+import { defineStore } from 'pinia';
 import { computed } from 'vue';
-import { useWizardStore } from '../stores/wizard';
-import { useSituationStore } from '../stores/situation';
-import { useAgreementStore } from '../stores/agreement';
-import type { WizardRemunerationInput } from '../domain/remuneration/compute';
+import type { WizardRemunerationInput } from '@/domain/remuneration/compute';
+import { useAgreementStore } from './agreement';
+import { useSituationStore } from './situation';
+import { useWizardStore } from './wizard';
 
-/** Entrée moteur rémunération à partir des stores Pinia (résultat, PDF, arriérés). */
-export function useWizardRemunerationInput() {
+/** Entrée du moteur de rémunération, assemblée une fois pour tous les écrans et exports. */
+export const useRemunerationStore = defineStore('remuneration', () => {
   const wizard = useWizardStore();
   const situation = useSituationStore();
   const agreement = useAgreementStore();
 
-  return computed(
+  const input = computed(
     (): WizardRemunerationInput => ({
       mode: wizard.mode,
       groupe: wizard.groupe,
@@ -42,4 +43,6 @@ export function useWizardRemunerationInput() {
       },
     }),
   );
-}
+
+  return { input };
+});

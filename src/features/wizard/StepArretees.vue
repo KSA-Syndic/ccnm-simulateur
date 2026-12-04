@@ -5,17 +5,12 @@ import { usePdfGeneration } from '../../composables/usePdfGeneration';
 import { useWordGeneration } from '../../composables/useWordGeneration';
 import { useArreteesStore } from '../../stores/arretees';
 import { useWizardStore } from '../../stores/wizard';
-import {
-  buildMonthlyPeriods,
-  enrichPeriodesSalaireDuMensuel,
-  isPeriodeSaisie,
-  reporterSalairesVerses,
-} from '../../domain/arretees/timeline';
+import { isPeriodeSaisie } from '../../domain/arretees/timeline';
 import { CONFIG } from '../../domain/config';
 import { GROUPE_SELECT_LABELS } from '../../domain/ui/labels';
-import { buildArreteesSummaryFromPeriodes } from '../../domain/arretees/aggregateFromPeriodes';
 import { buildSmhAssietteHintBlocks } from '../../domain/hints/engine';
-import { useWizardRemunerationInput } from '../../composables/useWizardRemunerationInput';
+import { storeToRefs } from 'pinia';
+import { useRemunerationStore } from '@/stores/remuneration';
 import SalaryCurveView from '../arretees/SalaryCurveView.vue';
 import FloatingBlock from '../arretees/FloatingBlock.vue';
 import ArreteesResultsSummary from '../arretees/ArreteesResultsSummary.vue';
@@ -34,7 +29,7 @@ import { isCompleteIsoDateString } from '../../domain/utils/date';
 const { prevStep } = useWizardNavigation();
 const arretees = useArreteesStore();
 const wizard = useWizardStore();
-const wizardInput = useWizardRemunerationInput();
+const { input: wizardInput } = storeToRefs(useRemunerationStore());
 const { generating: generatingPdf, generatePdf } = usePdfGeneration();
 const { generating: generatingWord, generateWord } = useWordGeneration();
 const generating = computed(() => generatingPdf.value || generatingWord.value);
@@ -83,26 +78,14 @@ const arreteesAssietteComparaisonTooltip = computed(() =>
   buildWizardTooltipHtml('arreteesAssietteComparaison'),
 );
 
-function rebuildPeriodesFromDate(d: string) {
-  arretees.summary = null;
-  if (!d) {
-    arretees.periodes = [];
-    return;
-  }
-  const dateRupture = arretees.dateRuptureEffective;
-  const periodes = buildMonthlyPeriods(d, dateRupture);
-  enrichPeriodesSalaireDuMensuel(periodes, {
-    wizardInput: wizardInput.value,
-    dateEmbauche: d,
-    nbMois: ui.nbMoisEffectif,
-    smhSeul: arretees.surSMHSeul,
-    changementClassification: arretees.changementClassification,
-    dateRupture,
-  });
-  /** Les salaires versés déjà saisis restent acquis : seul le dû est recalculé. */
-  arretees.periodes = reporterSalairesVerses(periodes, arretees.periodes);
-  if (arretees.currentPeriodIndex >= periodes.length) arretees.currentPeriodIndex = -1;
-}
+/** Frise recalculée (date, classification, options…) : la synthèse est à redemander. */
+watch(
+  () => arretees.periodesDues,
+  (frise) => {
+    arretees.summaryRequested = false;
+    if (arretees.currentPeriodIndex >= frise.length) arretees.currentPeriodIndex = -1;
+  },
+);
 
 /** Classifications proposées pour la période antérieure au changement. */
 const classificationAvantOptions = Object.entries(CONFIG.GROUPE_CLASSES).flatMap(
@@ -171,8 +154,6 @@ function onCurveProgressKeydown(e: KeyboardEvent) {
 function clearDateEmbauche() {
   dateEmbauche.value = '';
   arretees.dateEmbauche = '';
-  arretees.periodes = [];
-  arretees.summary = null;
 }
 
 function resolvePointCoords(index: number) {
@@ -205,7 +186,6 @@ async function revealCurveAndOpenFirstSaisie() {
 async function commitDateEmbauche(v: string) {
   dateEmbauche.value = v;
   arretees.dateEmbauche = v;
-  rebuildPeriodesFromDate(v);
   await nextTick();
   if (arretees.periodes.length > 0) {
     await revealCurveAndOpenFirstSaisie();
@@ -226,51 +206,11 @@ function onDateEmbaucheChange(ev: Event) {
   void commitDateEmbauche(v);
 }
 
-/**
- * Les étapes restent montées (`v-show`) : une saisie aux étapes 1 à 3 ne recalcule pas la frise
- * (jusqu'à 120 mois) tant que l'étape 4 est masquée ; elle est recalculée au retour sur l'étape.
- */
-let friseObsolete = false;
-
-function rafraichirFrise() {
-  if (!dateEmbauche.value) return;
-  if (wizard.currentStep !== 4) {
-    friseObsolete = true;
-    return;
-  }
-  friseObsolete = false;
-  rebuildPeriodesFromDate(dateEmbauche.value);
-}
-
-/** Une seule reconstruction de la frise par cycle, quel que soit le paramètre modifié. */
-watch(
-  () => [
-    wizardInput.value,
-    ui.nbMoisEffectif,
-    arretees.surSMHSeul,
-    arretees.changementClassification,
-    arretees.dateRuptureEffective,
-  ],
-  rafraichirFrise,
-  { deep: true },
-);
-
-watch(
-  () => wizard.currentStep,
-  (step) => {
-    if (step === 4 && friseObsolete) rafraichirFrise();
-  },
-);
-
 onMounted(() => {
   const v = arretees.dateEmbauche;
   if (!isCompleteIsoDateString(v)) return;
   dateEmbauche.value = v;
   dateEmbaucheDraft.value = v;
-  /** Session restaurée : frise remise à jour (saisies conservées) et synthèse déjà calculée régénérée. */
-  const avaitSynthese = arretees.summary != null;
-  rebuildPeriodesFromDate(v);
-  if (avaitSynthese) arretees.summary = buildArreteesSummaryFromPeriodes(arretees.periodes);
 });
 
 function onPointClick(index: number) {
@@ -290,7 +230,7 @@ async function calculerArretees() {
     dispatchAppToast(WIZARD_TOASTS.arreteesAucunSalaireSaisi, 'warning');
     return;
   }
-  arretees.summary = buildArreteesSummaryFromPeriodes(arretees.periodes);
+  arretees.summaryRequested = true;
   await nextTick();
   arreteesResultsAnchorRef.value?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

@@ -4,7 +4,8 @@ import { useAgreementStore } from '../../stores/agreement';
 import { useSituationStore } from '../../stores/situation';
 import { useUiStore } from '../../stores/ui';
 import { useWizardNavigation } from '../../composables/useWizardNavigation';
-import { useWizardRemunerationInput } from '../../composables/useWizardRemunerationInput';
+import { storeToRefs } from 'pinia';
+import { useRemunerationStore } from '@/stores/remuneration';
 import { LEGAL_DISCLAIMER_RESULT, WIZARD_LABELS } from '../../domain/ui/labels';
 import { buildResultHintBlocks } from '../../domain/hints/engine';
 import { resolveWizardRemunerationElements } from '../../domain/remuneration/compute';
@@ -19,7 +20,7 @@ const agreement = useAgreementStore();
 const situation = useSituationStore();
 const ui = useUiStore();
 const { prevStep, goToStep } = useWizardNavigation();
-const wizardInput = useWizardRemunerationInput();
+const { input: wizardInput } = storeToRefs(useRemunerationStore());
 
 function onRecommencer() {
   if (!window.confirm(WIZARD_LABELS.restartConfirmMessage)) {

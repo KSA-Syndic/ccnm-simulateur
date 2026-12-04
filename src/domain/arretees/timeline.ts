@@ -192,18 +192,28 @@ export function enrichPeriodesSalaireDuMensuel(
   }
 }
 
-/** Reporte les salaires versés déjà saisis sur une frise recalculée (même mois `YYYY-MM`). */
-export function reporterSalairesVerses(
-  nouvelles: ArreteePeriode[],
-  anciennes: ReadonlyArray<ArreteePeriode>,
+/** Frise des arriérés : mois de l'embauche (ou de la CCNM) à aujourd'hui ou à la rupture, dû calculé. */
+export function buildFriseArretees(params: {
+  wizardInput: WizardRemunerationInput;
+  dateEmbauche: string;
+  nbMois: number;
+  smhSeul: boolean;
+  changementClassification?: ChangementClassification | null;
+  dateRupture?: string | null;
+}): ArreteePeriode[] {
+  if (!params.dateEmbauche) return [];
+  const periodes = buildMonthlyPeriods(params.dateEmbauche, params.dateRupture);
+  enrichPeriodesSalaireDuMensuel(periodes, params);
+  return periodes;
+}
+
+/** Salaires versés saisis (par mois `YYYY-MM`) reportés sur la frise. */
+export function appliquerSalairesVerses(
+  periodes: readonly ArreteePeriode[],
+  salairesVerses: Readonly<Record<string, number>>,
 ): ArreteePeriode[] {
-  const saisis = new Map<string, number>();
-  for (const p of anciennes) {
-    if (p.periodKey && isPeriodeSaisie(p)) saisis.set(p.periodKey, p.salaireVerse);
-  }
-  if (saisis.size === 0) return nouvelles;
-  return nouvelles.map((p) => {
-    const v = p.periodKey ? saisis.get(p.periodKey) : undefined;
+  return periodes.map((p) => {
+    const v = p.periodKey ? salairesVerses[p.periodKey] : undefined;
     return v === undefined ? p : { ...p, salaireVerse: v };
   });
 }

@@ -3,7 +3,7 @@ import type { WizardRemunerationInput } from '@/domain/remuneration/compute';
 import {
   buildMonthlyPeriods,
   enrichPeriodesSalaireDuMensuel,
-  reporterSalairesVerses,
+  appliquerSalairesVerses,
   resolveDateRupture,
 } from '@/domain/arretees/timeline';
 import { baseWizardInput as baseInput } from '../../helpers/remuneration';
@@ -150,12 +150,10 @@ describe('changement de classification', () => {
   });
 });
 
-describe('reporterSalairesVerses', () => {
-  it('conserve les salaires saisis des mois communs', () => {
-    const anciennes = buildMonthlyPeriods('2024-01-01').slice(0, 3);
-    anciennes[1]!.salaireVerse = 2100;
-    const nouvelles = buildMonthlyPeriods('2024-01-01').slice(0, 3);
-    const out = reporterSalairesVerses(nouvelles, anciennes);
+describe('appliquerSalairesVerses', () => {
+  it('reporte les salaires saisis sur les mois correspondants', () => {
+    const frise = buildMonthlyPeriods('2024-01-01').slice(0, 3);
+    const out = appliquerSalairesVerses(frise, { '2024-02': 2100 });
     expect(out.map((p) => p.salaireVerse)).toEqual([undefined, 2100, undefined]);
   });
 });

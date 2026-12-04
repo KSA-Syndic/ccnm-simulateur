@@ -1,17 +1,27 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import '@/accords';
 import { mount, flushPromises } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import FloatingBlock from '@/features/arretees/FloatingBlock.vue';
 import { useArreteesStore } from '@/stores/arretees';
+import { useWizardStore } from '@/stores/wizard';
+
+/** Frise de deux mois (embauche en janvier 2024, date du jour figée en février 2024). */
+function arreteesSurDeuxMois() {
+  setActivePinia(createPinia());
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2024, 1, 10));
+  useWizardStore().currentStep = 4;
+  const store = useArreteesStore();
+  store.dateEmbauche = '2024-01-01';
+  return store;
+}
 
 describe('FloatingBlock', () => {
+  afterEach(() => vi.useRealTimers());
+
   it('Entrée enchaîne sur le mois suivant et focus le champ', async () => {
-    setActivePinia(createPinia());
-    const store = useArreteesStore();
-    store.periodes = [
-      { label: 'Janv. 2024', salaireDu: 3000, salaireVerse: undefined },
-      { label: 'Févr. 2024', salaireDu: 3000, salaireVerse: undefined },
-    ];
+    const store = arreteesSurDeuxMois();
     store.currentPeriodIndex = 0;
 
     const focusSpy = vi.spyOn(HTMLInputElement.prototype, 'focus').mockImplementation(() => {});
@@ -37,9 +47,7 @@ describe('FloatingBlock', () => {
   });
 
   it('Échap ferme et émet dismissed', async () => {
-    setActivePinia(createPinia());
-    const store = useArreteesStore();
-    store.periodes = [{ label: 'Janv. 2024', salaireDu: 3000, salaireVerse: undefined }];
+    const store = arreteesSurDeuxMois();
     store.currentPeriodIndex = 0;
 
     const w = mount(FloatingBlock, { attachTo: document.body });

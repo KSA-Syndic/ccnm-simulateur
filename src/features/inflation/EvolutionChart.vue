@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref, watch, onBeforeUnmount, nextTick, computed } from 'vue';
 import { createChart, type ChartType } from '../../infra/adapters/chartjs';
-import { useWizardRemunerationInput } from '../../composables/useWizardRemunerationInput';
+import { storeToRefs } from 'pinia';
+import { useRemunerationStore } from '@/stores/remuneration';
 import {
   projectSalaryTotals,
   projectInflationTotals,
@@ -18,7 +19,7 @@ import { AppTooltip, NumericInput } from '../../components/ui';
 
 const evolutionInflationTooltip = buildWizardTooltipHtml('evolutionInflation');
 
-const wizardInput = useWizardRemunerationInput();
+const { input: wizardInput } = storeToRefs(useRemunerationStore());
 
 const detailsOpen = ref(false);
 const augmentationPromptDismissed = ref(false);
