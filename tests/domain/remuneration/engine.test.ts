@@ -6,7 +6,7 @@ import {
   buildComputeContext,
 } from '@/domain/remuneration/engine';
 import { type ElementDef, SEMANTIC_ID } from '@/domain/types';
-import type { Agreement } from '@/domain/agreements/interface';
+import type { Agreement } from '@/domain/agreements/agreement';
 import { annualFromMonthly } from '@/domain/utils/rounding';
 import { makeCtx } from '../../helpers/computeContext';
 

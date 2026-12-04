@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import '@/accords/kuhn';
+import '@/accords';
 import { getAgreement } from '@/domain/agreements/registry';
-import { getAccordElementDefsForRemuneration } from '@/domain/agreements/accord-element-defs';
-import { applyAccordPrimeRateOverridesFromSituation } from '@/domain/remuneration/accordRateOverrides';
+import { getAccordDefsForRemuneration } from '@/domain/agreements/elementDefs';
+import { applyPrimeOverrides } from '@/domain/remuneration/overrides';
 import { SEMANTIC_ID } from '@/domain/types';
 
-describe('applyAccordPrimeRateOverridesFromSituation', () => {
+describe('applyPrimeOverrides (primes d’accord)', () => {
   it('surcharge le taux majoration horaire accord', () => {
     const doc = getAgreement('kuhn')!;
-    const defs = getAccordElementDefsForRemuneration(doc);
+    const defs = getAccordDefsForRemuneration(doc);
     const maj = defs.find((d) => d.semanticId === 'majorationNuitPosteMatin');
     expect(maj?.computeMode).toMatchObject({ mode: 'heuresXtaux' });
 
-    const patched = applyAccordPrimeRateOverridesFromSituation(defs, {
+    const patched = applyPrimeOverrides(defs, {
       majorationNuitPosteMatin: 0.2,
     });
     const updated = patched.find((d) => d.semanticId === 'majorationNuitPosteMatin');
@@ -22,8 +22,8 @@ describe('applyAccordPrimeRateOverridesFromSituation', () => {
 
   it('surcharge le montant horaire prime équipe', () => {
     const doc = getAgreement('kuhn')!;
-    const defs = getAccordElementDefsForRemuneration(doc);
-    const patched = applyAccordPrimeRateOverridesFromSituation(defs, {
+    const defs = getAccordDefsForRemuneration(doc);
+    const patched = applyPrimeOverrides(defs, {
       [SEMANTIC_ID.PRIME_EQUIPE]: 0.9,
     });
     const pe = patched.find((d) => d.semanticId === SEMANTIC_ID.PRIME_EQUIPE);

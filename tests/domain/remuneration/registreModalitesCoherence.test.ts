@@ -4,7 +4,7 @@ import {
   NATIONAL_MODALITY_ENTRIES,
   getNationalPrimeOverrideRows,
 } from '@/domain/convention/nationalModalityRegistry';
-import { applyNationalPrimeOverridesToConventionDefs } from '@/domain/remuneration/nationalOverrides';
+import { applyPrimeOverrides } from '@/domain/remuneration/overrides';
 import { baseWizardInput, computeDetails } from '../../helpers/remuneration';
 
 /**
@@ -46,9 +46,7 @@ describe('Registre modalités — cohérence UI / moteur / overrides', () => {
       expect(details.some((d) => d.semanticId === entry.semanticId && d.amount > 0)).toBe(true);
 
       if (entry.allowUserOverride && entry.overrideKind) {
-        const patched = applyNationalPrimeOverridesToConventionDefs(defs, {
-          nationalPrimeOverrides: { [entry.semanticId]: 99 },
-        });
+        const patched = applyPrimeOverrides(defs, { [entry.semanticId]: 99 });
         const patchedDef = patched.find((d) => d.semanticId === entry.semanticId);
         expect(patchedDef).toBeDefined();
         expect(patchedDef).not.toEqual(def);

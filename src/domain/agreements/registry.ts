@@ -1,21 +1,20 @@
-import { type Agreement, validateAgreement } from './interface';
+import type { Agreement } from './agreement';
 
-const agreementsRegistry = new Map<string, Agreement>();
+const agreements = new Map<string, Agreement>();
 
-export function registerAgreement(agreement: unknown): boolean {
-  if (!validateAgreement(agreement)) {
-    console.error(
-      `Cannot register agreement ${(agreement as Record<string, unknown>)?.['id'] ?? 'unknown'}: validation failed`,
-    );
-    return false;
+export function registerAgreement(agreement: Agreement): void {
+  if (agreements.has(agreement.id)) {
+    throw new Error(`Accord « ${agreement.id} » déclaré deux fois.`);
   }
-  agreementsRegistry.set(agreement.id, agreement);
-  return true;
+  agreements.set(agreement.id, agreement);
 }
 
 export function getAgreement(id: string): Agreement | null {
-  if (!id) return null;
-  return agreementsRegistry.get(id) ?? null;
+  return agreements.get(id) ?? null;
+}
+
+export function listAgreements(): Agreement[] {
+  return [...agreements.values()];
 }
 
 /** Accord effectivement appliqué : chargé (URL / registre) et activé (« Appliquer l'accord »). */

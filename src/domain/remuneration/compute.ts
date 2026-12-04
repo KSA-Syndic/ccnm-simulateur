@@ -1,12 +1,10 @@
 import { CONFIG } from '../config';
 import { getActiveClassification, isCadre } from '../classification/engine';
 import { resolveActiveAgreement } from '../agreements/registry';
-import type { Agreement } from '../agreements/interface';
-import { getAccordElementDefsForRemuneration } from '../agreements/accord-element-defs';
-import { getAccordMajorationDefsForRemuneration } from '../agreements/accord-majoration-defs';
+import type { Agreement } from '../agreements/agreement';
+import { getAccordDefsForRemuneration } from '../agreements/elementDefs';
 import { getAllConventionDefs } from '../convention/catalog';
-import { applyAccordPrimeRateOverridesFromSituation } from './accordRateOverrides';
-import { applyNationalPrimeOverridesToConventionDefs } from './nationalOverrides';
+import { applyPrimeOverrides } from './overrides';
 import { aggregateRemunerationDetails, type AggregatedRemuneration } from './aggregate';
 import { enrichResolvedElementsTooltips } from '../tooltip/resultElementTooltips';
 import { buildComputeContext, resolveBySubstitution } from './engine';
@@ -15,7 +13,7 @@ import { resolveActivityRate } from './rates';
 import { resolvePointTerritorial } from './pointTerritorial';
 import { roundHourlyRate, roundToCents } from '../utils/rounding';
 import { computeSmhAssietteVerif, detailContributesToSmhAssiette } from './smhConformity';
-import type { ComputeContext, ElementDef, ElementResult } from '../types';
+import type { ComputeContext, ElementResult } from '../types';
 
 export type WizardSituationInput = {
   anciennete: number;
@@ -148,21 +146,6 @@ export function resolveWizardTauxHoraireBase(input: WizardRemunerationInput): nu
   return roundHourlyRate(prepareWizardCompute(input).ctx.tauxHoraireBase);
 }
 
-const accordDefsCache = new WeakMap<Agreement, readonly ElementDef[]>();
-
-/** Définitions accord (majorations + primes) — dérivées d'un accord immuable du registre, construites une fois. */
-export function getAccordDefsForRemuneration(accDoc: Agreement): readonly ElementDef[] {
-  let defs = accordDefsCache.get(accDoc);
-  if (!defs) {
-    defs = [
-      ...getAccordMajorationDefsForRemuneration(accDoc),
-      ...getAccordElementDefsForRemuneration(accDoc),
-    ];
-    accordDefsCache.set(accDoc, defs);
-  }
-  return defs;
-}
-
 /**
  * Éléments de rémunération résolus (convention + accord).
  * `tooltips: false` pour les calculs en boucle (arriérés, projection, PDF) qui n'affichent pas d'infobulle.
@@ -187,10 +170,11 @@ export function resolvePreparedRemunerationElements(
 ): WizardRemunerationResolved {
   const { active, baseSMH, state, ctx, accDoc } = prepared;
 
-  const convDefs = applyNationalPrimeOverridesToConventionDefs(getAllConventionDefs(), state);
-  const accordDefs = applyAccordPrimeRateOverridesFromSituation(
-    accDoc ? [...getAccordDefsForRemuneration(accDoc)] : [],
-    state.nationalPrimeOverrides as Record<string, unknown>,
+  const overrides = state.nationalPrimeOverrides as Record<string, unknown> | undefined;
+  const convDefs = applyPrimeOverrides(getAllConventionDefs(), overrides);
+  const accordDefs = applyPrimeOverrides(
+    accDoc ? getAccordDefsForRemuneration(accDoc) : [],
+    overrides,
   );
   const resolved = resolveBySubstitution(convDefs, accordDefs, ctx);
   const details =

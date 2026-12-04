@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import '@/accords/index';
+import '@/accords';
 import { SEMANTIC_ID } from '@/domain/types';
 import {
   computePdfRemunerationBreakdown,

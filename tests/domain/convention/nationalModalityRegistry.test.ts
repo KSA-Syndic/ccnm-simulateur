@@ -5,7 +5,7 @@ import {
   getNationalPrimeOverrideRows,
   NATIONAL_MODALITY_ENTRIES,
 } from '@/domain/convention/nationalModalityRegistry';
-import { applyNationalPrimeOverridesToConventionDefs } from '@/domain/remuneration/nationalOverrides';
+import { applyPrimeOverrides } from '@/domain/remuneration/overrides';
 import { SEMANTIC_ID } from '@/domain/types';
 
 describe('nationalModalityRegistry', () => {
@@ -39,9 +39,7 @@ describe('nationalModalityRegistry', () => {
 
   it('applyNationalPrimeOverrides utilise les kinds du registre (panier)', () => {
     const defs = buildNationalModalityElementDefs();
-    const patched = applyNationalPrimeOverridesToConventionDefs(defs, {
-      nationalPrimeOverrides: { [SEMANTIC_ID.PRIME_PANIER_NUIT]: 9.5 },
-    });
+    const patched = applyPrimeOverrides(defs, { [SEMANTIC_ID.PRIME_PANIER_NUIT]: 9.5 });
     const panier = patched.find((d) => d.semanticId === SEMANTIC_ID.PRIME_PANIER_NUIT);
     expect(panier?.computeMode).toMatchObject({
       mode: 'unitesXmontant',

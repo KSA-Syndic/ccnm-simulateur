@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { readURLParams } from '@/infra/browser';
 import { getAgreement, resolveActiveAgreement } from '../domain/agreements/registry';
-import { getNbMoisImpose } from '../domain/agreements/interface';
+import { getNbMoisImpose } from '../domain/agreements/agreement';
 
 export const useAgreementStore = defineStore('agreement', {
   state: () => ({

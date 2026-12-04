@@ -1,6 +1,6 @@
 import { CONFIG } from '../config';
-import type { Agreement, PrimeDef } from './interface';
-import { getPrimes, resolvePrimeSemanticId } from './interface';
+import type { Agreement, PrimeDef } from './agreement';
+import { getPrimes, resolvePrimeSemanticId } from './agreement';
 
 /** Heures par défaut affichées / injectées à l’activation d’une modalité horaire. */
 export function resolvePrimeDefaultHours(prime: PrimeDef): number {

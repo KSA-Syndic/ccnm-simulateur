@@ -1,5 +1,5 @@
 import { CONFIG } from '../config';
-import type { Agreement } from '../agreements/interface';
+import type { Agreement } from '../agreements/agreement';
 import type { ElementResult } from '../types';
 import { isCadre } from '../classification/engine';
 import { getSmhGridAnnual } from '../remuneration/smh';

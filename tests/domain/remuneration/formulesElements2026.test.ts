@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import '@/accords/index';
+import '@/accords';
 import { CONFIG } from '@/domain/config';
 import { annualFromMonthly } from '@/domain/utils/rounding';
 import { SEMANTIC_ID } from '@/domain/types';

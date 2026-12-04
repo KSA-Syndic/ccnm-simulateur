@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
-import '@/accords/index';
+import '@/accords';
 import SimulatorHeader from '@/components/SimulatorHeader.vue';
 import { SIMULATOR_SHELL } from '@/domain/ui/labels';
 import { useAgreementStore } from '@/stores/agreement';

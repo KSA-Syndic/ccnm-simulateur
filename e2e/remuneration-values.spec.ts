@@ -1,20 +1,12 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { test } from '@playwright/test';
-import '../src/accords';
 import { computeAnnualTotal } from '../src/domain/remuneration/compute';
 import { wizardStoresInputFromFixtureState } from '../tests/fixtures/fixtureState';
+import { profils } from './fixtures';
 import {
   goToStep2ViaEstimation,
   expectResultValueNear,
   setPointTerritorialLibre,
 } from './wizard-helpers';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const profils: { id: string; state: Record<string, unknown> }[] = JSON.parse(
-  readFileSync(join(__dirname, '../tests/fixtures/profils-remuneration.json'), 'utf8'),
-);
 
 function expectedAnnualTotalFromFixture(id: string): number {
   const p = profils.find((x) => x.id === id);

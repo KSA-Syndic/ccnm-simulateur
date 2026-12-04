@@ -1,7 +1,7 @@
-import { getMois13eVersement, type Agreement } from '../agreements/interface';
+import { getMois13eVersement, type Agreement } from '../agreements/agreement';
+import { getAccordDefsForRemuneration } from '../agreements/elementDefs';
 import {
   annualTotalFromResolved,
-  getAccordDefsForRemuneration,
   prepareWizardCompute,
   resolvePreparedRemunerationElements,
   type WizardComputeOverrides,

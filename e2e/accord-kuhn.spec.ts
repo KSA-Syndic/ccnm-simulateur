@@ -1,16 +1,8 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { test, expect } from '@playwright/test';
 import { computeAnnualTotal } from '../src/domain/remuneration/compute';
 import { wizardStoresInputFromFixtureState } from '../tests/fixtures/fixtureState';
+import { profils } from './fixtures';
 import { expectResultValueNear, goToStep2ViaEstimation } from './wizard-helpers';
-import '../src/accords';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const profils: { id: string; state: Record<string, unknown> }[] = JSON.parse(
-  readFileSync(join(__dirname, '../tests/fixtures/profils-remuneration.json'), 'utf8'),
-);
 
 test.describe('Accord Kuhn — URL ?accord=kuhn', () => {
   test('total aligné sur le moteur avec accord (profil C5 estimation)', async ({ page }) => {

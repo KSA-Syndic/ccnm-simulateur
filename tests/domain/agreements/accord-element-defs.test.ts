@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import '@/accords/kuhn';
+import '@/accords';
 import { getAgreement } from '@/domain/agreements/registry';
-import { getAccordElementDefsForRemuneration } from '@/domain/agreements/accord-element-defs';
+import { getAccordDefsForRemuneration } from '@/domain/agreements/elementDefs';
 import { getAllConventionDefs } from '@/domain/convention/catalog';
 import {
   buildComputeContext,
@@ -15,10 +15,10 @@ beforeAll(() => {
   expect(getAgreement('kuhn')).not.toBeNull();
 });
 
-describe('getAccordElementDefsForRemuneration', () => {
+describe('getAccordDefsForRemuneration', () => {
   it('produit une prime ancienneté substituable et des primes catalogue', () => {
     const ag = getAgreement('kuhn')!;
-    const defs = getAccordElementDefsForRemuneration(ag);
+    const defs = getAccordDefsForRemuneration(ag);
     const anciennete = defs.find((d) => d.semanticId === 'primeAnciennete');
     expect(anciennete?.replacesConvention).toBeUndefined();
     expect(anciennete?.computeMode).toMatchObject({
@@ -35,7 +35,7 @@ describe('getAccordElementDefsForRemuneration', () => {
 
   it('prime équipe accord (Kuhn) : unitesXmontant (151,67 h × 0,86 €/h), temps plein', () => {
     const ag = getAgreement('kuhn')!;
-    const def = getAccordElementDefsForRemuneration(ag).find((d) => d.id === 'primeEquipe');
+    const def = getAccordDefsForRemuneration(ag).find((d) => d.id === 'primeEquipe');
     expect(def).toBeDefined();
     const rawSmh = CONFIG.SMH[5] ?? 35200;
     const ctx = buildComputeContext(
@@ -68,7 +68,7 @@ describe('getAccordElementDefsForRemuneration', () => {
 
   it('prime équipe accord (Kuhn) : prorata 90 % sur les heures de référence mensuelles', () => {
     const ag = getAgreement('kuhn')!;
-    const def = getAccordElementDefsForRemuneration(ag).find((d) => d.id === 'primeEquipe');
+    const def = getAccordDefsForRemuneration(ag).find((d) => d.id === 'primeEquipe');
     expect(def).toBeDefined();
     const rawSmh = CONFIG.SMH[5] ?? 35200;
     const ctx = buildComputeContext(
@@ -101,7 +101,7 @@ describe('getAccordElementDefsForRemuneration', () => {
 
   it('prime équipe accord inactive si travail équipe faux', () => {
     const ag = getAgreement('kuhn')!;
-    const def = getAccordElementDefsForRemuneration(ag).find((d) => d.id === 'primeEquipe');
+    const def = getAccordDefsForRemuneration(ag).find((d) => d.id === 'primeEquipe');
     const rawSmh = CONFIG.SMH[5] ?? 35200;
     const ctx = buildComputeContext(
       {
@@ -132,7 +132,7 @@ describe('getAccordElementDefsForRemuneration', () => {
 
   it('prime vacances Kuhn : montantFixe 525 € si ancienneté ≥ 1 an, 0 sinon', () => {
     const ag = getAgreement('kuhn')!;
-    const def = getAccordElementDefsForRemuneration(ag).find((d) => d.id === 'primeVacances');
+    const def = getAccordDefsForRemuneration(ag).find((d) => d.id === 'primeVacances');
     expect(def?.computeMode).toMatchObject({ mode: 'montantFixe' });
     const rawSmh = CONFIG.SMH[5] ?? 35200;
     const stateBase = {
@@ -161,9 +161,7 @@ describe('getAccordElementDefsForRemuneration', () => {
 
   it('majoration nuit poste matin Kuhn : heures × taux horaire × 15 % (annuel)', () => {
     const ag = getAgreement('kuhn')!;
-    const def = getAccordElementDefsForRemuneration(ag).find(
-      (d) => d.id === 'majorationNuitPosteMatin',
-    );
+    const def = getAccordDefsForRemuneration(ag).find((d) => d.id === 'majorationNuitPosteMatin');
     expect(def?.computeMode).toMatchObject({
       mode: 'heuresXtaux',
       majorationSeule: true,
@@ -199,7 +197,7 @@ describe('getAccordElementDefsForRemuneration', () => {
 
   it('résout une prime ancienneté accord > CCN avec contexte de fixture', () => {
     const ag = getAgreement('kuhn')!;
-    const accordDefs = getAccordElementDefsForRemuneration(ag);
+    const accordDefs = getAccordDefsForRemuneration(ag);
     const convDefs = getAllConventionDefs();
     const rawSmh = CONFIG.SMH[5] ?? 35200;
     const ctx = buildComputeContext(

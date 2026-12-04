@@ -2,7 +2,12 @@
  * Construction HTML des tooltips « bloc légal » (gabarits, origines, primes).
  */
 import { escapeHTML, formatFrDecimalFixed, formatMoneyTooltipDetail } from '../utils/format';
-import { resolvePrimeSemanticId, type Agreement, type PrimeDef } from '../agreements/interface';
+import {
+  getPrimes,
+  resolvePrimeSemanticId,
+  type Agreement,
+  type PrimeDef,
+} from '../agreements/agreement';
 import { resolvePrimeDefaultHours, resolvePrimeOfficialValue } from '../agreements/primeUiDefaults';
 import { nationalPrimeOverrideValue } from '../convention/nationalModalityState';
 
@@ -180,7 +185,7 @@ export function buildAccordSummaryTooltip(
 
   const overrides = options?.nationalPrimeOverrides ?? {};
 
-  const primesListed = doc.primes.filter(
+  const primesListed = getPrimes(doc).filter(
     (p) =>
       (p.valueType === 'horaire' || p.valueType === 'majorationHoraire') &&
       p.stateKeyHeures &&
@@ -195,17 +200,17 @@ export function buildAccordSummaryTooltip(
     lines.push(`• ${p.label} : ${detail}`);
   }
 
-  for (const p of doc.primes) {
+  for (const p of getPrimes(doc)) {
     if (p.inclusDansSMH !== true) continue;
     lines.push(
       `• ${p.label} : incluse dans le SMH selon les paramètres de l'accord (réf. texte / simulateur).`,
     );
   }
 
-  const { seuil, plafond } = doc.anciennete;
-  lines.push(
-    `• Ancienneté accord : seuil ${String(seuil)} an(s), plafond ${String(plafond)} an(s).`,
-  );
+  if (doc.anciennete) {
+    const { seuil, plafond } = doc.anciennete;
+    lines.push(`• Ancienneté accord : seuil ${seuil} an(s), plafond ${plafond} an(s).`);
+  }
 
   const rep = doc.repartition13Mois;
   if (rep && typeof rep.actif === 'boolean') {

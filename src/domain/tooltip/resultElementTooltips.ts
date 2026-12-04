@@ -4,7 +4,7 @@
 import Decimal from 'decimal.js';
 import { CONFIG } from '../config';
 import { isCadre } from '../classification/engine';
-import type { Agreement } from '../agreements/interface';
+import type { Agreement } from '../agreements/agreement';
 import {
   buildResultTooltipContent,
   getAccordNomCourt,

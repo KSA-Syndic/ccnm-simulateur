@@ -8,7 +8,7 @@ import type { jsPDF } from 'jspdf';
 import type { UserOptions } from 'jspdf-autotable';
 import { CONFIG } from '../config';
 import { isCadre } from '../classification/engine';
-import { getPrimes, isFlagOn, type PrimeDef } from '../agreements/interface';
+import { getPrimes, isFlagOn, type PrimeDef } from '../agreements/agreement';
 import type { PdfRemunerationBreakdown } from '../remuneration/compute';
 import { formatFrDecimalFixed, formatMoney, formatTauxActivite } from '../utils/format';
 import {

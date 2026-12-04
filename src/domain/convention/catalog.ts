@@ -1,9 +1,9 @@
 import { CONFIG } from '../config';
-import { SEMANTIC_ID, type ElementDef, type ComputeContext } from '../types';
+import { SEMANTIC_ID, type ComputeContext, type ComputeRef, type ElementDef } from '../types';
 import { roundToEuro, annualFromMonthly } from '../utils/rounding';
 import { isCadre } from '../classification/engine';
 import { buildNationalModalityElementDefs } from './nationalModalityRegistry';
-import { isFlagOn } from '../agreements/interface';
+import { isFlagOn } from '../agreements/agreement';
 
 type Source = 'convention';
 const SRC: Source = 'convention';
@@ -67,102 +67,129 @@ export function getConventionPrimeDefs(): ElementDef[] {
   ];
 }
 
-const HS_SEUIL_CCN = CONFIG.HEURES_SUP_TRANCHE_1_MENSUELLES;
+const HS_SEUIL = CONFIG.HEURES_SUP_TRANCHE_1_MENSUELLES;
 
-/** Majorations CCNM : sujétions / HS — `inclusDansSMH: false` (voir docs/REGLES_METIER.md). */
-export function getConventionMajorationDefs(): ElementDef[] {
+type MajorationCle = 'nuit' | 'dimanche' | 'heuresSup25' | 'heuresSup50';
+type MajorationTextes = Pick<ElementDef, 'label' | 'sourceArticle' | 'conditionTexte'>;
+
+const SUJETION = 'CCNM art. 140 (sujétion — hors assiette SMH)';
+const MAJORATION_HS = 'CCNM art. 140 (majorations HS — hors assiette SMH)';
+const pct = (taux: number) => Math.round(taux * 100);
+
+/**
+ * Majorations horaires (nuit, dimanche, heures sup.) : mêmes règles d'activation et de calcul
+ * pour la convention et les accords ; seuls les taux et les textes changent. Hors assiette SMH.
+ */
+export function majorationDefs(
+  source: ElementDef['source'],
+  taux: Partial<Record<MajorationCle, number>>,
+  textes: (cle: MajorationCle, taux: number) => MajorationTextes,
+): ElementDef[] {
+  const def = (
+    cle: MajorationCle,
+    id: string,
+    semanticId: string,
+    heures: ComputeRef,
+    extra: Partial<ElementDef>,
+  ): ElementDef[] => {
+    const t = taux[cle];
+    if (t == null) return [];
+    return [
+      {
+        id,
+        semanticId,
+        kind: 'majoration',
+        source,
+        valueKind: 'pourcentage',
+        ...textes(cle, t),
+        computeMode: {
+          mode: 'heuresXtaux',
+          heures,
+          taux: { ref: 'constant', value: t },
+          base: { ref: 'context', key: 'tauxHoraireBase' },
+          majorationSeule: true,
+        },
+        inclusDansSMH: false,
+        ...extra,
+      },
+    ];
+  };
+  const heuresSup = (tranche: '25' | '50'): ComputeRef => ({
+    ref: 'heuresSupTranche',
+    stateKeyHeures: 'heuresSup',
+    seuilMensuel: HS_SEUIL,
+    tranche,
+  });
+  const hs = { stateKeyActif: 'travailHeuresSup', stateKeyHeures: 'heuresSup' };
   return [
-    {
-      id: 'majorationNuit',
-      semanticId: SEMANTIC_ID.MAJORATION_NUIT,
-      kind: 'majoration',
-      source: SRC,
-      valueKind: 'pourcentage',
-      label: 'Majoration de nuit conventionnelle',
-      activation: (ctx) =>
-        String(ctx.state['typeNuit'] ?? 'aucun') !== 'aucun' &&
-        Number(ctx.state['heuresNuit'] ?? 0) > 0,
-      computeMode: {
-        mode: 'heuresXtaux',
-        heures: { ref: 'state', key: 'heuresNuit' },
-        taux: { ref: 'constant', value: CONFIG.MAJORATIONS_CCN.nuit },
-        base: { ref: 'context', key: 'tauxHoraireBase' },
-        majorationSeule: true,
+    ...def(
+      'nuit',
+      'majorationNuit',
+      SEMANTIC_ID.MAJORATION_NUIT,
+      { ref: 'state', key: 'heuresNuit' },
+      {
+        activation: (ctx) =>
+          String(ctx.state['typeNuit'] ?? 'aucun') !== 'aucun' &&
+          Number(ctx.state['heuresNuit'] ?? 0) > 0,
       },
-      inclusDansSMH: false,
-      sourceArticle: 'CCNM art. 140 (sujétion — hors assiette SMH)',
-      conditionTexte: `+${Math.round(CONFIG.MAJORATIONS_CCN.nuit * 100)}% du taux horaire (heures mensuelles × base × taux, annualisées).`,
-    },
-    {
-      id: 'majorationDimanche',
-      semanticId: SEMANTIC_ID.MAJORATION_DIMANCHE,
-      kind: 'majoration',
-      source: SRC,
-      valueKind: 'pourcentage',
-      label: 'Majoration du dimanche conventionnelle',
-      activation: (ctx) =>
-        ctx.state['travailDimanche'] === true && Number(ctx.state['heuresDimanche'] ?? 0) > 0,
-      computeMode: {
-        mode: 'heuresXtaux',
-        heures: { ref: 'state', key: 'heuresDimanche' },
-        taux: { ref: 'constant', value: CONFIG.MAJORATIONS_CCN.dimanche },
-        base: { ref: 'context', key: 'tauxHoraireBase' },
-        majorationSeule: true,
+    ),
+    ...def(
+      'dimanche',
+      'majorationDimanche',
+      SEMANTIC_ID.MAJORATION_DIMANCHE,
+      { ref: 'state', key: 'heuresDimanche' },
+      {
+        activation: (ctx) =>
+          ctx.state['travailDimanche'] === true && Number(ctx.state['heuresDimanche'] ?? 0) > 0,
       },
-      sourceArticle: 'CCNM',
-      conditionTexte: `+${Math.round(CONFIG.MAJORATIONS_CCN.dimanche * 100)}% du taux horaire de base du minimum (SMH), comme les autres sujétions : heures mensuelles × base × taux, annualisées.`,
-    },
-    {
-      id: 'majorationHeuresSup25',
-      semanticId: SEMANTIC_ID.MAJORATION_HEURES_SUP_25,
-      kind: 'majoration',
-      source: SRC,
-      valueKind: 'pourcentage',
-      label: 'Majoration heures supplémentaires (+25%)',
-      conditionTexte: `Majoration sur la 1re tranche d'heures supplémentaires (jusqu'à ${HS_SEUIL_CCN} h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.`,
-      computeMode: {
-        mode: 'heuresXtaux',
-        heures: {
-          ref: 'heuresSupTranche',
-          stateKeyHeures: 'heuresSup',
-          seuilMensuel: HS_SEUIL_CCN,
-          tranche: '25',
-        },
-        taux: { ref: 'constant', value: CONFIG.MAJORATIONS_CCN.heuresSup25 },
-        base: { ref: 'context', key: 'tauxHoraireBase' },
-        majorationSeule: true,
-      },
-      stateKeyActif: 'travailHeuresSup',
-      stateKeyHeures: 'heuresSup',
-      inclusDansSMH: false,
-      sourceArticle: 'CCNM art. 140 (majorations HS — hors assiette SMH)',
-    },
-    {
-      id: 'majorationHeuresSup50',
-      semanticId: SEMANTIC_ID.MAJORATION_HEURES_SUP_50,
-      kind: 'majoration',
-      source: SRC,
-      valueKind: 'pourcentage',
-      label: 'Majoration heures supplémentaires (+50%)',
-      conditionTexte: `Majoration sur le reliquat d'heures supplémentaires (au-delà de ${HS_SEUIL_CCN} h/mois) : heures mensuelles × taux × +50 %, annualisées sur 12 mois.`,
-      computeMode: {
-        mode: 'heuresXtaux',
-        heures: {
-          ref: 'heuresSupTranche',
-          stateKeyHeures: 'heuresSup',
-          seuilMensuel: HS_SEUIL_CCN,
-          tranche: '50',
-        },
-        taux: { ref: 'constant', value: CONFIG.MAJORATIONS_CCN.heuresSup50 },
-        base: { ref: 'context', key: 'tauxHoraireBase' },
-        majorationSeule: true,
-      },
-      stateKeyActif: 'travailHeuresSup',
-      stateKeyHeures: 'heuresSup',
-      inclusDansSMH: false,
-      sourceArticle: 'CCNM art. 140 (majorations HS — hors assiette SMH)',
-    },
+    ),
+    ...def(
+      'heuresSup25',
+      'majorationHeuresSup25',
+      SEMANTIC_ID.MAJORATION_HEURES_SUP_25,
+      heuresSup('25'),
+      hs,
+    ),
+    ...def(
+      'heuresSup50',
+      'majorationHeuresSup50',
+      SEMANTIC_ID.MAJORATION_HEURES_SUP_50,
+      heuresSup('50'),
+      hs,
+    ),
   ];
+}
+
+const TEXTES_CONVENTION: Record<MajorationCle, (taux: number) => MajorationTextes> = {
+  nuit: (t) => ({
+    label: 'Majoration de nuit conventionnelle',
+    sourceArticle: SUJETION,
+    conditionTexte: `+${pct(t)}% du taux horaire (heures mensuelles × base × taux, annualisées).`,
+  }),
+  dimanche: (t) => ({
+    label: 'Majoration du dimanche conventionnelle',
+    sourceArticle: 'CCNM',
+    conditionTexte: `+${pct(t)}% du taux horaire de base du minimum (SMH), comme les autres sujétions : heures mensuelles × base × taux, annualisées.`,
+  }),
+  heuresSup25: () => ({
+    label: 'Majoration heures supplémentaires (+25%)',
+    sourceArticle: MAJORATION_HS,
+    conditionTexte: `Majoration sur la 1re tranche d'heures supplémentaires (jusqu'à ${HS_SEUIL} h/mois) : heures mensuelles × taux × +25 %, annualisées sur 12 mois.`,
+  }),
+  heuresSup50: () => ({
+    label: 'Majoration heures supplémentaires (+50%)',
+    sourceArticle: MAJORATION_HS,
+    conditionTexte: `Majoration sur le reliquat d'heures supplémentaires (au-delà de ${HS_SEUIL} h/mois) : heures mensuelles × taux × +50 %, annualisées sur 12 mois.`,
+  }),
+};
+
+export function getConventionMajorationDefs(): ElementDef[] {
+  const m = CONFIG.MAJORATIONS_CCN;
+  return majorationDefs(
+    'convention',
+    { nuit: m.nuit, dimanche: m.dimanche, heuresSup25: m.heuresSup25, heuresSup50: m.heuresSup50 },
+    (cle, t) => TEXTES_CONVENTION[cle](t),
+  );
 }
 
 function getConventionForfaitDefs(): ElementDef[] {

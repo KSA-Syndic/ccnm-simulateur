@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import '@/accords';
 import { getAgreement } from '@/domain/agreements/registry';
-import { getAccordElementDefsForRemuneration } from '@/domain/agreements/accord-element-defs';
-import { getAccordMajorationDefsForRemuneration } from '@/domain/agreements/accord-majoration-defs';
+import { getAccordDefsForRemuneration } from '@/domain/agreements/elementDefs';
 import { getConventionPrimeDefs, getConventionMajorationDefs } from '@/domain/convention/catalog';
 import { buildComputeContext, computeElement } from '@/domain/remuneration/engine';
 import { enrichResolvedElementsTooltips } from '@/domain/tooltip/resultElementTooltips';
@@ -68,7 +67,7 @@ describe('resultElementTooltips', () => {
       5,
       agreement as never,
     );
-    const def = getAccordMajorationDefsForRemuneration(agreement!).find(
+    const def = getAccordDefsForRemuneration(agreement!).find(
       (d) => d.semanticId === SEMANTIC_ID.MAJORATION_NUIT,
     )!;
     const result = computeElement(def, ctx);
@@ -110,7 +109,7 @@ describe('resultElementTooltips', () => {
       5,
       agreement as never,
     );
-    const def = getAccordElementDefsForRemuneration(agreement!).find(
+    const def = getAccordDefsForRemuneration(agreement!).find(
       (d) => d.semanticId === SEMANTIC_ID.PRIME_ANCIENNETE,
     )!;
     const result = computeElement(def, ctx);

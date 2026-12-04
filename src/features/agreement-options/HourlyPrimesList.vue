@@ -2,7 +2,7 @@
 import { computed, watch } from 'vue';
 import { useAgreementStore } from '../../stores/agreement';
 import { useSituationStore } from '../../stores/situation';
-import { resolvePrimeSemanticId, type PrimeDef } from '../../domain/agreements/interface';
+import { resolvePrimeSemanticId, type PrimeDef } from '../../domain/agreements/agreement';
 import { NumericInput, AppTooltip } from '../../components/ui';
 import AccordBadge from './AccordBadge.vue';
 import { CONFIG } from '../../domain/config';

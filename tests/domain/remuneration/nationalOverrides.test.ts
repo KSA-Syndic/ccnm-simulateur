@@ -1,14 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { SEMANTIC_ID } from '@/domain/types';
 import { getConventionPrimeDefs } from '@/domain/convention/catalog';
-import { applyNationalPrimeOverridesToConventionDefs } from '@/domain/remuneration/nationalOverrides';
+import { applyPrimeOverrides } from '@/domain/remuneration/overrides';
 
-describe('applyNationalPrimeOverridesToConventionDefs', () => {
+describe('applyPrimeOverrides (modalités nationales)', () => {
   it('déplacement : surcharge le taux horaire de base, pas un coefficient', () => {
     const defs = getConventionPrimeDefs();
-    const patched = applyNationalPrimeOverridesToConventionDefs(defs, {
-      nationalPrimeOverrides: { [SEMANTIC_ID.PRIME_DEPLACEMENT_PRO]: 18.5 },
-    });
+    const patched = applyPrimeOverrides(defs, { [SEMANTIC_ID.PRIME_DEPLACEMENT_PRO]: 18.5 });
     const def = patched.find((d) => d.semanticId === SEMANTIC_ID.PRIME_DEPLACEMENT_PRO)!;
     const mode = def.computeMode as {
       mode: string;

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import '@/accords/index';
+import '@/accords';
 import { useAgreementStore } from '@/stores/agreement';
 import { createFreshPinia } from '../helpers/pinia';
 

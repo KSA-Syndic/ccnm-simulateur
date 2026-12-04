@@ -7,7 +7,7 @@ import {
 } from '../utils/rounding';
 import { getSmhHourlyBaseRate, resolveActivityRate } from './rates';
 import { applySmhInclusionPolicy, applySmhInclusionPolicyToResult } from './smhConformity';
-import { getAccordInput, isFlagOn, type Agreement } from '../agreements/interface';
+import { getAccordInput, isFlagOn, type Agreement } from '../agreements/agreement';
 import type { ComputeRef, ComputeMode, ComputeContext, ElementDef, ElementResult } from '../types';
 
 export function resolveRef(ref: ComputeRef, ctx: ComputeContext): number {

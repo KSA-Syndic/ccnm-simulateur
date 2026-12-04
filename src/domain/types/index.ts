@@ -1,4 +1,4 @@
-import type { Agreement } from '../agreements/interface';
+import type { Agreement } from '../agreements/agreement';
 
 export const SEMANTIC_ID = {
   PRIME_ANCIENNETE: 'primeAnciennete',

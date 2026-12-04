@@ -1,9 +1,7 @@
-import { CONFIG } from '../domain/config';
-import { EDITEUR } from '../domain/ui/labels';
-import { type Agreement } from '../domain/agreements/interface';
-import { registerAgreement } from '../domain/agreements/registry';
+import { defineAgreement } from '@/domain/agreements/agreement';
+import { SEMANTIC_ID } from '@/domain/types';
 
-const KuhnAgreement: Agreement = {
+export default defineAgreement({
   id: 'kuhn',
   nom: 'Kuhn (UES KUHN SAS/KUHN MGM SAS)',
   nomCourt: 'Kuhn',
@@ -11,12 +9,11 @@ const KuhnAgreement: Agreement = {
   dateEffet: '2024-01-01',
   dateSignature: '2024-03-06',
 
+  // Prime d'entreprise, distincte de la prime de branche (art. 142) : dans l'assiette SMH.
   anciennete: {
     seuil: 2,
     plafond: 25,
     tousStatuts: true,
-    baseCalcul: 'salaire',
-    /** Prime d’entreprise : incluse dans l’assiette de comparaison au SMH (distincte de la prime d’ancienneté de branche, art. 142). */
     inclusDansSMH: true,
     barème: {
       2: 0.02,
@@ -38,28 +35,19 @@ const KuhnAgreement: Agreement = {
   },
 
   majorations: {
-    nuit: {
-      posteNuit: 0.2,
-      plageDebut: 20,
-      plageFin: 6,
-      seuilHeuresPosteNuit: 2,
-    },
+    nuit: { posteNuit: 0.2 },
     dimanche: 0.5,
-    heuresSupplementaires: {
-      majoration25: 0.25,
-      majoration50: 0.5,
-      contingent: 370,
-    },
+    heuresSupplementaires: { majoration25: 0.25, majoration50: 0.5 },
   },
 
   primes: [
     {
       id: 'primeEquipe',
+      semanticId: SEMANTIC_ID.PRIME_EQUIPE,
       label: "Prime d'équipe",
-      sourceValeur: 'accord',
       valueType: 'horaire',
-      unit: '€/h',
       valeurAccord: 0.86,
+      unit: '€/h',
       stateKeyActif: 'travailEquipe',
       stateKeyHeures: 'heuresEquipe',
       autoHeures: true,
@@ -72,11 +60,11 @@ const KuhnAgreement: Agreement = {
     },
     {
       id: 'primeVacances',
+      semanticId: SEMANTIC_ID.PRIME_VACANCES,
       label: 'Prime de vacances',
-      sourceValeur: 'accord',
       valueType: 'montant',
-      unit: '€',
       valeurAccord: 525,
+      unit: '€',
       stateKeyActif: 'primeVacances',
       defaultActif: true,
       inclusDansSMH: true,
@@ -88,10 +76,9 @@ const KuhnAgreement: Agreement = {
     {
       id: 'majorationNuitPosteMatin',
       label: 'Majoration heures de nuit (poste matin/AM)',
-      sourceValeur: 'accord',
       valueType: 'majorationHoraire',
-      unit: '%',
       valeurAccord: 0.15,
+      unit: '%',
       stateKeyActif: 'majorationNuitPosteMatin',
       stateKeyHeures: 'heuresMajorationNuitPosteMatin',
       defaultHeures: 0,
@@ -102,86 +89,43 @@ const KuhnAgreement: Agreement = {
     },
   ],
 
-  repartition13Mois: {
-    actif: true,
-    moisVersement: 11,
-    inclusDansSMH: true,
-  },
-
-  conges: {
-    nonCadres: [
-      { anciennete: 5, jours: 1 },
-      { anciennete: 14, jours: 2 },
-      { anciennete: 19, jours: 3 },
-    ],
-    cadres: [
-      { age: 30, anciennete: 1, jours: 2 },
-      { age: 35, anciennete: 2, jours: 3 },
-    ],
-  },
-
-  elements: [
-    {
-      id: 'primeVacances',
-      type: 'prime',
-      label: 'Prime de Vacances',
-      source: 'Accord Kuhn Art. 2.5',
-      conditionAnciennete: { type: 'annees_revolues', annees: 1, description: '1 an révolu' },
-      dateCle: "Au 1er juin de l'année",
-    },
-    {
-      id: 'primeAnciennete',
-      type: 'prime',
-      label: "Prime d'Ancienneté",
-      source: 'Accord Kuhn Art. 2.1',
-      conditionAnciennete: { type: 'annees_revolues', annees: 2, description: '2 ans révolus' },
-      dateCle: "Mois suivant l'anniversaire",
-      note: 'Assiette : rémunération de base brute.',
-    },
-    {
-      id: 'garantie13eMois',
-      type: 'garantie',
-      label: '13e mois (Garantie SMH)',
-      source: 'CCNM Art. 139',
-      conditionAnciennete: { type: 'proratise', description: 'Aucune (Proratisé)' },
-      dateCle: 'Versement selon usage entreprise',
-    },
-    {
-      id: 'primeEquipe',
-      type: 'prime',
-      label: "Prime d'Équipe",
-      source: 'Accord Kuhn Art. 2.2',
-      conditionAnciennete: { type: 'aucune', description: 'Aucune' },
-      dateCle: 'Dès le premier poste effectué',
-    },
-    {
-      id: 'majorationNuitPosteMatin',
-      type: 'prime',
-      label: 'Majoration heures de nuit (poste matin/AM)',
-      source: 'Accord Kuhn Art. 2 (majorations nuit)',
-      conditionAnciennete: { type: 'aucune', description: 'Aucune' },
-      dateCle: 'Heures entre 20h-6h hors poste de nuit (< 2h)',
-      note: '+15 % du taux horaire.',
-    },
-  ],
+  repartition13Mois: { actif: true, moisVersement: 11 },
 
   labels: {
-    nomCourt: 'Kuhn',
     description:
       "Accord d'entreprise censé améliorer la convention : prime d'ancienneté dès 2 ans (au lieu de 3), prime vacances, prime équipe, 13e mois et majorations (nuit, dimanche).",
   },
 
-  metadata: {
-    version: '1.0',
-    articlesSubstitues: ['142', '143', '144', '145', '146', '153-1'],
-    territoire: CONFIG.POINT_TERRITORIAL.territoire,
-    entreprise: 'UES KUHN SAS/KUHN MGM SAS',
-  },
-
   syndicatNom: 'CFDT Kuhn Saverne',
-  syndicatEmail: EDITEUR.emailBureau,
-};
+  syndicatEmail: 'cfdt.kuhn@gmail.com',
 
-registerAgreement(KuhnAgreement);
-
-export { KuhnAgreement };
+  documentation: {
+    entreprise: 'UES KUHN SAS/KUHN MGM SAS',
+    version: '1.0',
+    territoire: 'Bas-Rhin (67)',
+    articlesSubstitues: ['142', '143', '144', '145', '146', '153-1'],
+    ancienneteAssiette: 'Rémunération de base brute (le simulateur applique le barème au SMH).',
+    nuit: { plage: '20h-6h', heuresMinimalesPosteNuit: 2 },
+    contingentHeuresSup: 370,
+    treiziemeMois: 'Répartition du SMH annuel sur 13 mois, pas un supplément.',
+    congesSupplementaires: {
+      nonCadres: [
+        { anciennete: 5, jours: 1 },
+        { anciennete: 14, jours: 2 },
+        { anciennete: 19, jours: 3 },
+      ],
+      cadres: [
+        { age: 30, anciennete: 1, jours: 2 },
+        { age: 35, anciennete: 2, jours: 3 },
+      ],
+    },
+    articles: {
+      primeVacances: 'Accord Kuhn Art. 2.5 — 1 an révolu au 1er juin de l’année',
+      primeAnciennete: 'Accord Kuhn Art. 2.1 — 2 ans révolus, mois suivant l’anniversaire',
+      treiziemeMois: 'CCNM Art. 139 — garantie SMH, proratisé, versement selon usage',
+      primeEquipe: 'Accord Kuhn Art. 2.2 — dès le premier poste effectué',
+      majorationNuitPosteMatin:
+        'Accord Kuhn Art. 2 (majorations nuit) — heures 20h-6h hors poste de nuit (< 2 h), +15 %',
+    },
+  },
+});

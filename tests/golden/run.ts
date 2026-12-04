@@ -6,7 +6,7 @@
 import { createHash } from 'node:crypto';
 import { jsPDF } from 'jspdf';
 import '@/accords';
-import { getNbMoisImpose } from '@/domain/agreements/interface';
+import { getNbMoisImpose } from '@/domain/agreements/agreement';
 import { resolveActiveAgreement } from '@/domain/agreements/registry';
 import { getGroupeForClasse } from '@/domain/classification/engine';
 import {

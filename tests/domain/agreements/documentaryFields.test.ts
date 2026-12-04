@@ -1,56 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import '@/accords';
 import { getAgreement, registerAgreement } from '@/domain/agreements/registry';
-import { validateAgreement, type Agreement } from '@/domain/agreements/interface';
+import type { Agreement } from '@/domain/agreements/agreement';
 import { computeAnnualTotal } from '@/domain/remuneration/compute';
 import { calculateSalaireMensuelDuPourPeriode } from '@/domain/arretees/salaireDuMensuel';
 import { baseWizardInput } from '../../helpers/remuneration';
 
-/** Retire les champs signalés « Documentaire » dans `interface.ts`. */
-function sansChampsDocumentaires(ag: Agreement, id: string): Agreement {
-  const { metadata: _m, elements: _e, pointsVigilance: _p, conges: _c, ...rest } = ag;
-  const { baseCalcul: _b, ...anciennete } = ag.anciennete;
-  const {
-    plageDebut: _pd,
-    plageFin: _pf,
-    seuilHeuresPosteNuit: _s,
-    posteMatin: _pm,
-    ...nuit
-  } = ag.majorations.nuit;
-  const hs = ag.majorations.heuresSupplementaires;
-  const { inclusDansSMH: _r, ...repartition13Mois } = ag.repartition13Mois;
-  const { nomCourt: _n, ...labels } = ag.labels;
-  return {
-    ...rest,
-    id,
-    anciennete,
-    majorations: {
-      ...ag.majorations,
-      nuit,
-      ...(hs
-        ? {
-            heuresSupplementaires: { majoration25: hs.majoration25, majoration50: hs.majoration50 },
-          }
-        : {}),
-    },
-    repartition13Mois,
-    labels,
-    primes: ag.primes.map(
-      ({ nonCumulAvec: _a, uiSection: _u, inputUnitLabel: _i, stateKeyValeur: _v, ...p }) => p,
-    ),
-  };
-}
+describe('documentation des accords', () => {
+  const { documentation: _doc, ...kuhn } = getAgreement('kuhn')!;
+  const minimal: Agreement = { ...kuhn, id: 'kuhn-sans-documentation' };
+  registerAgreement(minimal);
 
-describe('champs documentaires des accords', () => {
-  const kuhn = getAgreement('kuhn')!;
-  const minimal = sansChampsDocumentaires(kuhn, 'kuhn-sans-documentaire');
-
-  it('un accord sans champs documentaires reste valide', () => {
-    expect(validateAgreement(minimal)).toBe(true);
-    expect(registerAgreement(minimal)).toBe(true);
-  });
-
-  it('calcul identique avec ou sans champs documentaires', () => {
+  it('calcul identique avec ou sans le bloc documentation', () => {
     for (const classe of [1, 5, 11, 14]) {
       for (const anciennete of [0, 2, 4, 10, 30]) {
         const agreementInput = (id: string) =>

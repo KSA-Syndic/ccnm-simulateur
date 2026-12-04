@@ -5,7 +5,7 @@ import { useWizardStore } from '../../stores/wizard';
 import { useAgreementStore } from '../../stores/agreement';
 import { isCadre } from '../../domain/classification/engine';
 import { CONFIG } from '../../domain/config';
-import { getSemantiquesRemplaceesParAccord } from '../../domain/agreements/accord-element-defs';
+import { getSemantiquesRemplaceesParAccord } from '@/domain/agreements/elementDefs';
 import { SEMANTIC_ID } from '../../domain/types';
 import { isNationalModalityActive } from '../../domain/convention/nationalModalityState';
 import { AppTooltip, NumericInput } from '../../components/ui';

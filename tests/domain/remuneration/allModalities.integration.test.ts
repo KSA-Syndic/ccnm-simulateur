@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import '@/accords/index';
+import '@/accords';
 import { resolveWizardRemunerationElements } from '@/domain/remuneration/compute';
 import type { WizardRemunerationInput } from '@/domain/remuneration/compute';
 
