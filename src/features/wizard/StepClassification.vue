@@ -82,12 +82,12 @@ function validateEstimation() {
         {{ WIZARD_LABELS.step1aPageSubtitle }}
       </p>
       <div class="choice-cards">
-        <button class="choice-card" @click="chooseManual">
+        <button type="button" class="choice-card" @click="chooseManual">
           <span class="choice-icon">✓</span>
           <span class="choice-title">{{ WIZARD_LABELS.connaisClasse }}</span>
           <span class="choice-desc">{{ WIZARD_LABELS.connaisClasseDesc }}</span>
         </button>
-        <button class="choice-card" @click="chooseEstimation">
+        <button type="button" class="choice-card" @click="chooseEstimation">
           <span class="choice-icon">?</span>
           <span class="choice-title">{{ WIZARD_LABELS.estimerClasse }}</span>
           <span class="choice-desc">{{ WIZARD_LABELS.estimerClasseDesc }}</span>
@@ -139,10 +139,10 @@ function validateEstimation() {
         }}</span>
       </div>
       <div class="step-actions">
-        <button class="book-btn btn-secondary" @click="subStep = '1a'">
+        <button type="button" class="book-btn btn-secondary" @click="subStep = '1a'">
           <span class="btn-icon btn-icon-left">‹</span> Retour
         </button>
-        <button class="book-btn btn-primary" @click="validateManual">
+        <button type="button" class="book-btn btn-primary" @click="validateManual">
           Suivant <span class="btn-icon btn-icon-right">›</span>
         </button>
       </div>
@@ -180,10 +180,10 @@ function validateEstimation() {
         }}</span>
       </div>
       <div class="step-actions">
-        <button class="book-btn btn-secondary" @click="subStep = '1a'">
+        <button type="button" class="book-btn btn-secondary" @click="subStep = '1a'">
           <span class="btn-icon btn-icon-left">‹</span> Retour
         </button>
-        <button class="book-btn btn-primary" @click="validateEstimation">
+        <button type="button" class="book-btn btn-primary" @click="validateEstimation">
           Valider <span class="btn-icon btn-icon-right">›</span>
         </button>
       </div>

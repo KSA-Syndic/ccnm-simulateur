@@ -9,7 +9,7 @@ import SimulatorFooter from './SimulatorFooter.vue';
 
   <WizardProgress />
 
-  <main aria-live="polite">
+  <main>
     <slot />
   </main>
 

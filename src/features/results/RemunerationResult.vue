@@ -164,12 +164,14 @@ function selectNbMois(target: 12 | 13) {
         <div
           class="months-toggle"
           :class="{ 'months-toggle-locked': nbMoisImpose != null }"
+          role="group"
           :aria-label="monthsToggleAriaLabel"
         >
           <button
             type="button"
             class="month-btn"
             :class="{ active: ui.nbMoisEffectif === 12 }"
+            :aria-pressed="ui.nbMoisEffectif === 12"
             data-months="12"
             @click="selectNbMois(12)"
           >
@@ -179,6 +181,7 @@ function selectNbMois(target: 12 | 13) {
             type="button"
             class="month-btn"
             :class="{ active: ui.nbMoisEffectif === 13 }"
+            :aria-pressed="ui.nbMoisEffectif === 13"
             data-months="13"
             @click="selectNbMois(13)"
           >

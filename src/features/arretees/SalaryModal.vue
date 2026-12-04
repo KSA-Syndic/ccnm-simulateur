@@ -54,8 +54,8 @@ defineExpose({ show });
       </div>
     </div>
     <template #footer>
-      <button class="book-btn btn-secondary" @click="open = false">Annuler</button>
-      <button class="book-btn btn-primary" @click="save">Enregistrer</button>
+      <button type="button" class="book-btn btn-secondary" @click="open = false">Annuler</button>
+      <button type="button" class="book-btn btn-primary" @click="save">Enregistrer</button>
     </template>
   </AppModal>
 </template>

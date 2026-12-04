@@ -117,8 +117,10 @@ defineExpose({ show });
       </div>
     </div>
     <template #footer>
-      <button class="book-btn btn-secondary" @click="open = false">Annuler</button>
-      <button class="book-btn btn-primary" @click="submit">Générer lettre Word + PDF</button>
+      <button type="button" class="book-btn btn-secondary" @click="open = false">Annuler</button>
+      <button type="button" class="book-btn btn-primary" @click="submit">
+        Générer lettre Word + PDF
+      </button>
     </template>
   </AppModal>
 </template>
