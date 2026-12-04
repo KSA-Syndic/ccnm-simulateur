@@ -1,10 +1,6 @@
 /**
- * Arrondis monétaires (decimal.js) — plafond systématique (faveur salarié).
- *
- * Moteur : éviter les arrondis intermédiaires sur les montants dérivés (ex. mensuel avant ×12) ;
- * `annualFromMonthly` multiplie d’abord par 12 puis arrondit une fois au centime. L’affichage
- * des totaux (`formatMoney`, euros entiers) et le détail des infobulles (`formatMoneyTooltipDetail`, centimes)
- * appliquent chacun l’arrondi réservé à la présentation.
+ * Arrondis monétaires : toujours au plafond (en faveur du salarié), une seule fois en fin de calcul
+ * (`annualFromMonthly` multiplie par 12 avant d'arrondir).
  */
 import Decimal from 'decimal.js';
 

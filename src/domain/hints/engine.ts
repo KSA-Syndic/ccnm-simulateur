@@ -1,6 +1,6 @@
 import { CONFIG } from '../config';
 import type { Agreement } from '../agreements/agreement';
-import type { ElementResult } from '../types';
+import { SEMANTIC_ID, type ElementResult } from '../types';
 import { isCadre } from '../classification/engine';
 import { getSmhGridAnnual } from '../remuneration/smh';
 import { formatMoney } from '../utils/format';
@@ -56,12 +56,16 @@ function shortLabel(label: string): string {
   return (label || '').replace(/\s*\(.*$/, '').trim() || label;
 }
 
+const MAJORATIONS_SUJETION: ReadonlySet<string> = new Set([
+  SEMANTIC_ID.MAJORATION_NUIT,
+  SEMANTIC_ID.MAJORATION_DIMANCHE,
+]);
+
+/** Majoration de nuit ou du dimanche versée (convention ou accord). */
 function hasMajorationsCcnmStyle(details: ElementResult[]): boolean {
-  return details.some((d) => {
-    if (d.kind !== 'majoration' || d.amount <= 0) return false;
-    const lab = (d.label || '').toLowerCase();
-    return lab.includes('nuit') || lab.includes('dimanche') || lab.includes('équipe');
-  });
+  return details.some(
+    (d) => d.kind === 'majoration' && d.amount > 0 && MAJORATIONS_SUJETION.has(d.semanticId),
+  );
 }
 
 /**

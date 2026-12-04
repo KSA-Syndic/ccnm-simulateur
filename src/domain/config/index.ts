@@ -1,7 +1,5 @@
 import { z } from 'zod/v4';
 
-// ── Schemas ──
-
 const SmhGridSchema = z.record(z.coerce.number(), z.number().positive());
 const SmhByYearSchema = z.record(z.coerce.number(), SmhGridSchema);
 
@@ -118,8 +116,6 @@ const ConfigSchema = z.object({
 });
 
 type Config = z.infer<typeof ConfigSchema>;
-
-// ── Data ──
 
 const CURRENT_DATA_YEAR = 2026;
 
