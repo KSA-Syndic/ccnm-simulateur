@@ -13,7 +13,8 @@ import {
   detailContributesToSmhAssiette,
   isSujetionSemanticId,
 } from '@/domain/remuneration/smhConformity';
-import { calculateSalaireAnnuelDuPourMois } from '@/domain/arretees/salaireDuPourMois';
+import { calculateSalaireMensuelDuPourPeriode } from '@/domain/arretees/salaireDuMensuel';
+import { roundToEuro } from '@/domain/utils/rounding';
 import {
   amountBySemanticId,
   baseWizardInput,
@@ -136,11 +137,14 @@ describe('smhConformity — étanchéité et assiette', () => {
     });
     const { baseSMH, details } = resolveWizardRemunerationElements(input);
     const assietteAttendue = computeSmhAssietteVerif(baseSMH, details);
-    const du = calculateSalaireAnnuelDuPourMois(input, new Date(2026, 0, 1), new Date(2020, 0, 1), {
+    const du = calculateSalaireMensuelDuPourPeriode(input, {
+      periodKey: '2026-01',
+      dateEmbauche: '2020-01-01',
+      nbMois: 12,
       smhSeul: true,
     });
-    expect(du).toBe(assietteAttendue);
-    expect(du).toBe(baseSMH);
+    expect(assietteAttendue).toBe(baseSMH);
+    expect(du.mensuelDuBase).toBe(roundToEuro(baseSMH / 12));
   });
 
   it('sujétion marquée inclusDansSMH:true par erreur reste exclue (policy moteur)', () => {

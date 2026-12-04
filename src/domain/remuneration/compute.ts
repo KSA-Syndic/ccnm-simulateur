@@ -63,7 +63,7 @@ export type WizardComputeOverrides = {
   anciennete?: number;
 };
 
-export function resolveScenario(classe: number, experiencePro: number): string {
+function resolveScenario(classe: number, experiencePro: number): string {
   if (!isCadre(classe)) return 'non-cadre';
   if (isBaremeDebutantApplicable(classe, experiencePro)) return 'cadre-debutant';
   return 'cadre';
@@ -78,7 +78,7 @@ export interface WizardRemunerationResolved {
   details: ElementResult[];
 }
 
-export interface WizardComputePrepared {
+interface WizardComputePrepared {
   active: { groupe: string; classe: number };
   baseSMH: number;
   state: Record<string, unknown>;
@@ -221,7 +221,7 @@ function uniqueLabelsForFilter(
   return out;
 }
 
-/** Agrégat + libellés inclus/exclus SMH pour l’annexe PDF (moteur TS). @see `smhAssiettePolicy.ts` */
+/** Agrégat + libellés inclus/exclus SMH pour l’annexe PDF (moteur TS). Voir docs/REGLES_METIER.md. */
 export interface PdfRemunerationBreakdown extends WizardRemunerationResolved {
   agg: AggregatedRemuneration;
   /** Base conventionnelle + éléments dont `inclusDansSMH === true` (rémunération du travail / paramétrage). */

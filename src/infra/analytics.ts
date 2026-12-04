@@ -88,7 +88,7 @@ export function trackResultatSalaireOnce(): void {
   trackEvent('Resultat salaire');
 }
 
-export interface PdfArrieresAnalyticsPayload {
+interface PdfArrieresAnalyticsPayload {
   totalArretees: number;
   dateDebut: string;
   dateFin: string;

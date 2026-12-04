@@ -6,7 +6,7 @@ const HS_SEUIL = CONFIG.HEURES_SUP_TRANCHE_1_MENSUELLES;
 
 /**
  * Majorations d’entreprise substituables aux lignes CCN homonymes (`favorPrinciple`).
- * Assiette SMH : sujétions — hors assiette (voir `smhAssiettePolicy.ts`).
+ * Assiette SMH : sujétions — hors assiette (voir docs/REGLES_METIER.md).
  */
 export function getAccordMajorationDefsForRemuneration(agreement: Agreement): ElementDef[] {
   const out: ElementDef[] = [];

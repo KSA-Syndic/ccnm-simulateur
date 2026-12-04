@@ -450,7 +450,7 @@ function fallbackOrigin(origin: 'convention' | 'accord', agreement: Agreement | 
   return CONFIG.TOOLTIP_TEXTS.origins.ccnm;
 }
 
-export function buildResultElementTooltipHtml(
+function buildResultElementTooltipHtml(
   result: ElementResult,
   def: ElementDef,
   ctx: ComputeContext,

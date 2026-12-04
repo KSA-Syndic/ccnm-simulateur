@@ -209,11 +209,10 @@ export async function runArretees(s: ArreteesScenario) {
   });
 
   const parAnnee = aggregateArreteesParAnneeFromPeriodeLabels(saisies);
-  const { nom, ...reste } = INFOS;
-  const wordHtml = buildMiseEnDemeureWordHtml(
-    { nomPrenom: nom, ...reste },
-    { detailsParAnnee: parAnnee.detailsParAnnee, totalArretees: parAnnee.totalArretees },
-  );
+  const wordHtml = buildMiseEnDemeureWordHtml(INFOS, {
+    detailsParAnnee: parAnnee.detailsParAnnee,
+    totalArretees: parAnnee.totalArretees,
+  });
 
   const analytics = buildPdfArrieresAnalyticsPayload(saisies, {
     totalArretees: annex.totalArretees,

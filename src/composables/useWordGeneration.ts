@@ -2,25 +2,8 @@ import { ref } from 'vue';
 import { useArreteesStore } from '../stores/arretees';
 import { aggregateArreteesParAnneeFromPeriodeLabels } from '../domain/arretees/aggregateFromPeriodes';
 import type { ExportDocumentsPayload } from '../domain/pdf/exportDocumentsPayload';
-import {
-  buildMiseEnDemeureWordHtml,
-  type MiseEnDemeureLetterInfos,
-} from '../domain/word/miseEnDemeureLetter';
+import { buildMiseEnDemeureWordHtml } from '../domain/word/miseEnDemeureLetter';
 import { downloadWordDocument } from '@/infra/browser';
-
-function mapToLetterInfos(data: ExportDocumentsPayload): MiseEnDemeureLetterInfos {
-  const out: MiseEnDemeureLetterInfos = {};
-  if (data.nom?.trim()) out.nomPrenom = data.nom.trim();
-  if (data.employeur?.trim()) out.employeur = data.employeur.trim();
-  if (data.lieu?.trim()) out.lieu = data.lieu.trim();
-  if (data.adresseSalarie?.trim()) out.adresseSalarie = data.adresseSalarie.trim();
-  if (data.cpVilleSalarie?.trim()) out.cpVilleSalarie = data.cpVilleSalarie.trim();
-  if (data.representant?.trim()) out.representant = data.representant.trim();
-  if (data.fonction?.trim()) out.fonction = data.fonction.trim();
-  if (data.adresseEmployeur?.trim()) out.adresseEmployeur = data.adresseEmployeur.trim();
-  if (data.cpVilleEmployeur?.trim()) out.cpVilleEmployeur = data.cpVilleEmployeur.trim();
-  return out;
-}
 
 export function useWordGeneration() {
   const generating = ref(false);
@@ -32,7 +15,7 @@ export function useWordGeneration() {
       const { detailsParAnnee, totalArretees } = aggregateArreteesParAnneeFromPeriodeLabels(
         arretees.periodes,
       );
-      const html = buildMiseEnDemeureWordHtml(mapToLetterInfos(data), {
+      const html = buildMiseEnDemeureWordHtml(data, {
         detailsParAnnee,
         totalArretees,
       });

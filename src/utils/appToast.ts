@@ -1,4 +1,4 @@
-export type AppToastType = 'success' | 'warning' | 'info' | 'error';
+type AppToastType = 'success' | 'warning' | 'info' | 'error';
 
 /** Émet l’événement global consommé par `<AppToast />` (monté dans `App.vue`). */
 export function dispatchAppToast(

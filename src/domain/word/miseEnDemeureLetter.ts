@@ -1,22 +1,9 @@
 import { escapeHTML, formatMoney } from '../utils/format';
 import { todayFrLong } from '../utils/date';
 import type { ArreteesAnneeStub } from '../arretees/aggregateFromPeriodes';
+import type { ExportDocumentsPayload } from '../pdf/exportDocumentsPayload';
 
-/** Champs attendus par le modèle Word (placeholders si vides). */
-export interface MiseEnDemeureLetterInfos {
-  nomPrenom?: string;
-  adresseSalarie?: string;
-  cpVilleSalarie?: string;
-  employeur?: string;
-  representant?: string;
-  fonction?: string;
-  adresseEmployeur?: string;
-  cpVilleEmployeur?: string;
-  /** Ville pour « À X, le … » ; si absent : « Le … » uniquement. */
-  lieu?: string;
-}
-
-export interface MiseEnDemeureLetterData {
+interface MiseEnDemeureLetterData {
   detailsParAnnee: ArreteesAnneeStub[];
   totalArretees: number;
 }
@@ -46,12 +33,16 @@ function buildYearTableHtml(data: MiseEnDemeureLetterData): string {
  * Microsoft Word, LibreOffice Writer et la plupart des suites bureautiques ouvrent alors le document en mode texte.
  */
 export function buildMiseEnDemeureWordHtml(
-  infos: MiseEnDemeureLetterInfos,
+  infos: Partial<ExportDocumentsPayload>,
   data: MiseEnDemeureLetterData,
 ): string {
   const todayStr = todayFrLong();
-  const lieuDate = infos.lieu?.trim()
-    ? `À ${escapeHTML(infos.lieu.trim())}, le ${escapeHTML(todayStr)}`
+  /** Champ saisi, sinon l'indication à compléter. */
+  const champ = (value: string | undefined, aCompleter: string) =>
+    escapeHTML(value?.trim() || aCompleter);
+  const lieu = infos.lieu?.trim();
+  const lieuDate = lieu
+    ? `À ${escapeHTML(lieu)}, le ${escapeHTML(todayStr)}`
     : `Le ${escapeHTML(todayStr)}`;
 
   const tableauHTML = buildYearTableHtml(data);
@@ -68,15 +59,15 @@ export function buildMiseEnDemeureWordHtml(
     table th, table td { text-align: left; padding: 1.5pt 3pt; }
 </style></head>
 <body>
-    <p>${escapeHTML(infos.nomPrenom || '« Prénom Nom du salarié »')}<br>
-    ${escapeHTML(infos.adresseSalarie || '« Adresse »')}<br>
-    ${escapeHTML(infos.cpVilleSalarie || '« Code postal + Ville »')}</p>
+    <p>${champ(infos.nom, '« Prénom Nom du salarié »')}<br>
+    ${champ(infos.adresseSalarie, '« Adresse »')}<br>
+    ${champ(infos.cpVilleSalarie, '« Code postal + Ville »')}</p>
 
-    <p class="right">${escapeHTML(infos.employeur || '« Société »')}<br>
-    ${escapeHTML(infos.representant || '« Prénom Nom du représentant »')}<br>
-    ${escapeHTML(infos.fonction || '« Fonction (DRH, etc.) »')}<br>
-    ${escapeHTML(infos.adresseEmployeur || '« Adresse »')}<br>
-    ${escapeHTML(infos.cpVilleEmployeur || '« Code postal + Ville »')}</p>
+    <p class="right">${champ(infos.employeur, '« Société »')}<br>
+    ${champ(infos.representant, '« Prénom Nom du représentant »')}<br>
+    ${champ(infos.fonction, '« Fonction (DRH, etc.) »')}<br>
+    ${champ(infos.adresseEmployeur, '« Adresse »')}<br>
+    ${champ(infos.cpVilleEmployeur, '« Code postal + Ville »')}</p>
 
     <p>${lieuDate}</p>
 
@@ -102,7 +93,7 @@ export function buildMiseEnDemeureWordHtml(
 
     <p>Veuillez agréer, Madame, Monsieur, l'expression de ma considération distinguée.</p>
 
-    <p>${escapeHTML(infos.nomPrenom || '« Prénom Nom »')}<br>« Signature »</p>
+    <p>${champ(infos.nom, '« Prénom Nom »')}<br>« Signature »</p>
 
     <p class="gray">[En cas de courrier remis en main propre] Fait en deux exemplaires.<br>
     « Prénom Nom du représentant de la société » — « Signature »</p>

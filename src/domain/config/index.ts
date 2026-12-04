@@ -58,7 +58,7 @@ const TooltipTextsSchema = z.object({
   result: z.object({ breakdownLineTemplate: z.string() }),
 });
 
-export const ConfigSchema = z.object({
+const ConfigSchema = z.object({
   CURRENT_DATA_YEAR: z.number().int().min(2024),
   SMH: SmhGridSchema,
   SMH_BY_YEAR: SmhByYearSchema,
@@ -117,7 +117,7 @@ export const ConfigSchema = z.object({
   INFLATION_AVG_WINDOW_YEARS: z.number().int().positive(),
 });
 
-export type Config = z.infer<typeof ConfigSchema>;
+type Config = z.infer<typeof ConfigSchema>;
 
 // ── Data ──
 
@@ -558,3 +558,12 @@ export const CONFIG: Config = ConfigSchema.parse({
   INFLATION_FALLBACK_PERIOD,
   INFLATION_AVG_WINDOW_YEARS,
 });
+
+/** Dates et durées fixes (hors schéma : valeurs non paramétrables). */
+export const CONSTANTS = {
+  /** Entrée en vigueur de la CCNM : 1er janvier 2024 à minuit, heure locale. */
+  DATE_CCNM_EFFET: new Date(2024, 0, 1),
+  AGE_RETRAITE: 64,
+  /** Prescription des salaires (Code du travail L. 3245-1). */
+  PRESCRIPTION_ANNEES: 3,
+} as const;

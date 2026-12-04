@@ -1,6 +1,6 @@
-import { CONSTANTS } from '../config/constants';
+import { CONSTANTS } from '../config';
 
-export interface ArreteesLegalNotes {
+interface ArreteesLegalNotes {
   /** Limites de la réclamation (prescription, entrée en vigueur CCNM). */
   neg: string[];
   /** Éléments favorables au dossier. */

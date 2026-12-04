@@ -13,7 +13,7 @@ const EUROS_ENTIERS_FORMAT = new Intl.NumberFormat(FR, {
   useGrouping: true,
 });
 
-export function formatEurosDetail(amount: number): string {
+function formatEurosDetail(amount: number): string {
   return EUROS_DETAIL_FORMAT.format(roundToCents(amount)).replace(NBSP_REGEX, ' ');
 }
 

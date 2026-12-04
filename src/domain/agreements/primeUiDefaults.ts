@@ -42,7 +42,7 @@ export function withDefaultActivePrimes(
   return { ...inputs, ...Object.fromEntries(missing.map((p) => [p.stateKeyActif, true])) };
 }
 
-export type PrimeUiSeedTarget = {
+type PrimeUiSeedTarget = {
   agreementInputs: Record<string, unknown>;
   nationalPrimeOverrides: Record<string, number>;
 };

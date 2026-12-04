@@ -1,11 +1,11 @@
-import { CONSTANTS } from '../config/constants';
+import { CONSTANTS } from '../config';
 
 /** Année d’effet CCNM affichée dans le guide juridique. */
 export function getCcnmEffectiveYear(): number {
   return CONSTANTS.DATE_CCNM_EFFET.getFullYear();
 }
 
-export interface LegalCarouselSlide {
+interface LegalCarouselSlide {
   title: string;
   /** HTML statique (affichage `v-html` côté composant). */
   contentHtml: string;

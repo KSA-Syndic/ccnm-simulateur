@@ -26,7 +26,7 @@ export function applyTooltipTemplate(
   return String(template || '').replace(/\{(\w+)\}/g, (_, key: string) => String(vars[key] ?? ''));
 }
 
-export function composeTooltipDescription(parts: Array<string | undefined | null> = []): string {
+function composeTooltipDescription(parts: Array<string | undefined | null> = []): string {
   return parts
     .map((part) => String(part || '').trim())
     .filter(Boolean)
@@ -220,7 +220,7 @@ export function buildAccordSummaryTooltip(
   return buildLegalTooltipContent(cfg, `${getAccordNomCourt(doc)} — accord d'entreprise`, body);
 }
 
-export interface PrimeTooltipInput {
+interface PrimeTooltipInput {
   id?: string | undefined;
   semanticId?: string | undefined;
   /** Libellé affiché dans l'UI (titre de l'infobulle, comme les modalités CCNM). */
@@ -233,7 +233,7 @@ export interface PrimeTooltipInput {
   sourceArticle?: string | undefined;
 }
 
-export interface BuildPrimeConditionOptions {
+interface BuildPrimeConditionOptions {
   isAccordPrime?: boolean;
   agreement?: AccordLike | null;
 }

@@ -62,7 +62,7 @@ export function buildFixtureState(input: {
   };
 }
 
-export function wizardScoresFromSixCriteria(scoresSix: number[]): Record<string, number> {
+function wizardScoresFromSixCriteria(scoresSix: number[]): Record<string, number> {
   const out: Record<string, number> = {};
   CONFIG.CRITERES.forEach((c, i) => {
     out[c.id] = scoresSix[i] ?? 1;

@@ -20,7 +20,7 @@ function toIsoDate(date: Date): string {
   return `${date.getFullYear()}-${m}-${d}`;
 }
 
-export interface PointTerritorialADate {
+interface PointTerritorialADate {
   valeur: number;
   periode: PointTerritorialValeur;
   /** Date antérieure à la première valeur référencée : la plus ancienne valeur connue est appliquée. */
@@ -42,7 +42,7 @@ export function getPointTerritorialADate(
   return { valeur: periode.valeur, periode, anterieureNonReferencee: iso < hist[0]!.depuis };
 }
 
-export interface TerritoirePourSelection {
+interface TerritoirePourSelection {
   id: string;
   nom: string;
   departements: string;

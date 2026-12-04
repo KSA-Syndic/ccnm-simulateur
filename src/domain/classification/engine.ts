@@ -1,6 +1,6 @@
 import { CONFIG } from '../config';
 
-export interface ClassificationResult {
+interface ClassificationResult {
   totalScore: number;
   groupe: string;
   classe: number;
@@ -23,7 +23,7 @@ export function calculateClassification(scores: number[]): ClassificationResult 
   return { totalScore, groupe: 'A', classe: 1 };
 }
 
-export interface ActiveClassificationState {
+interface ActiveClassificationState {
   modeManuel?: boolean;
   groupeManuel?: string;
   classeManuel?: number;

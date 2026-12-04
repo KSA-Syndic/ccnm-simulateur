@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import '@/accords';
-import { POINT_TERRITORIAL_CODE_TRAVAIL_CONTRIBUTION } from '@/domain/ui/tooltipReferences';
+import { POINT_TERRITORIAL_CODE_TRAVAIL_CONTRIBUTION } from '@/domain/ui/labels';
 import {
   applyTooltipTemplate,
   buildAccordSummaryTooltip,

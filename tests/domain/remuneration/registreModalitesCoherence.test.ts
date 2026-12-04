@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildNationalModalityElementDefs,
-  getNationalModalityRegistryEntries,
+  NATIONAL_MODALITY_ENTRIES,
   getNationalPrimeOverrideRows,
 } from '@/domain/convention/nationalModalityRegistry';
 import { applyNationalPrimeOverridesToConventionDefs } from '@/domain/remuneration/nationalOverrides';
@@ -12,7 +12,7 @@ import { baseWizardInput, computeDetails } from '../../helpers/remuneration';
  * Garantit l’évolutivité : nouvelle entrée registre → UI + calcul + surcharge sans liste parallèle.
  */
 describe('Registre modalités — cohérence UI / moteur / overrides', () => {
-  for (const entry of getNationalModalityRegistryEntries()) {
+  for (const entry of NATIONAL_MODALITY_ENTRIES) {
     it(`[${entry.id}] UI + ElementDef + activation`, () => {
       const mod = entry.modalite;
       const uiRow = getNationalPrimeOverrideRows().find((r) => r.semanticId === entry.semanticId);

@@ -1,11 +1,11 @@
-import { CONSTANTS } from '../config/constants';
+import { CONSTANTS } from '../config';
 import type { WizardRemunerationInput } from '../remuneration/compute';
 import { getWorkingDaysBetween } from '../utils/date';
 import { roundToEuro } from '../utils/rounding';
 import {
   calculateSalaireMensuelDuPourPeriode,
   type SalaireMensuelDuCalcule,
-} from './salaireDuPourMois';
+} from './salaireDuMensuel';
 
 export interface ArreteePeriode {
   label: string;

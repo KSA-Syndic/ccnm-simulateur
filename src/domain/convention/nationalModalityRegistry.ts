@@ -79,7 +79,7 @@ export type NationalModalityOverrideKind =
   | 'heuresXtaux.base'
   | 'unitesXmontant.montant';
 
-export interface NationalModalityUiSpec {
+interface NationalModalityUiSpec {
   label: string;
   unit: string;
   valueField: NationalPrimeValueField;
@@ -94,7 +94,7 @@ export interface NationalModalityUiSpec {
   hideValueField?: boolean;
 }
 
-export interface NationalModalityRegistryEntry {
+interface NationalModalityRegistryEntry {
   /** Identifiant stable de la modalité (tests, diagnostics). */
   id: string;
   semanticId: string;
@@ -375,10 +375,6 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
     }),
   },
 ] as const;
-
-export function getNationalModalityRegistryEntries(): readonly NationalModalityRegistryEntry[] {
-  return NATIONAL_MODALITY_ENTRIES;
-}
 
 /** Sémantiques autorisées pour `nationalPrimeOverrides` (dérivé du registre). */
 const OVERRIDE_SEMANTICS: ReadonlySet<string> = new Set(

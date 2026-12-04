@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import '@/accords';
-import { calculateSalaireMensuelDuPourPeriode } from '@/domain/arretees/salaireDuPourMois';
+import { calculateSalaireMensuelDuPourPeriode } from '@/domain/arretees/salaireDuMensuel';
 import { enrichPeriodesSalaireDuMensuel, type ArreteePeriode } from '@/domain/arretees/timeline';
 import type { WizardRemunerationInput } from '@/domain/remuneration/compute';
 import { CONFIG } from '@/domain/config';

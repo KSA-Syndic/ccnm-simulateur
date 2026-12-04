@@ -9,7 +9,7 @@ export interface AggregatedSection {
 
 export interface AggregatedRemuneration {
   baseSMH: number;
-  /** Primes / éléments `inclusDansSMH === true` (rémunération du travail au sens paramétré) affichés en sous-lignes « ↳ dont … » sous la base (hors section dédiée). Voir `smhAssiettePolicy.ts`. */
+  /** Primes / éléments `inclusDansSMH === true` (rémunération du travail au sens paramétré) affichés en sous-lignes « ↳ dont … » sous la base (hors section dédiée). Voir docs/REGLES_METIER.md. */
   includedInSmhItems: ElementResult[];
   sections: AggregatedSection[];
   totalAnnual: number;

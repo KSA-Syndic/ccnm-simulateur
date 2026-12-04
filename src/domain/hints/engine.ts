@@ -11,7 +11,7 @@ import {
 
 /**
  * Bloc hint assiette SMH pour la saisie des salaires (étape arriérés).
- * Source : moteur de calcul live (`inclusDansSMH` par élément résolu, aligné `smhAssiettePolicy.ts`).
+ * Source : moteur de calcul live (`inclusDansSMH` par élément résolu, voir docs/REGLES_METIER.md).
  * Titres « Inclus : » / « Exclus : » puis listes (base + primes / hors assiette SMH).
  */
 export function buildSmhAssietteHintBlocks(
@@ -41,7 +41,7 @@ export interface ResultHintBlock {
   html: string;
 }
 
-export interface BuildResultHintsParams {
+interface BuildResultHintsParams {
   scenario: string;
   groupe: string;
   classe: number;

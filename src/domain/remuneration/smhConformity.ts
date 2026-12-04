@@ -1,12 +1,12 @@
 /**
  * Contrôle de conformité au SMH — étanchéité des variables (art. 140 CCNM ; TJ Paris, 2 déc. 2025, RG 25/08553).
- * @see smhAssiettePolicy.ts
+ * Règle : docs/REGLES_METIER.md.
  */
 import { SEMANTIC_ID, type ElementDef, type ElementResult } from '../types';
 import { roundToEuro } from '../utils/rounding';
 
 /** Primes de sujétion / organisation — toujours exclues de l'assiette SMH. */
-export const SUJETION_SEMANTIC_IDS: ReadonlySet<string> = new Set([
+const SUJETION_SEMANTIC_IDS: ReadonlySet<string> = new Set([
   SEMANTIC_ID.PRIME_EQUIPE,
   SEMANTIC_ID.PRIME_HABILLAGE_DESHABILLAGE,
   SEMANTIC_ID.PRIME_DEPLACEMENT_PRO,
@@ -22,7 +22,7 @@ export const SUJETION_SEMANTIC_IDS: ReadonlySet<string> = new Set([
   SEMANTIC_ID.RACHAT_JOURS_REPOS_FORFAIT,
 ]);
 
-export interface SmhAssietteLine {
+interface SmhAssietteLine {
   amount: number;
   inclusDansSMH?: boolean | 'ifSuperiorToConvention';
   semanticId?: string;

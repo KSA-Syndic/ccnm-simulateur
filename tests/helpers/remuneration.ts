@@ -9,8 +9,8 @@ import type { ElementResult } from '@/domain/types';
 import { roundHourlyRate, roundToCents } from '@/domain/utils/rounding';
 import { annualFromMonthly } from '@/domain/utils/rounding';
 
-export const YEAR_REF = CONFIG.CURRENT_DATA_YEAR;
-export const POINT_TERRITORIAL_REF = CONFIG.POINT_TERRITORIAL.valeurDefaut;
+const YEAR_REF = CONFIG.CURRENT_DATA_YEAR;
+const POINT_TERRITORIAL_REF = CONFIG.POINT_TERRITORIAL.valeurDefaut;
 export const HEURES_MOIS_REF = CONFIG.DUREE_LEGALE_HEURES_MOIS;
 
 /** Grille SMH 2026 (source : `CONFIG.SMH_BY_YEAR`). */
@@ -71,11 +71,6 @@ export function computeDetails(input: WizardRemunerationInput): ElementResult[] 
 
 export function amountBySemanticId(details: ElementResult[], semanticId: string): number {
   return details.find((d) => d.semanticId === semanticId)?.amount ?? 0;
-}
-
-export function amountByLabelIncludes(details: ElementResult[], fragment: string): number {
-  const f = fragment.toLowerCase();
-  return details.find((d) => d.label.toLowerCase().includes(f))?.amount ?? 0;
 }
 
 /** Prime ancienneté CCNM (non-cadre) — formule catalogue. */

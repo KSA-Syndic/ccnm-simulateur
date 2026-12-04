@@ -1,7 +1,7 @@
 import { CONFIG } from '../config';
 
 /** Année minimale pour une date d'embauche (rejette les années à 2 chiffres type 0020). */
-export const HIRE_DATE_MIN_YEAR = 1950;
+const HIRE_DATE_MIN_YEAR = 1950;
 
 /**
  * Date ISO (AAAA-MM-JJ) complète et crédible — à utiliser avant d'afficher la courbe ou d'ouvrir la saisie.

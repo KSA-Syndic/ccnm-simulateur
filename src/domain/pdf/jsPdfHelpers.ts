@@ -6,21 +6,21 @@ import { roundToCents } from '../utils/rounding';
 export const PDF_MARGIN_MM = 20;
 
 /** Zone réservée au pied de page (disclaimer + numéro) — évite le chevauchement avec autoTable. */
-export const PDF_FOOTER_RESERVE_MM = 34;
+const PDF_FOOTER_RESERVE_MM = 34;
 
 /** Arriérés (dû > versé) — couleur d’accentuation PDF. */
-export const PDF_ECART_COLOR_ARRETEES: [number, number, number] = [200, 50, 50];
+const PDF_ECART_COLOR_ARRETEES: [number, number, number] = [200, 50, 50];
 
 /** Trop-perçu (dû < versé) — couleur d’accentuation PDF. */
-export const PDF_ECART_COLOR_SURPLUS: [number, number, number] = [50, 130, 70];
+const PDF_ECART_COLOR_SURPLUS: [number, number, number] = [50, 130, 70];
 
-export const PDF_ECART_COLOR_ZERO: [number, number, number] = [100, 100, 100];
+const PDF_ECART_COLOR_ZERO: [number, number, number] = [100, 100, 100];
 
-export interface PdfDocWithAutoTable {
+interface PdfDocWithAutoTable {
   lastAutoTable?: { finalY: number };
 }
 
-export function readPdfAutoTableFinalY(doc: object, fallbackY: number): number {
+function readPdfAutoTableFinalY(doc: object, fallbackY: number): number {
   const withTable = doc as PdfDocWithAutoTable;
   return withTable.lastAutoTable?.finalY ?? fallbackY;
 }
@@ -155,7 +155,7 @@ export function drawPdfAutoTable(
   return readPdfAutoTableFinalY(doc, startY);
 }
 
-export const PDF_FOOTER_DISCLAIMER =
+const PDF_FOOTER_DISCLAIMER =
   'Document indicatif généré automatiquement — ne remplace pas un conseil juridique professionnel.';
 
 /**

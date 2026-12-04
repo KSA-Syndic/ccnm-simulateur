@@ -6,7 +6,7 @@ import {
   type TooltipTextsConfig,
 } from '../tooltip/builders';
 
-export type WizardTooltipKey = keyof typeof WIZARD_TOOLTIPS;
+type WizardTooltipKey = keyof typeof WIZARD_TOOLTIPS;
 type WizardTooltipEntry = (typeof WIZARD_TOOLTIPS)[WizardTooltipKey];
 
 function wizardTooltipOpts(entry: WizardTooltipEntry): BuildLegalTooltipOptions | undefined {

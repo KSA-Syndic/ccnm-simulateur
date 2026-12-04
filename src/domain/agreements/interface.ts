@@ -11,7 +11,7 @@ import { MOIS_LONGS } from '../utils/date';
  * Les marquer « Documentaire » ci-dessous ; en brancher un sur le calcul = le retirer de cette liste.
  */
 
-export const ConditionAncienneteSchema = z.object({
+const ConditionAncienneteSchema = z.object({
   /** `'proratise'` : documentaire (non appliqué, traité comme `'aucune'`). */
   type: z.enum(['aucune', 'annees_revolues', 'proratise']),
   annees: z.number().optional(),

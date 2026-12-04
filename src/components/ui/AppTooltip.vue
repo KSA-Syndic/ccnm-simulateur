@@ -2,13 +2,12 @@
 import { ref, computed, watch, onUnmounted, nextTick, useAttrs } from 'vue';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import type { Placement } from '@floating-ui/dom';
-import type { TooltipVariant } from '@/domain/tooltip/model';
 import { A11Y_LABELS } from '@/domain/ui/labels';
 
 const props = defineProps<{
   content: string;
   position?: 'top' | 'bottom' | 'left' | 'right';
-  variant?: TooltipVariant;
+  variant?: 'field' | 'result' | 'compact';
   /**
    * Apparence du picto « i » :
    * - `default` : pastille grise, survol orange (fonds clairs)
@@ -34,7 +33,7 @@ const floatingRef = ref<HTMLElement | null>(null);
 let stopAutoUpdate: (() => void) | undefined;
 let hideTimer: ReturnType<typeof setTimeout> | null = null;
 
-const resolvedVariant = computed<TooltipVariant>(() => props.variant ?? 'compact');
+const resolvedVariant = computed(() => props.variant ?? 'compact');
 const hideDelay = computed(() => Math.max(0, props.hideDelayMs ?? 200));
 
 const placement = computed<Placement>(() => {

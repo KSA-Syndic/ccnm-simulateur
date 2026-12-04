@@ -69,7 +69,7 @@ export function getConventionPrimeDefs(): ElementDef[] {
 
 const HS_SEUIL_CCN = CONFIG.HEURES_SUP_TRANCHE_1_MENSUELLES;
 
-/** Majorations CCNM : sujétions / HS — `inclusDansSMH: false` (voir `smhAssiettePolicy.ts`). */
+/** Majorations CCNM : sujétions / HS — `inclusDansSMH: false` (voir docs/REGLES_METIER.md). */
 export function getConventionMajorationDefs(): ElementDef[] {
   return [
     {
@@ -165,7 +165,7 @@ export function getConventionMajorationDefs(): ElementDef[] {
   ];
 }
 
-export function getConventionForfaitDefs(): ElementDef[] {
+function getConventionForfaitDefs(): ElementDef[] {
   const forfaits = CONFIG.FORFAITS;
   const seuilCadre = CONFIG.SEUIL_CADRE;
   const actifHeures = (ctx: ComputeContext) =>
@@ -220,7 +220,7 @@ function computeRachatJoursReposForfait(ctx: ComputeContext): number {
 }
 
 /** Rachat de jours de repos (forfait jours, cadres). */
-export function getConventionRachatJoursReposForfaitDef(): ElementDef {
+function getConventionRachatJoursReposForfaitDef(): ElementDef {
   const seuilCadre = CONFIG.SEUIL_CADRE;
   return {
     id: 'rachatJoursForfait',

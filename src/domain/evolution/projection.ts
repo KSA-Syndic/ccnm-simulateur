@@ -1,14 +1,13 @@
-import { CONSTANTS } from '../config/constants';
-import { CONFIG } from '../config';
+import { CONFIG, CONSTANTS } from '../config';
 import { formatMoney } from '../utils/format';
 import { computeAnnualTotal, type WizardRemunerationInput } from '../remuneration/compute';
 
-export interface ProjectionYearPoint {
+interface ProjectionYearPoint {
   year: number;
   salary: number;
 }
 
-export interface ProjectedSalaryPoint extends ProjectionYearPoint {
+interface ProjectedSalaryPoint extends ProjectionYearPoint {
   /** Total annuel moteur (hors augmentation, non arrondi à l'euro). */
   total: number;
 }

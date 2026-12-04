@@ -1,6 +1,14 @@
 import { isCadre } from '../classification/engine';
-import { SMH_ASSIETTE_SOURCE_ARTICLE } from '../remuneration/smhAssiettePolicy';
-import { POINT_TERRITORIAL_CODE_TRAVAIL_CONTRIBUTION } from './tooltipReferences';
+
+/** Référence courte de la règle d'assiette SMH (infobulles, PDF). Règle détaillée : docs/REGLES_METIER.md. */
+export const SMH_ASSIETTE_SOURCE_ARTICLE =
+  'CCNM art. 140 — rémunération du travail / sujétion (indicatif)';
+
+/** Contribution code.travail.gouv.fr : point territorial et prime d'ancienneté (IDCC 3248). */
+export const POINT_TERRITORIAL_CODE_TRAVAIL_CONTRIBUTION = {
+  href: 'https://code.travail.gouv.fr/contribution/3248-quand-le-salarie-a-t-il-droit-a-une-prime-danciennete-quel-est-son-montant',
+  label: 'Voir sur code.travail.gouv.fr',
+} as const;
 
 /** Bandeau résultat — avertissement juridique. */
 export const LEGAL_DISCLAIMER_RESULT =

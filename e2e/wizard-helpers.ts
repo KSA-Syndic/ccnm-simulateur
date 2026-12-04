@@ -77,7 +77,7 @@ export async function goToStep4(
 }
 
 /** Parse montant affiché style « 42 069 € » ou « 42 069 € ». */
-export function parseEuroFr(text: string): number {
+function parseEuroFr(text: string): number {
   const digits = (text ?? '').replace(/\u202f/g, '').replace(/[^\d]/g, '');
   return digits ? parseInt(digits, 10) : NaN;
 }

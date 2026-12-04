@@ -3,7 +3,6 @@ import { CONFIG } from '@/domain/config';
 import {
   getBaremeDebutantTranche,
   getSmhForClasse,
-  getAnnualSmhFullBeforeActivity,
   getSmhGridAnnual,
 } from '@/domain/remuneration/smh';
 
@@ -26,7 +25,7 @@ describe('smh / barème débutants F11–F12', () => {
     const y = CONFIG.CURRENT_DATA_YEAR;
     const tranche = getBaremeDebutantTranche(1);
     const attendu = CONFIG.BAREME_DEBUTANTS[11]![tranche]!;
-    expect(getAnnualSmhFullBeforeActivity({ classe: 11, experiencePro: 1, year: y })).toBe(attendu);
+    expect(getSmhForClasse(11, y, 1)).toBe(attendu);
     expect(getSmhForClasse(11, y, 1)).toBe(attendu);
   });
 
@@ -34,9 +33,7 @@ describe('smh / barème débutants F11–F12', () => {
     const y = CONFIG.CURRENT_DATA_YEAR;
     const grille = getSmhGridAnnual(11, y);
     const seuil = CONFIG.BAREME_DEBUTANTS_SEUIL_EXP_PRO;
-    expect(getAnnualSmhFullBeforeActivity({ classe: 11, experiencePro: seuil, year: y })).toBe(
-      grille,
-    );
+    expect(getSmhForClasse(11, y, seuil)).toBe(grille);
     expect(getSmhForClasse(11, y, seuil)).toBe(grille);
   });
 
@@ -44,6 +41,6 @@ describe('smh / barème débutants F11–F12', () => {
     const y = CONFIG.CURRENT_DATA_YEAR;
     const grille = getSmhGridAnnual(5, y);
     expect(getSmhForClasse(5, y, 0)).toBe(grille);
-    expect(getAnnualSmhFullBeforeActivity({ classe: 5, experiencePro: 0, year: y })).toBe(grille);
+    expect(getSmhForClasse(5, y, 0)).toBe(grille);
   });
 });
