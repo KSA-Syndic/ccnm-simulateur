@@ -82,6 +82,33 @@ for (const vp of VIEWPORTS) {
       await capture(page, `${vp.name}-2-kuhn`);
     });
 
+    test('étape 2 — conditions de travail dépliées (Kuhn)', async ({ page }) => {
+      await goToStep2(page, 'C', '5', '/?accord=kuhn');
+      await page.locator('#conditions-travail > summary').click();
+      await page.locator('#conditions-autres-modalites > summary').click();
+      await capture(page, `${vp.name}-2-conditions`);
+    });
+
+    test('étape 3 — évolution dépliée', async ({ page }) => {
+      await goToStep3(page, 'C', '5');
+      await page.locator('#evolution-details-summary').click();
+      await page.locator('.evolution-panel canvas').waitFor({ state: 'visible' });
+      await page.waitForTimeout(1500);
+      await capture(page, `${vp.name}-3-evolution`);
+    });
+
+    test('étape 4 — saisie groupée et export', async ({ page }) => {
+      await goToStep4(page, 'C', '5', '/?accord=kuhn');
+      await page.locator('#arretees-options-title').click();
+      await capture(page, `${vp.name}-4-options`);
+      await saisirArreteesEtCalculer(page);
+      await page.getByRole('button', { name: /Saisie groupée des salaires/i }).click();
+      await capture(page, `${vp.name}-4-modale-salaires`);
+      await page.keyboard.press('Escape');
+      await page.getByRole('button', { name: /Générer mon rapport d'arriérés/i }).click();
+      await capture(page, `${vp.name}-4-modale-export`);
+    });
+
     test('étape 3', async ({ page }) => {
       await goToStep3(page, 'C', '5');
       await capture(page, `${vp.name}-3`);
