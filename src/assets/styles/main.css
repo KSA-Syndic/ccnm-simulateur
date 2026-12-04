@@ -106,43 +106,9 @@ body.iframe-mode .simulator-container.iframe-container {
   padding: 3px 10px;
 }
 
-/* Récap classification (Étape 2) */
-.recap-classification {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 15px;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
-  margin-bottom: 20px;
-  font-size: 0.9rem;
-}
-
-.recap-badge-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-}
-
 .classification-badge.small {
   padding: 5px 10px;
   font-size: 0.9rem;
-}
-
-.btn-link {
-  background: none;
-  border: none;
-  color: var(--color-link);
-  cursor: pointer;
-  font-size: 0.85rem;
-  padding: 0;
-  margin-left: auto;
-}
-
-.btn-link:hover {
-  text-decoration: underline;
 }
 
 /* Input avec unité */
@@ -162,31 +128,6 @@ body.iframe-mode .simulator-container.iframe-container {
 .input-unit {
   color: var(--gray-500);
   font-size: 0.9rem;
-}
-
-/* Conditions de travail (collapsible) */
-.conditions-details {
-  margin-top: 20px;
-  border: 1px solid var(--gray-200);
-  border-radius: var(--border-radius);
-}
-
-.conditions-details summary {
-  padding: 12px 15px;
-  cursor: pointer;
-  font-weight: 500;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
-}
-
-.conditions-details[open] summary {
-  border-radius: var(--border-radius) var(--border-radius) 0 0;
-  border-bottom: 1px solid var(--gray-200);
-}
-
-.conditions-content {
-  padding: 15px;
-  padding-bottom: 0;
 }
 
 /* Transitions pour les champs qui apparaissent */
@@ -245,35 +186,6 @@ body.iframe-mode .simulator-container.iframe-container {
   justify-content: center;
 }
 
-/* Checkbox mise en valeur (accord entreprise) */
-.checkbox-highlight {
-  padding: 12px 15px;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
-  border: 2px solid var(--gray-200);
-  transition: var(--transition-fast);
-}
-
-.checkbox-highlight:hover {
-  background: var(--gray-200);
-  border-color: var(--gray-300);
-}
-
-.checkbox-highlight:has(input:checked) {
-  background: var(--color-primary-bg);
-  border-color: var(--color-primary);
-}
-
-.result-disclaimer {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: var(--gray-600);
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  background: var(--gray-100);
-  border-left: 3px solid var(--color-primary);
-}
-
 .month-btn:hover:not(.active) {
   background: rgba(255, 255, 255, 0.2);
 }
@@ -316,104 +228,12 @@ body.iframe-mode .simulator-container.iframe-container {
   padding: 0 15px 15px;
 }
 
-/* Carte de vérification arriérés (Étape 3) */
-.arretees-check-card {
-  margin: 20px 0;
-  padding: 25px;
-  background: var(--color-primary-bg);
-  border: 2px solid var(--color-primary);
-  border-radius: var(--border-radius);
-  text-align: center;
-}
-
-.arretees-check-text {
-  margin: 0 0 10px 0;
-  color: var(--body-font-color);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.arretees-check-text:first-child {
-  font-size: 1rem;
-  margin-bottom: 8px;
-}
-
-.arretees-check-text:last-of-type {
-  margin-bottom: 0;
-}
-
-.arretees-check-card button {
-  margin-top: 15px;
-}
-
-/* Rapport Arriérés - Étape 4 */
-.arretees-base-info {
-  margin: 20px 0;
-  padding: 20px;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
-}
-
 /* Encart SMH */
 .arretees-salaire-hint > p:first-of-type .app-tooltip-trigger,
 .arretees-assiette-detail .app-tooltip-trigger {
   display: inline-flex;
   vertical-align: middle;
   margin-left: 0.35rem;
-}
-
-/* Courbe interactive pour saisie des salaires */
-.salary-curve-container {
-  margin: 30px 0;
-  padding: 25px;
-  background: white;
-  border-radius: var(--border-radius);
-  border: 1px solid var(--gray-200);
-  position: relative;
-}
-
-.salary-curve-container h3 {
-  margin-top: 0;
-  margin-bottom: 10px;
-}
-
-.curve-help {
-  color: var(--gray-600);
-  font-size: 0.9rem;
-  margin-bottom: 20px;
-  line-height: 1.6;
-}
-
-.curve-help kbd {
-  background: var(--gray-100);
-  border: 1px solid var(--gray-300);
-  border-radius: 0;
-  padding: 2px 6px;
-  font-family: monospace;
-  font-size: 0.85em;
-  color: var(--body-font-color);
-}
-
-.curve-chart-wrapper {
-  position: relative;
-  height: 400px;
-  margin: 20px 0;
-  padding: 10px;
-  background: var(--gray-50);
-  border-radius: var(--border-radius);
-  overflow: visible; /* Permettre au bloc flottant de dépasser */
-}
-
-.curve-host {
-  overflow: visible;
-}
-
-#salary-curve-container {
-  scroll-margin-top: 1.25rem;
-}
-
-.salary-curve-container--reveal {
-  animation: salary-curve-reveal 0.55s ease-out;
 }
 
 @keyframes salary-curve-reveal {
@@ -438,68 +258,8 @@ body.iframe-mode .simulator-container.iframe-container {
     transform: translate(-50%, calc(-100% - 36px)) scale(1);
   }
 }
-.curve-progress {
-  text-align: center;
-  color: var(--gray-600);
-  font-size: 0.9rem;
-  margin-top: 15px;
-}
-
-.curve-progress--reopen {
-  cursor: pointer;
-  color: var(--color-link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.curve-progress--reopen:hover {
-  color: var(--color-primary-dark);
-}
-.curve-progress-reopen-hint {
-  display: none;
-  margin-left: 0.35em;
-  font-size: 0.9em;
-  opacity: 0.9;
-}
-.curve-progress--reopen .curve-progress-reopen-hint {
-  display: inline;
-}
-
-/* Frise chronologique - Style calendrier */
-
-.timeline-help {
-  color: var(--gray-600);
-  font-size: 0.9rem;
-  margin-bottom: 20px;
-  line-height: 1.5;
-}
-
-/* Aide courte sous un champ de formulaire */
-.field-hint {
-  color: var(--gray-600);
-  font-size: 0.85rem;
-  margin: 6px 0 0;
-  line-height: 1.4;
-}
-
-/* Badge accord dans les détails (générique) */
-.accord-badge {
-  display: inline-block;
-  white-space: nowrap;
-  margin-left: 6px;
-  padding: 2px 6px;
-  background: var(--color-primary-bg);
-  color: var(--color-primary);
-  font-size: 0.85em;
-  font-weight: 500;
-}
-
 /* Responsive */
 @media (max-width: 768px) {
-  .curve-chart-wrapper {
-    height: 300px;
-    padding: 6px 4px;
-  }
-
   #step-4 .step-content {
     padding: 20px;
   }
@@ -687,33 +447,6 @@ body.iframe-mode .simulator-container.iframe-container {
 .result-details-toggle.arretees-accordion-summary,
 .result-details-toggle.arretees-accordion-detail {
   background: transparent;
-}
-
-/* Accordéon « Options et autres informations » (étape 4 arriérés) */
-.arretees-options-accordion-title {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 6px 8px;
-  min-width: 0;
-}
-.arretees-options-accordion-title::-webkit-details-marker {
-  display: none;
-}
-.arretees-options-accordion-title::before {
-  content: '▸';
-  display: inline-block;
-  margin-right: 0;
-  flex-shrink: 0;
-  margin-top: 0.15em;
-  transition: transform 0.2s;
-}
-.arretees-options-accordion[open] .arretees-options-accordion-title::before {
-  transform: rotate(90deg);
-}
-.arretees-options-accordion-body {
-  padding: 0 15px 15px;
 }
 
 /* Détail par période : même fond et padding que "Détail du calcul" étape 3 */
@@ -1097,19 +830,6 @@ body.iframe-mode .simulator-container.iframe-container {
   box-sizing: border-box;
 }
 
-.conditions-autres-modalites > summary {
-  padding: 12px 15px;
-  cursor: pointer;
-  font-weight: 500;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
-}
-
-.conditions-autres-modalites[open] > summary {
-  border-radius: var(--border-radius) var(--border-radius) 0 0;
-  border-bottom: 1px solid var(--gray-200);
-}
-
 /* ============================================
    Accord d'Entreprise (checkbox générique)
    ============================================ */
@@ -1128,18 +848,6 @@ body.iframe-mode .simulator-container.iframe-container {
   height: 18px;
   accent-color: var(--color-link);
   cursor: pointer;
-}
-
-/* Container de hints multiples */
-.hints-container {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 15px 0;
-}
-
-.hints-container:empty {
-  display: none;
 }
 
 .hints-container .book-hint {

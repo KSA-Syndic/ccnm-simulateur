@@ -175,6 +175,19 @@ function rowTooltipHtml(row: NationalPrimeOverrideRow): string {
 </template>
 
 <style scoped>
+.conditions-autres-modalites > summary {
+  padding: 12px 15px;
+  cursor: pointer;
+  font-weight: 500;
+  background: var(--gray-100);
+  border-radius: var(--border-radius);
+}
+
+.conditions-autres-modalites[open] > summary {
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+
 .national-primes-content {
   padding: 15px;
 }

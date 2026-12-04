@@ -115,3 +115,57 @@ const hintBlocks = computed(() => {
     </div>
   </section>
 </template>
+
+<style scoped>
+.result-disclaimer {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--gray-600);
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: var(--gray-100);
+  border-left: 3px solid var(--color-primary);
+}
+
+/* Carte de vérification arriérés (Étape 3) */
+.arretees-check-card {
+  margin: 20px 0;
+  padding: 25px;
+  background: var(--color-primary-bg);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius);
+  text-align: center;
+}
+
+.arretees-check-text {
+  margin: 0 0 10px 0;
+  color: var(--body-font-color);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.arretees-check-text:first-child {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.arretees-check-text:last-of-type {
+  margin-bottom: 0;
+}
+
+.arretees-check-card button {
+  margin-top: 15px;
+}
+
+/* Container de hints multiples */
+.hints-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.hints-container:empty {
+  display: none;
+}
+</style>

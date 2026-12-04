@@ -219,6 +219,23 @@ onBeforeUnmount(() => {
 <style scoped>
 .curve-chart-wrapper {
   position: relative;
+  height: 400px;
+  margin: 20px 0;
+  padding: 10px;
+  background: var(--gray-50);
+  border-radius: var(--border-radius);
+  overflow: visible; /* Permettre au bloc flottant de dépasser */
+}
+
+@media (max-width: 768px) {
+  .curve-chart-wrapper {
+    height: 300px;
+    padding: 6px 4px;
+  }
+}
+
+.curve-chart-wrapper {
+  position: relative;
   width: 100%;
   min-height: 280px;
 }

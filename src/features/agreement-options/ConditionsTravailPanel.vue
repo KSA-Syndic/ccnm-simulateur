@@ -175,3 +175,30 @@ function onTauxActiviteBlocked() {
     </div>
   </details>
 </template>
+
+<style scoped>
+/* Conditions de travail (collapsible) */
+.conditions-details {
+  margin-top: 20px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+}
+
+.conditions-details summary {
+  padding: 12px 15px;
+  cursor: pointer;
+  font-weight: 500;
+  background: var(--gray-100);
+  border-radius: var(--border-radius);
+}
+
+.conditions-details[open] summary {
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.conditions-content {
+  padding: 15px;
+  padding-bottom: 0;
+}
+</style>

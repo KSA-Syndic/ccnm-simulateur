@@ -19,3 +19,17 @@ const nom = computed(() => getAccordNomCourt(props.agreement) || 'Accord');
     >🏢 {{ nom }}</span
   >
 </template>
+
+<style scoped>
+/* Badge accord dans les détails (générique) */
+.accord-badge {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 6px;
+  padding: 2px 6px;
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  font-size: 0.85em;
+  font-weight: 500;
+}
+</style>

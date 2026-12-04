@@ -37,6 +37,25 @@ const accordTooltipHtml = computed(() => {
 </template>
 
 <style scoped>
+/* Checkbox mise en valeur (accord entreprise) */
+.checkbox-highlight {
+  padding: 12px 15px;
+  background: var(--gray-100);
+  border-radius: var(--border-radius);
+  border: 2px solid var(--gray-200);
+  transition: var(--transition-fast);
+}
+
+.checkbox-highlight:hover {
+  background: var(--gray-200);
+  border-color: var(--gray-300);
+}
+
+.checkbox-highlight:has(input:checked) {
+  background: var(--color-primary-bg);
+  border-color: var(--color-primary);
+}
+
 .accord-options-panel {
   margin: 1rem 0;
   padding: 1rem 1.25rem;

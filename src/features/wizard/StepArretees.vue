@@ -484,6 +484,135 @@ async function onPdfGenerate(data: ExportDocumentsPayload) {
 </template>
 
 <style scoped>
+/* Rapport Arriérés - Étape 4 */
+.arretees-base-info {
+  margin: 20px 0;
+  padding: 20px;
+  background: var(--gray-100);
+  border-radius: var(--border-radius);
+}
+
+/* Courbe interactive pour saisie des salaires */
+.salary-curve-container {
+  margin: 30px 0;
+  padding: 25px;
+  background: white;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--gray-200);
+  position: relative;
+}
+
+.salary-curve-container h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.curve-help {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.curve-help kbd {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-300);
+  border-radius: 0;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 0.85em;
+  color: var(--body-font-color);
+}
+
+.curve-host {
+  overflow: visible;
+}
+
+#salary-curve-container {
+  scroll-margin-top: 1.25rem;
+}
+
+.salary-curve-container--reveal {
+  animation: salary-curve-reveal 0.55s ease-out;
+}
+
+.curve-progress {
+  text-align: center;
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  margin-top: 15px;
+}
+
+.curve-progress--reopen {
+  cursor: pointer;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.curve-progress--reopen:hover {
+  color: var(--color-primary-dark);
+}
+
+.curve-progress-reopen-hint {
+  display: none;
+  margin-left: 0.35em;
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+
+.curve-progress--reopen .curve-progress-reopen-hint {
+  display: inline;
+}
+
+/* Frise chronologique - Style calendrier */
+
+.timeline-help {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+/* Aide courte sous un champ de formulaire */
+.field-hint {
+  color: var(--gray-600);
+  font-size: 0.85rem;
+  margin: 6px 0 0;
+  line-height: 1.4;
+}
+
+/* Accordéon « Options et autres informations » (étape 4 arriérés) */
+.arretees-options-accordion-title {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.arretees-options-accordion-title::-webkit-details-marker {
+  display: none;
+}
+
+.arretees-options-accordion-title::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 0;
+  flex-shrink: 0;
+  margin-top: 0.15em;
+  transition: transform 0.2s;
+}
+
+.arretees-options-accordion[open] .arretees-options-accordion-title::before {
+  transform: rotate(90deg);
+}
+
+.arretees-options-accordion-body {
+  padding: 0 15px 15px;
+}
+
 .curve-host {
   position: relative;
   margin-top: 1rem;
