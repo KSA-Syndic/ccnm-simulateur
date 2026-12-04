@@ -36,3 +36,93 @@ const visibleSteps = computed(() =>
     </template>
   </nav>
 </template>
+
+<style scoped>
+/* ============================================
+   WIZARD - Indicateur de progression
+   ============================================ */
+.wizard-progress {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 30px;
+  background: var(--gray-100);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: default;
+  transition: var(--transition-fast);
+}
+
+.progress-step.clickable {
+  cursor: pointer;
+}
+
+.progress-step.clickable:hover .progress-dot {
+  transform: scale(1.05);
+}
+
+.progress-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--gray-300);
+  color: var(--gray-500);
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition-normal);
+}
+
+.progress-step.completed .progress-dot {
+  background: var(--color-success);
+  color: white;
+}
+
+.progress-step.completed .progress-dot::after {
+  content: '✓';
+  font-size: 0.8rem;
+}
+
+.progress-step.completed .progress-dot {
+  font-size: 0;
+}
+
+.progress-label {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  font-weight: 500;
+  transition: var(--transition-fast);
+}
+
+.progress-step.completed .progress-label {
+  color: var(--color-success);
+}
+
+.progress-line {
+  flex: 1;
+  height: 3px;
+  background: var(--gray-300);
+  margin: 0 10px;
+  margin-top: 16px; /* Centre sur le dot (36px/2 - 3px/2) */
+  max-width: 60px;
+  transition: var(--transition-normal);
+}
+
+.progress-line.completed {
+  background: var(--color-success);
+}
+
+@media (max-width: 768px) {
+  .wizard-progress {
+    padding: 12px 14px;
+  }
+}
+</style>

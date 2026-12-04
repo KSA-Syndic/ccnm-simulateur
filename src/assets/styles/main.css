@@ -52,144 +52,14 @@ body.iframe-mode .simulator-container.iframe-container {
   background: transparent;
 }
 
-/* Header */
-.simulator-header {
-  background: var(--color-primary);
-  color: white;
-  padding: 20px;
-  text-align: center;
-}
-
-.simulator-header h1 {
-  margin: 0 0 5px 0;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.simulator-header .subtitle {
-  margin: 0;
-  opacity: 0.9;
-  font-size: 0.9rem;
-}
-
-.simulator-header__subtitle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.header-info {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-left: 6px;
-  color: white;
-  cursor: help;
-  vertical-align: middle;
-  transition: opacity 0.2s;
-  opacity: 0.7;
-}
-
-.header-info:hover {
-  opacity: 1;
-}
-
-.header-info svg {
-  display: block;
-}
-
-/* ============================================
-   WIZARD - Indicateur de progression
-   ============================================ */
-.wizard-progress {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 20px 30px;
-  background: var(--gray-100);
-  border-bottom: 1px solid var(--gray-200);
-}
-
-.progress-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  cursor: default;
-  transition: var(--transition-fast);
-}
-
-.progress-step.clickable {
-  cursor: pointer;
-}
-
-.progress-step.clickable:hover .progress-dot {
-  transform: scale(1.05);
-}
-
-.progress-dot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: var(--gray-300);
-  color: var(--gray-500);
-  border-radius: 50%;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: var(--transition-normal);
-}
-
 .progress-step.active .progress-dot {
   background: var(--color-primary);
   color: white;
 }
 
-.progress-step.completed .progress-dot {
-  background: var(--color-success);
-  color: white;
-}
-
-.progress-step.completed .progress-dot::after {
-  content: '✓';
-  font-size: 0.8rem;
-}
-
-.progress-step.completed .progress-dot {
-  font-size: 0;
-}
-
-.progress-label {
-  font-size: 0.75rem;
-  color: var(--gray-500);
-  font-weight: 500;
-  transition: var(--transition-fast);
-}
-
 .progress-step.active .progress-label {
   color: var(--color-primary);
   font-weight: 600;
-}
-
-.progress-step.completed .progress-label {
-  color: var(--color-success);
-}
-
-.progress-line {
-  flex: 1;
-  height: 3px;
-  background: var(--gray-300);
-  margin: 0 10px;
-  margin-top: 16px; /* Centre sur le dot (36px/2 - 3px/2) */
-  max-width: 60px;
-  transition: var(--transition-normal);
-}
-
-.progress-line.completed {
-  background: var(--color-success);
 }
 
 /* ============================================
@@ -1584,168 +1454,6 @@ body.iframe-mode .simulator-container.iframe-container {
   margin-bottom: 25px;
 }
 
-.roulette-item {
-  display: flex;
-  flex-direction: column;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
-  padding: 15px;
-  border: 1px solid var(--gray-200);
-}
-
-.roulette-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 15px;
-}
-
-.roulette-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--body-font-color);
-}
-
-/* Badge du degré sélectionné */
-.degree-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--color-link);
-  color: white;
-  padding: 6px 14px;
-  border-radius: 0;
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-/* Roulette / Tambour horizontal */
-.roulette-wrapper {
-  position: relative;
-  width: 100%;
-  height: auto;
-  min-height: 5.5em;
-  overflow: hidden;
-  border-radius: var(--border-radius);
-  background: white;
-  border: 2px solid var(--gray-300);
-  cursor: pointer;
-  user-select: none;
-}
-
-/* Masques d'opacité (dégradés) gauche/droite */
-.roulette-wrapper::before,
-.roulette-wrapper::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 60px;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.roulette-wrapper::before {
-  left: 0;
-  background: linear-gradient(to right, white 0%, rgba(255, 255, 255, 0.8) 40%, transparent 100%);
-}
-
-.roulette-wrapper::after {
-  right: 0;
-  background: linear-gradient(to left, white 0%, rgba(255, 255, 255, 0.8) 40%, transparent 100%);
-}
-
-/* Indicateur central */
-.roulette-indicator {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 12em;
-  transform: translateX(-50%);
-  background: var(--color-primary-bg);
-  border-left: 2px solid var(--color-primary);
-  border-right: 2px solid var(--color-primary);
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Liste des valeurs - horizontal */
-.roulette-scroll {
-  display: flex;
-  align-items: stretch;
-  transition: transform var(--transition-normal);
-  min-height: 100%;
-  /* Laisse passer les clics vers les chevrons (souvent au-dessus en empilement sur mobile) */
-  pointer-events: none;
-  position: relative;
-  z-index: 0;
-}
-
-.roulette-value {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 12em;
-  padding: 0.6em 1em;
-  text-align: center;
-  transition: var(--transition-fast);
-  flex-shrink: 0;
-  pointer-events: auto;
-}
-
-.roulette-value .degree-number {
-  font-size: 1.4em;
-  font-weight: 700;
-  color: var(--gray-400);
-  margin-bottom: 0.2em;
-  flex-shrink: 0;
-  line-height: 1.2;
-  transition: var(--transition-fast);
-}
-
-.roulette-value .degree-text {
-  font-size: 0.85em;
-  line-height: 1.5;
-  color: var(--gray-500);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  padding-bottom: 0.15em;
-  transition: var(--transition-fast);
-}
-
-.roulette-value.selected .degree-number {
-  color: var(--color-link);
-  font-size: 1.6em;
-}
-
-.roulette-value.selected .degree-text {
-  color: var(--body-font-color);
-  font-weight: 600;
-}
-
-/* Description complète sous la roulette */
-.roulette-full-description {
-  margin-top: 12px;
-  padding: 12px 15px;
-  background: white;
-  border-radius: var(--border-radius);
-  border-left: 3px solid var(--color-link);
-}
-
-.roulette-full-description p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--body-font-color);
-}
-
 /* Score Total */
 
 .score-label {
@@ -2078,92 +1786,6 @@ body.iframe-mode .simulator-container.iframe-container {
   border-left: 4px solid var(--color-success);
 }
 
-/* Footer */
-.simulator-footer {
-  padding: 20px 24px;
-  background: var(--gray-100);
-  text-align: center;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--gray-500);
-  min-width: 0;
-  overflow-wrap: break-word;
-}
-
-.simulator-footer .footer-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 0.75rem;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.simulator-footer .footer-item {
-  font-size: inherit;
-  min-width: 0;
-  max-width: 100%;
-  overflow-wrap: break-word;
-  word-wrap: break-word;
-}
-
-.simulator-footer .footer-disclaimer {
-  font-style: italic;
-  font-size: inherit;
-}
-
-.simulator-footer .footer-sep {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--gray-400);
-  flex-shrink: 0;
-}
-
-.simulator-footer .footer-privacy-link {
-  color: var(--color-link);
-  text-decoration: none;
-  font-size: inherit;
-}
-
-.simulator-footer .footer-privacy-link:hover {
-  text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-  .simulator-footer {
-    padding: 14px 12px;
-    font-size: 0.75rem;
-  }
-
-  .simulator-footer .footer-line {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem 0.5rem;
-    padding-inline: 0;
-  }
-
-  .simulator-footer .footer-line.footer-links {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    max-width: 100%;
-  }
-
-  .simulator-footer .footer-item {
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-
-  .simulator-footer .footer-line--secondary .footer-item {
-    font-size: 0.85em;
-  }
-}
-
 /* ============================================
    RESPONSIVE
    ============================================ */
@@ -2187,18 +1809,6 @@ body.iframe-mode .simulator-container.iframe-container {
     padding-right: 0;
   }
 
-  .wizard-progress {
-    padding: 12px 14px;
-  }
-
-  .simulator-header {
-    padding: 16px 14px;
-  }
-
-  .simulator-header h1 {
-    font-size: 1.4rem;
-  }
-
   .step-content {
     padding: 16px 14px;
   }
@@ -2209,34 +1819,6 @@ body.iframe-mode .simulator-container.iframe-container {
 
   .choice-cards {
     grid-template-columns: 1fr;
-  }
-
-  .roulette-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .degree-badge {
-    align-self: flex-end;
-  }
-
-  /* Réduire légèrement la taille des cases sur tablette */
-  .roulette-value {
-    width: 11em;
-    font-size: 0.95em;
-  }
-
-  .roulette-indicator {
-    width: 11em;
-  }
-
-  .roulette-full-description {
-    padding: 10px 12px;
-  }
-
-  .roulette-full-description p {
-    font-size: 0.85rem;
   }
 
   .classification-badge {
@@ -2264,15 +1846,6 @@ body.iframe-mode .simulator-container.iframe-container {
 
   .step-content {
     padding: 14px 12px;
-  }
-
-  .roulette-value {
-    width: 10em;
-    font-size: 0.9em;
-  }
-
-  .roulette-indicator {
-    width: 10em;
   }
 
   #step-4 .step-content {

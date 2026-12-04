@@ -174,6 +174,209 @@ function labelFor(deg: number): string {
 </template>
 
 <style scoped>
+.roulette-item {
+  display: flex;
+  flex-direction: column;
+  background: var(--gray-100);
+  border-radius: var(--border-radius);
+  padding: 15px;
+  border: 1px solid var(--gray-200);
+}
+
+.roulette-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.roulette-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--body-font-color);
+}
+
+/* Badge du degré sélectionné */
+.degree-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-link);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Roulette / Tambour horizontal */
+.roulette-wrapper {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 5.5em;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+  background: white;
+  border: 2px solid var(--gray-300);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Masques d'opacité (dégradés) gauche/droite */
+.roulette-wrapper::before,
+.roulette-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.roulette-wrapper::before {
+  left: 0;
+  background: linear-gradient(to right, white 0%, rgba(255, 255, 255, 0.8) 40%, transparent 100%);
+}
+
+.roulette-wrapper::after {
+  right: 0;
+  background: linear-gradient(to left, white 0%, rgba(255, 255, 255, 0.8) 40%, transparent 100%);
+}
+
+/* Indicateur central */
+.roulette-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 12em;
+  transform: translateX(-50%);
+  background: var(--color-primary-bg);
+  border-left: 2px solid var(--color-primary);
+  border-right: 2px solid var(--color-primary);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Liste des valeurs - horizontal */
+.roulette-scroll {
+  display: flex;
+  align-items: stretch;
+  transition: transform var(--transition-normal);
+  min-height: 100%;
+  /* Laisse passer les clics vers les chevrons (souvent au-dessus en empilement sur mobile) */
+  pointer-events: none;
+  position: relative;
+  z-index: 0;
+}
+
+.roulette-value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 12em;
+  padding: 0.6em 1em;
+  text-align: center;
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.roulette-value .degree-number {
+  font-size: 1.4em;
+  font-weight: 700;
+  color: var(--gray-400);
+  margin-bottom: 0.2em;
+  flex-shrink: 0;
+  line-height: 1.2;
+  transition: var(--transition-fast);
+}
+
+.roulette-value .degree-text {
+  font-size: 0.85em;
+  line-height: 1.5;
+  color: var(--gray-500);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding-bottom: 0.15em;
+  transition: var(--transition-fast);
+}
+
+.roulette-value.selected .degree-number {
+  color: var(--color-link);
+  font-size: 1.6em;
+}
+
+.roulette-value.selected .degree-text {
+  color: var(--body-font-color);
+  font-weight: 600;
+}
+
+/* Description complète sous la roulette */
+.roulette-full-description {
+  margin-top: 12px;
+  padding: 12px 15px;
+  background: white;
+  border-radius: var(--border-radius);
+  border-left: 3px solid var(--color-link);
+}
+
+.roulette-full-description p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--body-font-color);
+}
+
+@media (max-width: 768px) {
+  .roulette-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .degree-badge {
+    align-self: flex-end;
+  }
+
+  /* Réduire légèrement la taille des cases sur tablette */
+  .roulette-value {
+    width: 11em;
+    font-size: 0.95em;
+  }
+
+  .roulette-indicator {
+    width: 11em;
+  }
+
+  .roulette-full-description {
+    padding: 10px 12px;
+  }
+
+  .roulette-full-description p {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .roulette-value {
+    width: 10em;
+    font-size: 0.9em;
+  }
+
+  .roulette-indicator {
+    width: 10em;
+  }
+}
+
 /* Chevrons : zone tactile 44px, triangle en ::before (remplace main.css + extensions.css). */
 .roulette-chevron {
   position: absolute;

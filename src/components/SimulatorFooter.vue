@@ -50,6 +50,92 @@ function openPrivacy() {
 </template>
 
 <style scoped>
+/* Footer */
+.simulator-footer {
+  padding: 20px 24px;
+  background: var(--gray-100);
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--gray-500);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.simulator-footer .footer-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.simulator-footer .footer-item {
+  font-size: inherit;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.simulator-footer .footer-disclaimer {
+  font-style: italic;
+  font-size: inherit;
+}
+
+.simulator-footer .footer-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--gray-400);
+  flex-shrink: 0;
+}
+
+.simulator-footer .footer-privacy-link {
+  color: var(--color-link);
+  text-decoration: none;
+  font-size: inherit;
+}
+
+.simulator-footer .footer-privacy-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .simulator-footer {
+    padding: 14px 12px;
+    font-size: 0.75rem;
+  }
+
+  .simulator-footer .footer-line {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.5rem;
+    padding-inline: 0;
+  }
+
+  .simulator-footer .footer-line.footer-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  .simulator-footer .footer-item {
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .simulator-footer .footer-line--secondary .footer-item {
+    font-size: 0.85em;
+  }
+}
+
 .footer-line--secondary {
   margin-top: 0.35rem;
 }

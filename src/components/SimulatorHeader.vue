@@ -99,3 +99,63 @@ const tooltipHtml = computed(() => {
     </p>
   </header>
 </template>
+
+<style scoped>
+/* Header */
+.simulator-header {
+  background: var(--color-primary);
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.simulator-header h1 {
+  margin: 0 0 5px 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.simulator-header .subtitle {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.9rem;
+}
+
+.simulator-header__subtitle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.header-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  color: white;
+  cursor: help;
+  vertical-align: middle;
+  transition: opacity 0.2s;
+  opacity: 0.7;
+}
+
+.header-info:hover {
+  opacity: 1;
+}
+
+.header-info svg {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .simulator-header {
+    padding: 16px 14px;
+  }
+
+  .simulator-header h1 {
+    font-size: 1.4rem;
+  }
+}
+</style>
