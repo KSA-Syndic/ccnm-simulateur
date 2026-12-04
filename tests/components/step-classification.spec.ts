@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import StepClassification from '@/features/wizard/StepClassification.vue';
 import { useWizardStore } from '@/stores/wizard';
-import { createFreshPinia } from '../unit/stores/createFreshPinia';
+import { createFreshPinia } from '../helpers/pinia';
 
 describe('StepClassification (1b)', () => {
   it('affiche les classes comme numéro seul (sans préfixe groupe)', async () => {

@@ -1,71 +1,61 @@
-import tseslint from '@typescript-eslint/eslint-plugin';
-import tsparser from '@typescript-eslint/parser';
+import tseslint from 'typescript-eslint';
 import pluginVue from 'eslint-plugin-vue';
-import vueParser from 'vue-eslint-parser';
+import prettier from 'eslint-config-prettier';
 
-export default [
-  {
-    ignores: ['dist/', 'node_modules/', 'tests/', '*.js'],
-  },
-  {
-    files: ['src/domain/**/*.ts'],
-    languageOptions: {
-      parser: tsparser,
-      parserOptions: {
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-      },
-    },
-    plugins: {
-      '@typescript-eslint': tseslint,
-    },
+/** Interdit à une couche d'importer les couches listées (alias `@/` ou chemin relatif). */
+function layerRule(layer, forbidden) {
+  return {
+    files: [`src/${layer}/**/*.ts`],
     rules: {
-      '@typescript-eslint/no-explicit-any': 'error',
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       'no-restricted-imports': [
         'error',
         {
-          paths: [
-            { name: 'vue', message: 'Le domaine ne doit pas importer Vue.' },
-            { name: 'vue-router', message: 'Le domaine ne doit pas importer vue-router.' },
-            { name: 'pinia', message: 'Le domaine ne doit pas importer Pinia.' },
-          ],
+          paths: layer === 'domain' ? ['vue', 'pinia'] : [],
           patterns: [
-            { group: ['@/components/*', '@/features/*', '@/stores/*'], message: 'Le domaine ne doit pas importer la couche UI.' },
+            {
+              group: forbidden.flatMap((f) => [`@/${f}`, `@/${f}/*`, `**/${f}`, `**/${f}/*`]),
+              message: `La couche ${layer} ne doit pas importer : ${forbidden.join(', ')}.`,
+            },
           ],
         },
       ],
     },
+  };
+}
+
+export default tseslint.config(
+  {
+    ignores: ['dist/', '_site/', '_gh_pages/', 'coverage/', 'test-results/', 'playwright-report/'],
+  },
+  ...tseslint.configs.recommended,
+  ...pluginVue.configs['flat/recommended'],
+  {
+    files: ['**/*.vue'],
+    languageOptions: { parserOptions: { parser: tseslint.parser } },
   },
   {
-    files: ['src/**/*.ts'],
-    ignores: ['src/domain/**'],
-    languageOptions: {
-      parser: tsparser,
-      parserOptions: {
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-      },
-    },
-    plugins: {
-      '@typescript-eslint': tseslint,
-    },
     rules: {
-      '@typescript-eslint/no-explicit-any': 'error',
-      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', ignoreRestSiblings: true },
+      ],
+      '@typescript-eslint/consistent-type-imports': [
+        'error',
+        { fixStyle: 'inline-type-imports', disallowTypeAnnotations: false },
+      ],
+      // HTML construit et échappé par le domaine (infobulles, hints, mentions).
+      'vue/no-v-html': 'off',
+      // Props optionnelles typées : `undefined` est la valeur par défaut voulue.
+      'vue/require-default-prop': 'off',
     },
   },
-  ...pluginVue.configs['flat/recommended'].map(config => ({
-    ...config,
-    files: ['src/**/*.vue'],
-    languageOptions: {
-      ...config.languageOptions,
-      parser: vueParser,
-      parserOptions: {
-        parser: tsparser,
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-      },
-    },
-  })),
-];
+  layerRule('domain', ['components', 'features', 'stores', 'composables', 'infra', 'accords']),
+  layerRule('stores', ['components', 'features', 'composables']),
+  layerRule('composables', ['components', 'features']),
+  layerRule('infra', ['components', 'features', 'stores', 'composables']),
+  {
+    files: ['tests/**', 'e2e/**'],
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
+  prettier,
+);

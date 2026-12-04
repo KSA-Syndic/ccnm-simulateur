@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
 import '@/accords/index';
 import SimulatorHeader from '@/components/SimulatorHeader.vue';
-import { CONVENTION_METALLURGIE_CONSOLIDEE_PDF_URL, SIMULATOR_SHELL } from '@/domain/ui/labels';
+import { SIMULATOR_SHELL } from '@/domain/ui/labels';
 import { useAgreementStore } from '@/stores/agreement';
-import { createFreshPinia } from '../unit/stores/createFreshPinia';
+import { createFreshPinia } from '../helpers/pinia';
 
 describe('SimulatorHeader', () => {
   it('affiche le titre shell et le sous-titre sans accord', () => {

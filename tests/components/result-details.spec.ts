@@ -6,7 +6,7 @@ import { useAgreementStore } from '@/stores/agreement';
 import { useSituationStore } from '@/stores/situation';
 import { useUiStore } from '@/stores/ui';
 import { useWizardStore } from '@/stores/wizard';
-import { createFreshPinia } from '../unit/stores/createFreshPinia';
+import { createFreshPinia } from '../helpers/pinia';
 
 describe('ResultDetails', () => {
   it('calcule et affiche un total annuel (SMH + agrégation)', () => {

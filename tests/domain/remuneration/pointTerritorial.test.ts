@@ -9,7 +9,7 @@ import {
   TERRITOIRE_SAISIE_LIBRE,
 } from '@/domain/remuneration/pointTerritorial';
 import { prepareWizardCompute } from '@/domain/remuneration/compute';
-import { baseWizardInput } from './helpers/remunerationTestHelpers';
+import { baseWizardInput } from '../../helpers/remuneration';
 
 const d = (iso: string) => new Date(`${iso}T00:00:00`);
 

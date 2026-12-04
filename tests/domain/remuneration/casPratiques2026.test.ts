@@ -15,7 +15,7 @@ import {
   SMH_GRID_2026,
   tauxHoraireSmhAnnuel,
   totalAnnuelBrut,
-} from './helpers/remunerationTestHelpers';
+} from '../../helpers/remuneration';
 import { annualFromMonthly, roundToCents } from '@/domain/utils/rounding';
 
 function totalMensuelFromInput(input: ReturnType<typeof baseWizardInput>): number {

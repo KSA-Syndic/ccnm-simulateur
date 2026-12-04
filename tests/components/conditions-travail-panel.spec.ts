@@ -5,7 +5,7 @@ import ConditionsTravailPanel from '@/features/agreement-options/ConditionsTrava
 import { useAgreementStore } from '@/stores/agreement';
 import { useSituationStore } from '@/stores/situation';
 import { useWizardStore } from '@/stores/wizard';
-import { createFreshPinia } from '../unit/stores/createFreshPinia';
+import { createFreshPinia } from '../helpers/pinia';
 
 describe('ConditionsTravailPanel', () => {
   it('affiche le champ taux d’activité quand temps partiel est coché', async () => {

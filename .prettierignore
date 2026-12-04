@@ -1,3 +1,10 @@
 # Résultats figés du filet anti-régression : écrits par les tests, jamais reformatés.
 tests/golden/__golden__/
 e2e/**/*-snapshots/
+_site/
+_gh_pages/
+dist/
+coverage/
+test-results/
+playwright-report/
+package-lock.json

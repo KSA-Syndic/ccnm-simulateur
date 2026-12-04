@@ -5,7 +5,7 @@ import { renderArreteesAnnex, type ArreteesAnnexData } from '@/domain/pdf/arrete
 import { importPdfAutoTable } from '@/domain/pdf/jsPdfHelpers';
 import { computePdfRemunerationBreakdown } from '@/domain/remuneration/compute';
 import { aggregateArreteesParAnneeFromPeriodeLabels } from '@/domain/arretees/aggregateFromPeriodes';
-import { baseWizardInput } from '../remuneration/helpers/remunerationTestHelpers';
+import { baseWizardInput } from '../../helpers/remuneration';
 
 const periodes = [
   { label: 'janv. 2025', periodKey: '2025-01', salaireDu: 2000, salaireVerse: 1800 },

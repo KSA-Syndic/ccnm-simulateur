@@ -19,9 +19,11 @@ import {
   baseWizardInput,
   computeDetails,
   SMH_GRID_2026,
-} from './helpers/remunerationTestHelpers';
+} from '../../helpers/remuneration';
 
-function inputSansAccord(patch: Partial<WizardRemunerationInput> = {}): WizardRemunerationInput {
+function inputSansAccord(
+  patch: Parameters<typeof baseWizardInput>[0] = {},
+): WizardRemunerationInput {
   return baseWizardInput({
     agreement: { accordActif: false, activeAccordId: null, inputs: {} },
     ...patch,

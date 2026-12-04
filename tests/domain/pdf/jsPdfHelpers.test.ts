@@ -59,6 +59,6 @@ describe('drawPdfAutoTable', () => {
     });
 
     expect(endY).toBeGreaterThan(20);
-    expect(doc.lastAutoTable?.finalY).toBe(endY);
+    expect((doc as { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY).toBe(endY);
   });
 });

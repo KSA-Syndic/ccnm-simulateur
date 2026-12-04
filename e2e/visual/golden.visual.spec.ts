@@ -34,7 +34,10 @@ async function saisirArreteesEtCalculer(page: Page) {
   await page.locator('#date-embauche-arretees').fill('2024-01-01');
   await page.locator('#date-embauche-arretees').blur();
   await page.locator('#salary-curve-container canvas').waitFor({ state: 'visible' });
+  const saisie = page.locator('#floating-input-block');
+  await saisie.waitFor({ state: 'visible' });
   await page.keyboard.press('Escape');
+  await saisie.waitFor({ state: 'hidden' });
   await page.getByRole('button', { name: /Saisie groupée des salaires/i }).click();
   const dialog = page.getByRole('dialog', { name: /Saisir les salaires versés/i });
   const rows = dialog.locator('.salary-modal-row input.book-input');

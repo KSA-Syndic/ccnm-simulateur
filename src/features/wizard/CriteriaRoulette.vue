@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { AppTooltip } from '@/components/ui';
-import { CONFIG } from '@/domain/config';
+import { type CONFIG } from '@/domain/config';
 import { escapeHTML } from '@/domain/utils/format';
 import { clampNumber } from '@/domain/input/numericSanitize';
 

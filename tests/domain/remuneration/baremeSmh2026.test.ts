@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { CONFIG } from '@/domain/config';
 import { roundHourlyRate } from '@/domain/utils/rounding';
-import { HEURES_MOIS_REF } from './helpers/remunerationTestHelpers';
 import {
   GROUPE_PAR_CLASSE,
+  HEURES_MOIS_REF,
   SMH_GRID_2026,
   smhAnnuelAttendu,
   tauxHoraireSmhAnnuel,
-  YEAR_REF,
-} from './helpers/remunerationTestHelpers';
+} from '../../helpers/remuneration';
 
 describe('Barème SMH 2026 (CONFIG)', () => {
   it('grille annuelle 35 h — 18 classes alignées sur la synthèse métallurgie', () => {
@@ -45,9 +44,5 @@ describe('Barème SMH 2026 (CONFIG)', () => {
     expect(GROUPE_PAR_CLASSE[1]).toBe('A');
     expect(GROUPE_PAR_CLASSE[5]).toBe('C');
     expect(GROUPE_PAR_CLASSE[11]).toBe('F');
-  });
-
-  it('année de référence du simulateur', () => {
-    expect(YEAR_REF).toBe(2026);
   });
 });

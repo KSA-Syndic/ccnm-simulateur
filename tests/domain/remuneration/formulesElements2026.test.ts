@@ -13,7 +13,7 @@ import {
   primeHabillageConventionAnnuelle,
   SMH_GRID_2026,
   tauxHoraireSmhAnnuel,
-} from './helpers/remunerationTestHelpers';
+} from '../../helpers/remuneration';
 
 describe('Formules conventionnelles 2026 (moteur = barème CONFIG)', () => {
   const smhA1 = SMH_GRID_2026[1]!;

@@ -13,7 +13,6 @@ export async function goToStep2ViaEstimation(
   await page.getByRole('button', { name: /Non, je veux l'estimer/i }).click();
   await page.waitForSelector('.roulette-item');
   for (let i = 0; i < CONFIG.CRITERES.length; i++) {
-    const critere = CONFIG.CRITERES[i]!;
     const v = scoresSix[i] ?? 1;
     await page
       .locator('.roulette-item')

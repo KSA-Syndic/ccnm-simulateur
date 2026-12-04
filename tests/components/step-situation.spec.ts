@@ -5,7 +5,7 @@ import { NumericInput } from '@/components/ui';
 import { useWizardStore } from '@/stores/wizard';
 import { useSituationStore } from '@/stores/situation';
 import { CONFIG } from '@/domain/config';
-import { createFreshPinia } from '../unit/stores/createFreshPinia';
+import { createFreshPinia } from '../helpers/pinia';
 
 describe('StepSituation', () => {
   it('affiche le récapitulatif classification et avance à l’étape 3 au calcul', async () => {

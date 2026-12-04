@@ -9,8 +9,8 @@ describe('FloatingBlock', () => {
     setActivePinia(createPinia());
     const store = useArreteesStore();
     store.periodes = [
-      { label: 'Janv. 2024', salaireDu: 3000 },
-      { label: 'Févr. 2024', salaireDu: 3000 },
+      { label: 'Janv. 2024', salaireDu: 3000, salaireVerse: undefined },
+      { label: 'Févr. 2024', salaireDu: 3000, salaireVerse: undefined },
     ];
     store.currentPeriodIndex = 0;
 
@@ -39,7 +39,7 @@ describe('FloatingBlock', () => {
   it('Échap ferme et émet dismissed', async () => {
     setActivePinia(createPinia());
     const store = useArreteesStore();
-    store.periodes = [{ label: 'Janv. 2024', salaireDu: 3000 }];
+    store.periodes = [{ label: 'Janv. 2024', salaireDu: 3000, salaireVerse: undefined }];
     store.currentPeriodIndex = 0;
 
     const w = mount(FloatingBlock, { attachTo: document.body });

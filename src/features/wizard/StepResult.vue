@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useWizardStore } from '../../stores/wizard';
 import { useAgreementStore } from '../../stores/agreement';
 import { useSituationStore } from '../../stores/situation';
 import { useUiStore } from '../../stores/ui';
@@ -16,7 +15,6 @@ import AccordOptionsPanel from '../agreement-options/AccordOptionsPanel.vue';
 
 const disclaimerResult = LEGAL_DISCLAIMER_RESULT;
 
-const wizard = useWizardStore();
 const agreement = useAgreementStore();
 const situation = useSituationStore();
 const ui = useUiStore();

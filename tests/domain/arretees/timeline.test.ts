@@ -6,7 +6,7 @@ import {
   reporterSalairesVerses,
   resolveDateRupture,
 } from '@/domain/arretees/timeline';
-import { baseWizardInput as baseInput } from '../remuneration/helpers/remunerationTestHelpers';
+import { baseWizardInput as baseInput } from '../../helpers/remuneration';
 
 /** Profil non-cadre classe 5, 2 ans d'ancienneté, sans accord. */
 const baseWizardInput = (): WizardRemunerationInput =>

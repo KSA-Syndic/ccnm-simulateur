@@ -4,7 +4,7 @@ import { getAgreement, registerAgreement } from '@/domain/agreements/registry';
 import { validateAgreement, type Agreement } from '@/domain/agreements/interface';
 import { computeAnnualTotal } from '@/domain/remuneration/compute';
 import { calculateSalaireMensuelDuPourPeriode } from '@/domain/arretees/salaireDuPourMois';
-import { baseWizardInput } from '../remuneration/helpers/remunerationTestHelpers';
+import { baseWizardInput } from '../../helpers/remuneration';
 
 /** Retire les champs signalés « Documentaire » dans `interface.ts`. */
 function sansChampsDocumentaires(ag: Agreement, id: string): Agreement {

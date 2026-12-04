@@ -5,7 +5,7 @@ import {
   getNationalPrimeOverrideRows,
 } from '@/domain/convention/nationalModalityRegistry';
 import { applyNationalPrimeOverridesToConventionDefs } from '@/domain/remuneration/nationalOverrides';
-import { baseWizardInput, computeDetails } from './helpers/remunerationTestHelpers';
+import { baseWizardInput, computeDetails } from '../../helpers/remuneration';
 
 /**
  * Chaque modalité du registre doit produire une ligne moteur dès qu’elle est activée avec quantité > 0.

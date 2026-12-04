@@ -1,8 +1,12 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import { resolve } from 'path';
+import { fileURLToPath } from 'node:url';
 
-/** Base Vite : `VITE_BASE` (ex. `/` en production Pages) ou `./` en local si non défini. */
+// Tests : mêmes dates en local et en CI (frise, mois, libellés).
+process.env.TZ = 'Europe/Paris';
+
+/** `VITE_BASE` (ex. `/` pour GitHub Pages), sinon `./` en local. */
 function resolveViteBase(): string {
   const raw = process.env.VITE_BASE?.trim();
   if (!raw) return './';
@@ -12,22 +16,22 @@ function resolveViteBase(): string {
 
 export default defineConfig({
   plugins: [vue()],
-  /** Défini par `VITE_BASE` (CI, voir docs/DEPLOIEMENT_PAGES.md). */
   base: resolveViteBase(),
   resolve: {
-    alias: {
-      '@': resolve(__dirname, 'src'),
-    },
-  },
-  build: {
-    outDir: 'dist',
-    sourcemap: true,
-    rollupOptions: {
-      input: resolve(__dirname, 'index.html'),
-    },
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
   server: {
     port: 5173,
     strictPort: true,
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./tests/setup.ts'],
+    include: ['src/**/*.{test,spec}.ts', 'tests/**/*.{test,spec}.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**'],
+      reporter: ['text', 'html'],
+    },
   },
 });

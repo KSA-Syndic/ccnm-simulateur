@@ -28,11 +28,11 @@ describe('resultElementTooltips', () => {
     )!;
     const result = computeElement(def, baseCtx);
     expect(result.amount).toBeGreaterThan(0);
-    const [enriched] = enrichResolvedElementsTooltips(
+    const enriched = enrichResolvedElementsTooltips(
       [{ result, def, origin: 'convention' }],
       baseCtx,
       null,
-    );
+    )[0]!;
     expect(enriched.tooltip).toBeTruthy();
     expect(enriched.tooltip).toContain('Point territorial');
     expect(enriched.tooltip).toContain('5 ans');
@@ -45,11 +45,11 @@ describe('resultElementTooltips', () => {
     )!;
     const result = computeElement(def, baseCtx);
     expect(result.amount).toBeGreaterThan(0);
-    const [enriched] = enrichResolvedElementsTooltips(
+    const enriched = enrichResolvedElementsTooltips(
       [{ result, def, origin: 'convention' }],
       baseCtx,
       null,
-    );
+    )[0]!;
     expect(enriched.tooltip).toContain('Heures de nuit');
     expect(enriched.tooltip).toContain('15 %');
   });
@@ -73,11 +73,11 @@ describe('resultElementTooltips', () => {
     )!;
     const result = computeElement(def, ctx);
     expect(result.amount).toBeGreaterThan(0);
-    const [enriched] = enrichResolvedElementsTooltips(
+    const enriched = enrichResolvedElementsTooltips(
       [{ result, def, origin: 'accord' }],
       ctx,
       agreement!,
-    );
+    )[0]!;
     expect(enriched.tooltip).toContain('Accord d&#39;entreprise Kuhn');
     expect(enriched.tooltip).toContain('CCNM art. 140');
     expect(enriched.tooltip).toContain('20 %');
@@ -92,11 +92,11 @@ describe('resultElementTooltips', () => {
     )!;
     const result = computeElement(def, baseCtx);
     expect(result.amount).toBeGreaterThan(0);
-    const [enriched] = enrichResolvedElementsTooltips(
+    const enriched = enrichResolvedElementsTooltips(
       [{ result, def, origin: 'convention' }],
       baseCtx,
       null,
-    );
+    )[0]!;
     expect(enriched.tooltip).toContain('25 %');
     expect(enriched.tooltip).toContain('Heures sup');
   });
@@ -115,11 +115,11 @@ describe('resultElementTooltips', () => {
     )!;
     const result = computeElement(def, ctx);
     expect(result.amount).toBeGreaterThan(0);
-    const [enriched] = enrichResolvedElementsTooltips(
+    const enriched = enrichResolvedElementsTooltips(
       [{ result, def, origin: 'accord' }],
       ctx,
       agreement!,
-    );
+    )[0]!;
     expect(enriched.tooltip).toContain('Salaire de base');
     expect(enriched.tooltip).toContain('Kuhn');
   });

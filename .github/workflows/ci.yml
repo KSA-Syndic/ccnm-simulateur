@@ -1,4 +1,4 @@
-# CI — lint, build, Vitest, Playwright (Vue on 5173 via Playwright webServer).
+# CI: lint, typecheck, unit tests, build, Playwright (dev server on 5173).
 name: CI
 
 on:
@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install
@@ -26,6 +26,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Build
         env:

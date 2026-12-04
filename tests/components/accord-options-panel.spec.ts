@@ -3,7 +3,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import '@/accords';
 import AccordOptionsPanel from '@/features/agreement-options/AccordOptionsPanel.vue';
 import { useAgreementStore } from '@/stores/agreement';
-import { createFreshPinia } from '../unit/stores/createFreshPinia';
+import { createFreshPinia } from '../helpers/pinia';
 
 describe('AccordOptionsPanel', () => {
   it('accord chargé : toggle accordActif, badge, pas de checkbox prime vacances', async () => {

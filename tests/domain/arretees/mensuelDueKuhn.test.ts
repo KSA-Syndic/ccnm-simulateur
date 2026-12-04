@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import '@/accords';
 import { calculateSalaireMensuelDuPourPeriode } from '@/domain/arretees/salaireDuPourMois';
-import { enrichPeriodesSalaireDuMensuel } from '@/domain/arretees/timeline';
+import { enrichPeriodesSalaireDuMensuel, type ArreteePeriode } from '@/domain/arretees/timeline';
 import type { WizardRemunerationInput } from '@/domain/remuneration/compute';
 import { CONFIG } from '@/domain/config';
 
@@ -81,7 +81,7 @@ describe('arriérés — répartition mensuelle accord Kuhn', () => {
 
   it('enrichPeriodes propage les composantes sur la frise', () => {
     const input = kuhnWizardInput(5);
-    const periodes = [
+    const periodes: ArreteePeriode[] = [
       {
         label: 'juil. 2025',
         periodKey: '2025-07',
