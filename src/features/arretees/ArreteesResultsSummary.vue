@@ -172,6 +172,188 @@ const legalContent = computed(() =>
 </template>
 
 <style scoped>
+/* Rapport Arriérés */
+
+.arretees-results h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: var(--body-font-color);
+}
+
+/* Résultats arriérés : aligné sur la section résultat rémunération */
+.arretees-results {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid var(--gray-200);
+}
+
+.arretees-results-card {
+  background: white;
+  padding: 30px;
+  border: 1px solid var(--gray-200);
+  margin-bottom: 20px;
+}
+
+.arretees-results-title {
+  margin: 0 0 20px 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--body-font-color);
+  text-align: center;
+}
+
+.arretees-en-ordre-msg {
+  margin: 0;
+  padding: 16px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-success);
+  text-align: center;
+  background: rgba(22, 163, 74, 0.06);
+  border-radius: var(--border-radius);
+}
+
+.arretees-details-table {
+  background: white;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.arretees-accordion-summary-title,
+.arretees-accordion-detail-title {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.arretees-accordion-summary-title::-webkit-details-marker,
+.arretees-accordion-detail-title::-webkit-details-marker {
+  display: none;
+}
+
+.arretees-accordion-summary-title::before,
+.arretees-accordion-detail-title::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 0;
+  flex-shrink: 0;
+  margin-top: 0.15em;
+  transition: transform 0.2s;
+}
+
+.arretees-accordion-summary[open] .arretees-accordion-summary-title::before,
+.arretees-accordion-detail[open] .arretees-accordion-detail-title::before {
+  transform: rotate(90deg);
+}
+
+.arretees-detail-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 0.9fr);
+  gap: 8px 10px;
+  padding: 10px 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid var(--gray-200);
+  align-items: center;
+}
+
+.arretees-detail-header .detail-col-periode {
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.arretees-detail-header .detail-col-montants {
+  text-align: center;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.arretees-detail-header .detail-col-diff {
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.arretees-detail-row-elegant {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 0.9fr);
+  gap: 8px 10px;
+  padding: 8px 0;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--gray-200);
+  align-items: center;
+}
+
+.arretees-detail-row-elegant:last-child {
+  border-bottom: none;
+}
+
+.arretees-detail-row-elegant .detail-periode {
+  font-weight: 500;
+  color: var(--body-font-color);
+  text-align: left;
+}
+
+.arretees-detail-row-elegant .detail-montants-inline {
+  color: var(--gray-600);
+  text-align: center;
+}
+
+.arretees-detail-row-elegant .detail-diff-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Arriérés (sous-paiement) en rouge */
+.detail-row-arretees .detail-diff-value {
+  color: var(--color-danger);
+}
+
+/* Mois positif (conforme ou surplus) en vert */
+.detail-row-positif .detail-diff-value {
+  color: var(--color-success);
+}
+
+.detail-periode {
+  font-weight: 600;
+  color: var(--body-font-color);
+  text-transform: capitalize;
+}
+
+.detail-diff-value {
+  font-weight: 700;
+  color: var(--color-link);
+  font-size: 1.05rem;
+}
+
+.arretees-legal-info {
+  background: rgba(202, 138, 4, 0.06);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--border-radius);
+  padding: 15px;
+  margin: 15px 0;
+  font-size: 0.9rem;
+}
+
+.arretees-legal-info h4 {
+  margin-top: 0;
+  color: #92400e;
+}
+
+.arretees-legal-info ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
 .arretees-legal-list {
   margin: 0.5rem 0 0;
   padding-left: 1.25rem;

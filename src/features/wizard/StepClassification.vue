@@ -190,3 +190,151 @@ function validateEstimation() {
     </div>
   </section>
 </template>
+
+<style scoped>
+/* Cartes de choix (Étape 1A) */
+.choice-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.choice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px 20px;
+  background: var(--body-background);
+  border: 2px solid var(--gray-300);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-align: center;
+}
+
+.choice-card:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-bg);
+}
+
+.choice-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.choice-title {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.choice-desc {
+  font-size: 0.85rem;
+  color: var(--gray-500);
+}
+
+/* Classification directe (Étape 1B) */
+.classification-direct {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.select-group-large label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.classification-result-mini {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+  background: var(--gray-100);
+  border-radius: var(--border-radius);
+  margin-bottom: 25px;
+}
+
+.classification-result-mini.vertical {
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Estimation (Étape 1C) */
+.estimation-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 15px;
+  background: var(--gray-100);
+  border-radius: var(--border-radius);
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.estimation-result.vertical {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.score-mini {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.score-mini .score-label {
+  font-size: 0.85rem;
+  color: var(--gray-500);
+}
+
+.score-mini .score-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.score-mini .score-max {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+}
+
+/* ============================================
+   COMPOSANT ROULETTE (Tambour avec descriptions)
+   ============================================ */
+.roulettes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+/* Score Total */
+
+.score-label {
+  font-weight: 600;
+  color: var(--gray-500);
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-link);
+}
+
+.score-max {
+  font-size: 1.2rem;
+  color: var(--gray-400);
+}
+
+@media (max-width: 768px) {
+  .choice-cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
