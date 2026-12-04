@@ -18,7 +18,6 @@ const arbMontant = fc.double({ min: -1_000_000, max: 1_000_000, noNaN: true });
 function makeCtx(overrides: Partial<ComputeContext> = {}): ComputeContext {
   return baseCtx({
     baseSMH: 25000,
-    salaireBase: 25000,
     classe: 5,
     tauxHoraireBase: 10,
     ...overrides,
@@ -37,7 +36,6 @@ function makeDef(overrides: Partial<ElementDef> = {}): ElementDef {
     computeMode: {
       mode: 'montantFixe',
       montant: { ref: 'constant', value: 100 },
-      period: 'annual',
     },
     ...overrides,
   } as ElementDef;
@@ -50,7 +48,6 @@ describe('Property-based tests — engine', () => {
       computeMode: {
         mode: 'montantFixe',
         montant: { ref: 'constant', value: montant },
-        period: 'annual',
       },
     });
     const ctx = makeCtx();
@@ -102,7 +99,6 @@ describe('Property-based tests — engine', () => {
           computeMode: {
             mode: 'montantFixe',
             montant: { ref: 'constant', value: montant },
-            period: 'annual',
           },
         });
         const ctx = makeCtx({ state: { someFlag: false } });
@@ -125,7 +121,6 @@ describe('Property-based tests — engine', () => {
               heures: { ref: 'constant', value: 0 },
               taux: { ref: 'constant', value: taux },
               base: { ref: 'constant', value: base },
-              period: 'monthly',
             },
           });
           const result = computeElement(def, makeCtx());
@@ -141,7 +136,6 @@ describe('Property-based tests — engine', () => {
     const accDef = makeDef({
       semanticId: SEMANTIC_ID.PRIME_ANCIENNETE,
       source: 'accord',
-      substitution: { semanticId: SEMANTIC_ID.PRIME_ANCIENNETE, strategy: 'favorPrinciple' },
     });
     const ctx = makeCtx();
     const results = resolveBySubstitution([convDef], [accDef], ctx);

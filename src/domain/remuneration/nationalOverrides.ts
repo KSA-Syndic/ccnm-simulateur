@@ -57,8 +57,7 @@ export function applyNationalPrimeOverridesToConventionDefs(
     const sid = def.semanticId;
     if (!sid || !overrideSemantics.has(sid)) return def;
 
-    const cfg = (def.config ?? {}) as { allowUserOverride?: boolean };
-    if (cfg.allowUserOverride !== true) return def;
+    if (def.allowUserOverride !== true) return def;
 
     const raw = map[sid];
     const overrideValue = Number(raw);

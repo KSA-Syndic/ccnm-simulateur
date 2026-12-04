@@ -113,7 +113,7 @@ function buildAncienneteAccordTooltip(
   if (mode.mode === 'pourcentageXbase' && mode.taux.ref === 'bareme') {
     taux = resolveRef(mode.taux, ctx);
   }
-  const base = ctx.salaireBase;
+  const base = ctx.baseSMH;
   const cadre = isCadre(ctx.classe);
 
   const breakdown: ResultBreakdownLine[] = [
@@ -194,15 +194,12 @@ function buildHeuresXtauxTooltip(
   const majRate = resolveRef(mode.taux, ctx);
   const base = resolveRef(mode.base, ctx);
   const mult = mode.majorationSeule === true ? new Decimal(majRate) : new Decimal(1).plus(majRate);
-  const mensuelExact = new Decimal(heures).times(base).times(mult);
-  const mensuel = roundToCents(mensuelExact.toNumber());
-  const annual =
-    mode.period === 'annual' ? result.amount : roundToCents(mensuelExact.times(12).toNumber());
+  const mensuel = roundToCents(new Decimal(heures).times(base).times(mult).toNumber());
 
   const breakdown: ResultBreakdownLine[] = [
     euroBreakdown(heuresXtauxTauxLineLabel(mode.base), base),
     euroBreakdown('Montant mensuel estimé', mensuel),
-    euroBreakdown('Montant annuel affiché', annual),
+    euroBreakdown('Montant annuel affiché', result.amount),
   ];
 
   return {
@@ -213,7 +210,7 @@ function buildHeuresXtauxTooltip(
     tooltipDetail: [
       `${opts?.labelHeures ?? 'Heures'} : ${formatHeures(heures)} / mois.`,
       opts?.pctHint ?? `Majoration : ${pctLabel(majRate)}.`,
-      `Calcul : heures × taux horaire × majoration${mode.period === 'annual' ? ', annualisé' : ' (× 12)'}.`,
+      'Calcul : heures × taux horaire × majoration, annualisé.',
     ].join('\n'),
     breakdown,
   };
@@ -435,9 +432,8 @@ function buildSemanticTooltip(
   }
   if (sid === SEMANTIC_ID.FORFAIT_HEURES || sid === SEMANTIC_ID.FORFAIT_JOURS) {
     const detail = buildPourcentageBaseTooltip(result, def, ctx);
-    const forfaitKey = String(def.config?.forfaitKey ?? '');
     detail.tooltipDetail =
-      forfaitKey === 'jours'
+      sid === SEMANTIC_ID.FORFAIT_JOURS
         ? 'Majoration forfait jours : pourcentage appliqué au minimum conventionnel annuel (cadre).'
         : 'Majoration forfait heures : pourcentage appliqué au minimum conventionnel annuel (cadre).';
     return detail;

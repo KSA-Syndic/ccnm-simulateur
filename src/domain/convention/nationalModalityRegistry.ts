@@ -9,7 +9,6 @@
  */
 import { CONFIG } from '../config';
 import { SEMANTIC_ID, type ComputeMode, type ElementDef } from '../types';
-import { buildConventionPrimeElement, modaliteToPartial } from './primeElementFactory';
 
 /** Règle d’affichage des modalités « Autres » dans le formulaire. */
 export const UI_VISIBLE_MODALITE = {
@@ -35,7 +34,6 @@ export interface ModaliteRaw {
   stateKeyActif: string;
   stateKeyHeures?: string;
   inclusDansSMH: boolean;
-  uiSection: 'main' | 'extra';
   uiVisibleQuand?: UiVisibleQuand;
   sourceArticle: string;
   conditionTexte: string;
@@ -109,9 +107,6 @@ export interface NationalModalityRegistryEntry {
   allowUserOverride: boolean;
   overrideKind?: NationalModalityOverrideKind;
   buildComputeMode: (mod: ModaliteRaw) => ComputeMode;
-  /** Ex. `{ allowUserOverride: true }` sur `ElementDef.config`. */
-  elementConfig?: Record<string, unknown>;
-  computeExtras?: Partial<ElementDef>;
 }
 
 const panierNuitUnitaire = Number(
@@ -141,7 +136,6 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       stateKeyActif: 'majorationInterventionAstreinte',
       stateKeyHeures: 'heuresInterventionAstreinte',
       inclusDansSMH: false,
-      uiSection: 'extra',
       uiVisibleQuand: UI_VISIBLE_MODALITE.COMPTAGE_HORAIRE_CONVENTIONNEL,
       sourceArticle: 'Code du travail L3121-9, L3121-10 ; CCNM (travail effectif)',
       conditionTexte: "Les heures d'intervention pendant une astreinte sont du travail effectif.",
@@ -169,9 +163,7 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       taux: { ref: 'constant', value: interventionAstreinteTauxMaj },
       /** SMH horaire de base (comme nuit / bandeau résultat). */
       base: { ref: 'context', key: 'tauxHoraireBase' },
-      period: 'annual',
     }),
-    elementConfig: { allowUserOverride: true },
   },
   {
     id: 'astreintePeriodeReposQuotidien',
@@ -182,7 +174,6 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       stateKeyActif: 'primeAstreintePeriodeReposQuotidien',
       stateKeyHeures: 'periodesAstreinteReposQuotidienMois',
       inclusDansSMH: false,
-      uiSection: 'extra',
       uiVisibleQuand: UI_VISIBLE_MODALITE.COMPTAGE_HORAIRE_CONVENTIONNEL,
       sourceArticle: 'CCNM (organisation du travail, astreinte hors temps de travail effectif)',
       conditionTexte:
@@ -207,7 +198,6 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       mode: 'periodesIndemniteSmh',
       periodes: { ref: 'accordInputOrState', key: m.stateKeyHeures! },
       coefficientSmhParPeriode: astreinteCoeffRepos,
-      period: 'annual',
     }),
   },
   {
@@ -219,7 +209,6 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       stateKeyActif: 'primeAstreintePeriodeJourRepos',
       stateKeyHeures: 'periodesAstreinteJourReposMois',
       inclusDansSMH: false,
-      uiSection: 'extra',
       uiVisibleQuand: UI_VISIBLE_MODALITE.COMPTAGE_HORAIRE_CONVENTIONNEL,
       sourceArticle: 'CCNM (organisation du travail, astreinte hors temps de travail effectif)',
       conditionTexte: "Périodes d'astreinte un jour de repos, hors travail effectif.",
@@ -243,7 +232,6 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       mode: 'periodesIndemniteSmh',
       periodes: { ref: 'accordInputOrState', key: m.stateKeyHeures! },
       coefficientSmhParPeriode: astreinteCoeffJour,
-      period: 'annual',
     }),
   },
   {
@@ -254,7 +242,6 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       stateKeyActif: 'primePanierNuit',
       stateKeyHeures: 'nbPaniersNuit',
       inclusDansSMH: false,
-      uiSection: 'extra',
       sourceArticle: 'CCNM Art. 147 ; barème fiscal repas (ACOSS / Urssaf)',
       conditionTexte:
         'Indemnité de repas de nuit lorsque les critères de la branche et la durée minimale de poste sont réunis.',
@@ -280,9 +267,7 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       mode: 'unitesXmontant',
       unites: { ref: 'accordInputOrState', key: m.stateKeyHeures! },
       montant: { ref: 'constant', value: panierNuitUnitaire },
-      period: 'annual',
     }),
-    elementConfig: { allowUserOverride: true },
   },
   {
     id: 'habillageDeshabillage',
@@ -292,7 +277,6 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
     modalite: {
       stateKeyActif: 'primeHabillageDeshabillage',
       inclusDansSMH: false,
-      uiSection: 'extra',
       sourceArticle: 'Code du travail L3121-3 ; CCNM',
       conditionTexte:
         "Contrepartie lorsque la tenue est imposée et que l'habillage ou le déshabillage s'effectue sur le lieu de travail.",
@@ -314,9 +298,7 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       mode: 'unitesXmontant',
       unites: { ref: 'constant', value: habillageHeuresMensuelles },
       montant: { ref: 'context', key: 'tauxHoraireBase' },
-      period: 'annual',
     }),
-    elementConfig: { heuresSMHReferenceParSemaine: habillageHeures, allowUserOverride: true },
   },
   {
     id: 'deplacementProfessionnel',
@@ -327,7 +309,6 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       stateKeyActif: 'primeDeplacementProfessionnel',
       stateKeyHeures: 'heuresDeplacementCompense',
       inclusDansSMH: false,
-      uiSection: 'extra',
       sourceArticle: 'Code du travail L3121-4 ; CCNM',
       conditionTexte:
         'Temps de trajet professionnel dépassant le temps habituel : indemnisation du temps excédentaire.',
@@ -354,9 +335,7 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       heures: { ref: 'accordInputOrState', key: m.stateKeyHeures! },
       taux: { ref: 'constant', value: 0 },
       base: { ref: 'context', key: 'tauxHoraireBase' },
-      period: 'annual',
     }),
-    elementConfig: { allowUserOverride: true },
   },
   {
     id: 'inventionBrevetable',
@@ -367,7 +346,6 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       stateKeyActif: 'primeInventionBrevetable',
       stateKeyHeures: 'nombreInventionsBrevetablesAn',
       inclusDansSMH: false,
-      uiSection: 'extra',
       sourceArticle: 'CCNM (invention de mission brevetable)',
       conditionTexte:
         'Rémunération minimale assimilée par invention de mission donnant lieu à brevet.',
@@ -393,10 +371,8 @@ export const NATIONAL_MODALITY_ENTRIES: readonly NationalModalityRegistryEntry[]
       mode: 'unitesXmontant',
       unites: { ref: 'accordInputOrState', key: m.stateKeyHeures! },
       montant: { ref: 'constant', value: inventionMin },
-      period: 'annual',
       forfaitAnnuel: true,
     }),
-    elementConfig: { allowUserOverride: true },
   },
 ] as const;
 
@@ -460,16 +436,21 @@ export function getNationalPrimeOverrideRows(): NationalPrimeOverrideRow[] {
 export function buildNationalModalityElementDefs(): ElementDef[] {
   return NATIONAL_MODALITY_ENTRIES.map((entry) => {
     const m = entry.modalite;
-    return buildConventionPrimeElement(
-      entry.elementId,
-      entry.semanticId,
-      entry.calcLabel ?? entry.ui.label,
-      entry.buildComputeMode(m),
-      {
-        ...modaliteToPartial(m),
-        ...(entry.elementConfig ? { config: entry.elementConfig } : {}),
-        ...entry.computeExtras,
-      },
-    );
+    return {
+      id: entry.elementId,
+      semanticId: entry.semanticId,
+      kind: 'prime',
+      source: 'convention',
+      valueKind: 'horaire',
+      label: entry.calcLabel ?? entry.ui.label,
+      computeMode: entry.buildComputeMode(m),
+      inclusDansSMH: m.inclusDansSMH,
+      sourceArticle: m.sourceArticle,
+      conditionTexte: m.conditionTexte,
+      tooltip: m.tooltip,
+      stateKeyActif: m.stateKeyActif,
+      ...(m.stateKeyHeures !== undefined ? { stateKeyHeures: m.stateKeyHeures } : {}),
+      ...(entry.allowUserOverride ? { allowUserOverride: true } : {}),
+    };
   });
 }

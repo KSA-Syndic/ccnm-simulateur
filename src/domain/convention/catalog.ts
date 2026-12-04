@@ -1,86 +1,68 @@
 import { CONFIG } from '../config';
-import {
-  SEMANTIC_ID,
-  type ElementDef,
-  type ElementActivation,
-  type ComputeContext,
-} from '../types';
+import { SEMANTIC_ID, type ElementDef, type ComputeContext } from '../types';
 import { roundToEuro, annualFromMonthly } from '../utils/rounding';
 import { isCadre } from '../classification/engine';
 import { buildNationalModalityElementDefs } from './nationalModalityRegistry';
-import { buildConventionPrimeElement } from './primeElementFactory';
+import { isFlagOn } from '../agreements/interface';
 
 type Source = 'convention';
 const SRC: Source = 'convention';
 
 export function getConventionPrimeDefs(): ElementDef[] {
   return [
-    buildConventionPrimeElement(
-      'primeAnciennete',
-      SEMANTIC_ID.PRIME_ANCIENNETE,
-      "Prime d'ancienneté conventionnelle",
-      {
+    {
+      id: 'primeAnciennete',
+      semanticId: SEMANTIC_ID.PRIME_ANCIENNETE,
+      kind: 'prime',
+      source: SRC,
+      valueKind: 'horaire',
+      label: "Prime d'ancienneté conventionnelle",
+      computeMode: {
         mode: 'custom',
-        /** Mensuel = point × taux(classe) × min(ancienneté, plafond) × prorata ; annuel = `annualFromMonthly`. */
+        /** Mensuel = point × taux(classe) × min(ancienneté, plafond) × prorata, annualisé. */
         compute: (ctx: ComputeContext) => {
           if (isCadre(ctx.classe)) return 0;
           const anciennete = Number(ctx.state['anciennete']) || 0;
           if (anciennete < CONFIG.ANCIENNETE.seuil) return 0;
           const anneesPrime = Math.min(anciennete, CONFIG.ANCIENNETE.plafond);
-          const table = CONFIG.TAUX_ANCIENNETE as Record<number, number>;
-          const tauxClasse = table[ctx.classe] ?? 0;
+          const tauxClasse = CONFIG.TAUX_ANCIENNETE[ctx.classe] ?? 0;
           const prorata = ctx.activityRate > 0 ? ctx.activityRate : 1;
-          const montantMensuel = ctx.pointTerritorial * tauxClasse * anneesPrime * prorata;
-          return annualFromMonthly(montantMensuel);
+          return annualFromMonthly(ctx.pointTerritorial * tauxClasse * anneesPrime * prorata);
         },
       },
-      {
-        inclusDansSMH: CONFIG.ANCIENNETE.inclusDansSMH,
-        activation: {
-          type: 'custom',
-          check: (ctx) =>
-            !isCadre(ctx.classe) && Number(ctx.state['anciennete'] ?? 0) >= CONFIG.ANCIENNETE.seuil,
-        },
-        sourceArticle:
-          'CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)',
-        conditionTexte: `Prime d'ancienneté dès ${CONFIG.ANCIENNETE.seuil} ans, plafond ${CONFIG.ANCIENNETE.plafond} ans. Non-cadres uniquement (convention).`,
-        tooltip: 'Point territorial × taux de la classe × ancienneté × 12.',
-        uiSection: 'main',
-      },
-    ),
-
-    buildConventionPrimeElement(
-      'primeEquipe',
-      SEMANTIC_ID.PRIME_EQUIPE,
-      "Prime d'équipe conventionnelle",
-      {
+      inclusDansSMH: CONFIG.ANCIENNETE.inclusDansSMH,
+      activation: (ctx) =>
+        !isCadre(ctx.classe) && Number(ctx.state['anciennete'] ?? 0) >= CONFIG.ANCIENNETE.seuil,
+      sourceArticle:
+        'CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)',
+      conditionTexte: `Prime d'ancienneté dès ${CONFIG.ANCIENNETE.seuil} ans, plafond ${CONFIG.ANCIENNETE.plafond} ans. Non-cadres uniquement (convention).`,
+      tooltip: 'Point territorial × taux de la classe × ancienneté × 12.',
+    },
+    {
+      id: 'primeEquipe',
+      semanticId: SEMANTIC_ID.PRIME_EQUIPE,
+      kind: 'prime',
+      source: SRC,
+      valueKind: 'horaire',
+      label: "Prime d'équipe conventionnelle",
+      computeMode: {
         mode: 'postesXdureeXtaux',
         postes: { ref: 'constant', value: CONFIG.PRIME_EQUIPE_POSTES_MENSUELS_DEFAUT },
         dureeMinutes: { ref: 'constant', value: CONFIG.PRIME_EQUIPE_MINUTES_PAR_POSTE },
         taux: { ref: 'context', key: 'tauxHoraireBase' },
-        period: 'annual',
         prorataActivite: true,
       },
-      {
-        stateKeyActif: 'travailEquipe',
-        inclusDansSMH: false,
-        activation: {
-          type: 'custom',
-          check: (ctx) =>
-            !isCadre(ctx.classe) &&
-            (ctx.state['travailEquipe'] === true ||
-              ctx.state['travailEquipe'] === 'true' ||
-              (ctx.state['accordInputs'] as Record<string, unknown> | undefined)?.[
-                'travailEquipe'
-              ] === true),
-        },
-        sourceArticle: 'CCNM Art. 145 ; art. 140 (équipes successives — hors assiette SMH)',
-        conditionTexte: "Prime d'équipe calculée sur la base horaire de référence.",
-        tooltip: '30 min du taux horaire de base par poste. 22 postes/mois.',
-        uiSection: 'main',
-      },
-    ),
-
+      stateKeyActif: 'travailEquipe',
+      inclusDansSMH: false,
+      activation: (ctx) =>
+        !isCadre(ctx.classe) &&
+        (isFlagOn(ctx.state['travailEquipe']) ||
+          (ctx.state['accordInputs'] as Record<string, unknown> | undefined)?.['travailEquipe'] ===
+            true),
+      sourceArticle: 'CCNM Art. 145 ; art. 140 (équipes successives — hors assiette SMH)',
+      conditionTexte: "Prime d'équipe calculée sur la base horaire de référence.",
+      tooltip: `${CONFIG.PRIME_EQUIPE_MINUTES_PAR_POSTE} min du taux horaire de base par poste. ${CONFIG.PRIME_EQUIPE_POSTES_MENSUELS_DEFAUT} postes/mois.`,
+    },
     ...buildNationalModalityElementDefs(),
   ];
 }
@@ -97,18 +79,14 @@ export function getConventionMajorationDefs(): ElementDef[] {
       source: SRC,
       valueKind: 'pourcentage',
       label: 'Majoration de nuit conventionnelle',
-      activation: {
-        type: 'custom',
-        check: (ctx) =>
-          String(ctx.state['typeNuit'] ?? 'aucun') !== 'aucun' &&
-          Number(ctx.state['heuresNuit'] ?? 0) > 0,
-      },
+      activation: (ctx) =>
+        String(ctx.state['typeNuit'] ?? 'aucun') !== 'aucun' &&
+        Number(ctx.state['heuresNuit'] ?? 0) > 0,
       computeMode: {
         mode: 'heuresXtaux',
         heures: { ref: 'state', key: 'heuresNuit' },
         taux: { ref: 'constant', value: CONFIG.MAJORATIONS_CCN.nuit },
         base: { ref: 'context', key: 'tauxHoraireBase' },
-        period: 'annual',
         majorationSeule: true,
       },
       inclusDansSMH: false,
@@ -122,17 +100,13 @@ export function getConventionMajorationDefs(): ElementDef[] {
       source: SRC,
       valueKind: 'pourcentage',
       label: 'Majoration du dimanche conventionnelle',
-      activation: {
-        type: 'custom',
-        check: (ctx) =>
-          ctx.state['travailDimanche'] === true && Number(ctx.state['heuresDimanche'] ?? 0) > 0,
-      },
+      activation: (ctx) =>
+        ctx.state['travailDimanche'] === true && Number(ctx.state['heuresDimanche'] ?? 0) > 0,
       computeMode: {
         mode: 'heuresXtaux',
         heures: { ref: 'state', key: 'heuresDimanche' },
         taux: { ref: 'constant', value: CONFIG.MAJORATIONS_CCN.dimanche },
         base: { ref: 'context', key: 'tauxHoraireBase' },
-        period: 'annual',
         majorationSeule: true,
       },
       sourceArticle: 'CCNM',
@@ -156,12 +130,10 @@ export function getConventionMajorationDefs(): ElementDef[] {
         },
         taux: { ref: 'constant', value: CONFIG.MAJORATIONS_CCN.heuresSup25 },
         base: { ref: 'context', key: 'tauxHoraireBase' },
-        period: 'annual',
         majorationSeule: true,
       },
       stateKeyActif: 'travailHeuresSup',
       stateKeyHeures: 'heuresSup',
-      config: { seuilMensuel: HS_SEUIL_CCN },
       inclusDansSMH: false,
       sourceArticle: 'CCNM art. 140 (majorations HS — hors assiette SMH)',
     },
@@ -183,12 +155,10 @@ export function getConventionMajorationDefs(): ElementDef[] {
         },
         taux: { ref: 'constant', value: CONFIG.MAJORATIONS_CCN.heuresSup50 },
         base: { ref: 'context', key: 'tauxHoraireBase' },
-        period: 'annual',
         majorationSeule: true,
       },
       stateKeyActif: 'travailHeuresSup',
       stateKeyHeures: 'heuresSup',
-      config: { seuilMensuel: HS_SEUIL_CCN },
       inclusDansSMH: false,
       sourceArticle: 'CCNM art. 140 (majorations HS — hors assiette SMH)',
     },
@@ -198,14 +168,10 @@ export function getConventionMajorationDefs(): ElementDef[] {
 export function getConventionForfaitDefs(): ElementDef[] {
   const forfaits = CONFIG.FORFAITS;
   const seuilCadre = CONFIG.SEUIL_CADRE;
-  const actifHeures: ElementActivation = {
-    type: 'custom',
-    check: (ctx) => ctx.classe >= seuilCadre && String(ctx.state['forfait'] ?? '35h') === 'heures',
-  };
-  const actifJours: ElementActivation = {
-    type: 'custom',
-    check: (ctx) => ctx.classe >= seuilCadre && String(ctx.state['forfait'] ?? '35h') === 'jours',
-  };
+  const actifHeures = (ctx: ComputeContext) =>
+    ctx.classe >= seuilCadre && String(ctx.state['forfait'] ?? '35h') === 'heures';
+  const actifJours = (ctx: ComputeContext) =>
+    ctx.classe >= seuilCadre && String(ctx.state['forfait'] ?? '35h') === 'jours';
   return [
     {
       id: 'forfaitHeures',
@@ -220,9 +186,7 @@ export function getConventionForfaitDefs(): ElementDef[] {
         mode: 'pourcentageXbase',
         taux: { ref: 'constant', value: forfaits.heures },
         base: { ref: 'context', key: 'baseSMH' },
-        period: 'annual',
       },
-      config: { forfaitKey: 'heures', taux: forfaits.heures },
     },
     {
       id: 'forfaitJours',
@@ -237,9 +201,7 @@ export function getConventionForfaitDefs(): ElementDef[] {
         mode: 'pourcentageXbase',
         taux: { ref: 'constant', value: forfaits.jours },
         base: { ref: 'context', key: 'baseSMH' },
-        period: 'annual',
       },
-      config: { forfaitKey: 'jours', taux: forfaits.jours },
     },
   ];
 }
@@ -249,10 +211,7 @@ function computeRachatJoursReposForfait(ctx: ComputeContext): number {
   if (!(ref > 0)) return 0;
   const jours = Number(ctx.state['joursSupForfait']) || 0;
   if (jours <= 0) return 0;
-  const agr = ctx.agreement as
-    | { majorations?: { forfaitJours?: { rachatJoursMajoration?: number } } }
-    | undefined;
-  const accordRateRaw = agr?.majorations?.forfaitJours?.rachatJoursMajoration;
+  const accordRateRaw = ctx.agreement?.majorations?.forfaitJours?.rachatJoursMajoration;
   const accordRate = Number(accordRateRaw);
   const minimum = CONFIG.FORFAIT_JOURS_RACHAT_MAJORATION_MIN;
   const majoration = Number.isFinite(accordRate) ? Math.max(minimum, accordRate) : minimum;
@@ -271,14 +230,11 @@ export function getConventionRachatJoursReposForfaitDef(): ElementDef {
     valueKind: 'montant',
     label: 'Rachat jours de repos forfait jours',
     inclusDansSMH: false,
-    activation: {
-      type: 'custom',
-      check: (ctx) =>
-        ctx.classe >= seuilCadre &&
-        String(ctx.state['forfait'] ?? '35h') === 'jours' &&
-        ctx.state['travailJoursSupForfait'] === true &&
-        Number(ctx.state['joursSupForfait'] ?? 0) > 0,
-    },
+    activation: (ctx) =>
+      ctx.classe >= seuilCadre &&
+      String(ctx.state['forfait'] ?? '35h') === 'jours' &&
+      ctx.state['travailJoursSupForfait'] === true &&
+      Number(ctx.state['joursSupForfait'] ?? 0) > 0,
     computeMode: {
       mode: 'custom',
       compute: (ctx) => computeRachatJoursReposForfait(ctx),
@@ -286,7 +242,6 @@ export function getConventionRachatJoursReposForfaitDef(): ElementDef {
     sourceArticle: 'Code du travail L.3121-59',
     conditionTexte:
       'Indemnisation des jours travaillés au-delà du contingent conventionnel (forfait jours) ; majoration minimale paramétrée (accord le cas échéant).',
-    uiSection: 'extra',
   };
 }
 

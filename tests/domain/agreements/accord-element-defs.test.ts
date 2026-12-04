@@ -20,17 +20,15 @@ describe('getAccordElementDefsForRemuneration', () => {
     const ag = getAgreement('kuhn')!;
     const defs = getAccordElementDefsForRemuneration(ag);
     const anciennete = defs.find((d) => d.semanticId === 'primeAnciennete');
-    expect(anciennete?.substitution?.strategy).toBe('favorPrinciple');
+    expect(anciennete?.replacesConvention).toBeUndefined();
     expect(anciennete?.computeMode).toMatchObject({
       mode: 'pourcentageXbase',
-      period: 'annual',
     });
     expect(defs.some((d) => d.id === 'primeEquipe')).toBe(true);
     const equipe = defs.find((d) => d.id === 'primeEquipe');
-    expect(equipe?.substitution?.strategy).toBe('replaces');
+    expect(equipe?.replacesConvention).toBe(true);
     expect(equipe?.computeMode).toMatchObject({
       mode: 'unitesXmontant',
-      period: 'annual',
       prorataActivite: true,
     });
   });
@@ -62,7 +60,7 @@ describe('getAccordElementDefsForRemuneration', () => {
       },
       rawSmh,
       5,
-      ag as unknown as Record<string, unknown>,
+      ag,
     );
     const attendu = annualFromMonthly(151.67 * 0.86);
     expect(computeElement(def!, ctx).amount).toBe(attendu);
@@ -95,7 +93,7 @@ describe('getAccordElementDefsForRemuneration', () => {
       },
       rawSmh,
       5,
-      ag as unknown as Record<string, unknown>,
+      ag,
     );
     const attendu = annualFromMonthly(151.67 * 0.9 * 0.86);
     expect(computeElement(def!, ctx).amount).toBe(attendu);
@@ -127,7 +125,7 @@ describe('getAccordElementDefsForRemuneration', () => {
       },
       rawSmh,
       5,
-      ag as unknown as Record<string, unknown>,
+      ag,
     );
     expect(computeElement(def!, ctx).amount).toBe(0);
   });
@@ -135,7 +133,7 @@ describe('getAccordElementDefsForRemuneration', () => {
   it('prime vacances Kuhn : montantFixe 525 € si ancienneté ≥ 1 an, 0 sinon', () => {
     const ag = getAgreement('kuhn')!;
     const def = getAccordElementDefsForRemuneration(ag).find((d) => d.id === 'primeVacances');
-    expect(def?.computeMode).toMatchObject({ mode: 'montantFixe', period: 'annual' });
+    expect(def?.computeMode).toMatchObject({ mode: 'montantFixe' });
     const rawSmh = CONFIG.SMH[5] ?? 35200;
     const stateBase = {
       baseSMHFull: rawSmh,
@@ -155,19 +153,9 @@ describe('getAccordElementDefsForRemuneration', () => {
       travailJoursSupForfait: false,
       joursSupForfait: 0,
     };
-    const ctxOk = buildComputeContext(
-      { ...stateBase, anciennete: 3 },
-      rawSmh,
-      5,
-      ag as unknown as Record<string, unknown>,
-    );
+    const ctxOk = buildComputeContext({ ...stateBase, anciennete: 3 }, rawSmh, 5, ag);
     expect(computeElement(def!, ctxOk).amount).toBe(525);
-    const ctxKo = buildComputeContext(
-      { ...stateBase, anciennete: 0 },
-      rawSmh,
-      5,
-      ag as unknown as Record<string, unknown>,
-    );
+    const ctxKo = buildComputeContext({ ...stateBase, anciennete: 0 }, rawSmh, 5, ag);
     expect(computeElement(def!, ctxKo).amount).toBe(0);
   });
 
@@ -178,7 +166,6 @@ describe('getAccordElementDefsForRemuneration', () => {
     );
     expect(def?.computeMode).toMatchObject({
       mode: 'heuresXtaux',
-      period: 'annual',
       majorationSeule: true,
     });
     const rawSmh = CONFIG.SMH[5] ?? 35200;
@@ -204,7 +191,7 @@ describe('getAccordElementDefsForRemuneration', () => {
       },
       rawSmh,
       5,
-      ag as unknown as Record<string, unknown>,
+      ag,
     );
     const attendu = annualFromMonthly(8 * ctx.tauxHoraireBase * 0.15);
     expect(computeElement(def!, ctx).amount).toBe(attendu);
@@ -237,7 +224,7 @@ describe('getAccordElementDefsForRemuneration', () => {
       },
       rawSmh,
       5,
-      ag as unknown as Record<string, unknown>,
+      ag,
     );
     const resolved = resolveBySubstitution(convDefs, accordDefs, ctx);
     const primeAnc = resolved.filter((r) => r.result.semanticId === 'primeAnciennete');

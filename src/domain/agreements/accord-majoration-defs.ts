@@ -22,19 +22,14 @@ export function getAccordMajorationDefsForRemuneration(agreement: Agreement): El
       source: 'accord',
       valueKind: 'pourcentage',
       label: `Majoration nuit ${agreement.nomCourt}`,
-      substitution: { semanticId: SEMANTIC_ID.MAJORATION_NUIT, strategy: 'favorPrinciple' },
-      activation: {
-        type: 'custom',
-        check: (ctx) =>
-          String(ctx.state['typeNuit'] ?? 'aucun') !== 'aucun' &&
-          Number(ctx.state['heuresNuit'] ?? 0) > 0,
-      },
+      activation: (ctx) =>
+        String(ctx.state['typeNuit'] ?? 'aucun') !== 'aucun' &&
+        Number(ctx.state['heuresNuit'] ?? 0) > 0,
       computeMode: {
         mode: 'heuresXtaux',
         heures: { ref: 'state', key: 'heuresNuit' },
         taux: { ref: 'constant', value: taux },
         base: { ref: 'context', key: 'tauxHoraireBase' },
-        period: 'annual',
         majorationSeule: true,
       },
       inclusDansSMH: false,
@@ -50,18 +45,13 @@ export function getAccordMajorationDefsForRemuneration(agreement: Agreement): El
       source: 'accord',
       valueKind: 'pourcentage',
       label: `Majoration dimanche ${agreement.nomCourt}`,
-      substitution: { semanticId: SEMANTIC_ID.MAJORATION_DIMANCHE, strategy: 'favorPrinciple' },
-      activation: {
-        type: 'custom',
-        check: (ctx) =>
-          ctx.state['travailDimanche'] === true && Number(ctx.state['heuresDimanche'] ?? 0) > 0,
-      },
+      activation: (ctx) =>
+        ctx.state['travailDimanche'] === true && Number(ctx.state['heuresDimanche'] ?? 0) > 0,
       computeMode: {
         mode: 'heuresXtaux',
         heures: { ref: 'state', key: 'heuresDimanche' },
         taux: { ref: 'constant', value: m.dimanche },
         base: { ref: 'context', key: 'tauxHoraireBase' },
-        period: 'annual',
         majorationSeule: true,
       },
       inclusDansSMH: false,
@@ -80,13 +70,8 @@ export function getAccordMajorationDefsForRemuneration(agreement: Agreement): El
       source: 'accord',
       valueKind: 'pourcentage',
       label: `Majoration heures supplémentaires (+25%) ${agreement.nomCourt}`,
-      substitution: {
-        semanticId: SEMANTIC_ID.MAJORATION_HEURES_SUP_25,
-        strategy: 'favorPrinciple',
-      },
       stateKeyActif: 'travailHeuresSup',
       stateKeyHeures: 'heuresSup',
-      config: { seuilMensuel: HS_SEUIL },
       computeMode: {
         mode: 'heuresXtaux',
         heures: {
@@ -97,7 +82,6 @@ export function getAccordMajorationDefsForRemuneration(agreement: Agreement): El
         },
         taux: { ref: 'constant', value: t25 },
         base: { ref: 'context', key: 'tauxHoraireBase' },
-        period: 'annual',
         majorationSeule: true,
       },
       inclusDansSMH: false,
@@ -110,13 +94,8 @@ export function getAccordMajorationDefsForRemuneration(agreement: Agreement): El
       source: 'accord',
       valueKind: 'pourcentage',
       label: `Majoration heures supplémentaires (+50%) ${agreement.nomCourt}`,
-      substitution: {
-        semanticId: SEMANTIC_ID.MAJORATION_HEURES_SUP_50,
-        strategy: 'favorPrinciple',
-      },
       stateKeyActif: 'travailHeuresSup',
       stateKeyHeures: 'heuresSup',
-      config: { seuilMensuel: HS_SEUIL },
       computeMode: {
         mode: 'heuresXtaux',
         heures: {
@@ -127,7 +106,6 @@ export function getAccordMajorationDefsForRemuneration(agreement: Agreement): El
         },
         taux: { ref: 'constant', value: t50 },
         base: { ref: 'context', key: 'tauxHoraireBase' },
-        period: 'annual',
         majorationSeule: true,
       },
       inclusDansSMH: false,

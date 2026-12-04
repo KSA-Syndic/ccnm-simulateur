@@ -23,9 +23,7 @@ export function getMontantPrimesVerseesCeMois(
   options: { smhOnly?: boolean } = {},
 ): number {
   if (!mois || mois < 1 || mois > 12) return 0;
-  let defs = elements.filter(
-    (d) => d.valueKind === 'montant' && (d.config?.['moisVersement'] ?? 0) === mois,
-  );
+  let defs = elements.filter((d) => d.valueKind === 'montant' && (d.moisVersement ?? 0) === mois);
   if (options.smhOnly) defs = defs.filter((d) => d.inclusDansSMH === true);
   let total = 0;
   for (const def of defs) {

@@ -1,4 +1,4 @@
-// ── Semantic IDs ──
+import type { Agreement } from '../agreements/interface';
 
 export const SEMANTIC_ID = {
   PRIME_ANCIENNETE: 'primeAnciennete',
@@ -23,111 +23,52 @@ export const SEMANTIC_ID = {
 
 export type SemanticId = (typeof SEMANTIC_ID)[keyof typeof SEMANTIC_ID] | string;
 
-// ── ComputeRef ──
-
+/** Valeur d'entrée d'une formule. */
 export type ComputeRef =
   | { ref: 'constant'; value: number }
-  | { ref: 'config'; path: string }
-  | { ref: 'context'; key: string }
+  | { ref: 'context'; key: 'tauxHoraireBase' | 'baseSMH' }
   | { ref: 'state'; key: string }
-  | { ref: 'input'; stateKey: string }
-  /** `getAccordInput(state, key)` — résolution entrée accord ou état global. */
-  | {
-      ref: 'accordInputOrState';
-      key: string;
-      /** Si `raw` est `null` / `undefined` / `''` : cette valeur (ex. `defaultHeures` accord). */
-      defaultIfMissing?: number;
-    }
-  | {
-      ref: 'bareme';
-      table: Record<number, number>;
-      lookupKey: 'anciennete' | 'classe' | 'ancienneteAccordPrime';
-    }
-  | {
-      /** Heures HS tranche 25 % ou 50 % à partir de `state[stateKeyHeures]` et du seuil conventionnel. */
-      ref: 'heuresSupTranche';
-      stateKeyHeures: string;
-      seuilMensuel: number;
-      tranche: '25' | '50';
-    };
+  /** Saisie de l'accord (`accordInputs`), à défaut l'état global ; `defaultIfMissing` si vide. */
+  | { ref: 'accordInputOrState'; key: string; defaultIfMissing?: number }
+  /** Barème indexé sur l'ancienneté, plafonnée au plafond de l'accord. */
+  | { ref: 'bareme'; table: Record<number, number> }
+  /** Heures sup. de la tranche 25 % ou 50 % (seuil mensuel conventionnel). */
+  | { ref: 'heuresSupTranche'; stateKeyHeures: string; seuilMensuel: number; tranche: '25' | '50' };
 
-// ── ComputeMode ──
-
+/** Formule d'un élément ; montants mensuels annualisés (×12) sauf mention contraire. */
 export type ComputeMode =
   | {
       mode: 'heuresXtaux';
       heures: ComputeRef;
       taux: ComputeRef;
       base: ComputeRef;
-      period: 'monthly' | 'annual';
-      /** `true` : heures × base × taux (majoration seule, ex. accord Kuhn Art. 2). Sinon : heures × base × (1 + taux). */
+      /** `true` : heures × base × taux (majoration seule). Sinon : heures × base × (1 + taux). */
       majorationSeule?: boolean;
     }
-  | {
-      mode: 'pourcentageXbase';
-      taux: ComputeRef;
-      base: ComputeRef;
-      annees?: ComputeRef;
-      period: 'monthly' | 'annual';
-    }
+  /** Base déjà annuelle × taux. */
+  | { mode: 'pourcentageXbase'; taux: ComputeRef; base: ComputeRef }
   | {
       mode: 'unitesXmontant';
       unites: ComputeRef;
       montant: ComputeRef;
-      period: 'monthly' | 'annual';
-      /**
-       * Si vrai : `unites × context.activityRate` avant multiplication par le montant
-       * (ex. prime d'équipe accord sur durée mensuelle de référence, aligné `postesXdureeXtaux`).
-       */
+      /** Unités proratisées au taux d'activité (temps partiel). */
       prorataActivite?: boolean;
-      /**
-       * Si vrai avec `period: 'annual'` : `roundToCents(unites × montant)` sans mensualisation ×12
-       * (ex. inventions brevetables).
-       */
+      /** Montant déjà annuel (ex. inventions brevetables) : pas de ×12. */
       forfaitAnnuel?: boolean;
     }
-  | {
-      /** Périodes/mois × arrondi(coeff × SMH horaire de base) — astreintes hors TTE. */
-      mode: 'periodesIndemniteSmh';
-      periodes: ComputeRef;
-      coefficientSmhParPeriode: number;
-      period: 'monthly' | 'annual';
-    }
-  | { mode: 'montantFixe'; montant: ComputeRef; period: 'monthly' | 'annual' }
+  /** Périodes/mois × coefficient × taux horaire de base (astreintes hors TTE). */
+  | { mode: 'periodesIndemniteSmh'; periodes: ComputeRef; coefficientSmhParPeriode: number }
+  /** Montant annuel fixe. */
+  | { mode: 'montantFixe'; montant: ComputeRef }
   | {
       mode: 'postesXdureeXtaux';
       postes: ComputeRef;
       dureeMinutes: ComputeRef;
       taux: ComputeRef;
-      period: 'monthly' | 'annual';
-      /** Si vrai : `postes × context.activityRate` (ex. prime équipe CCN). */
+      /** Postes proratisés au taux d'activité (temps partiel). */
       prorataActivite?: boolean;
     }
   | { mode: 'custom'; compute: (ctx: ComputeContext) => number };
-
-// ── Substitution ──
-
-export type SubstitutionStrategy =
-  | 'replaces'
-  | 'favorPrinciple'
-  | 'cumulative'
-  | 'conditionalFavor';
-
-export interface SubstitutionDecl {
-  semanticId: string;
-  strategy: SubstitutionStrategy;
-  articlesSubstitues?: string[];
-}
-
-// ── Activation ──
-
-export type ElementActivation =
-  | { type: 'always' }
-  | { type: 'stateFlag'; key: string }
-  | { type: 'anciennete'; seuil: number }
-  | { type: 'custom'; check: (ctx: ComputeContext) => boolean };
-
-// ── ElementDef ──
 
 export interface ElementDef {
   id: string;
@@ -137,36 +78,32 @@ export interface ElementDef {
   valueKind: 'horaire' | 'montant' | 'pourcentage' | 'majorationHoraire';
   label: string;
   computeMode: ComputeMode;
-  activation?: ElementActivation;
-  substitution?: SubstitutionDecl;
+  /** Condition d'activation. À défaut : case `stateKeyActif` cochée ; un élément d'accord sans case est inactif. */
+  activation?: (ctx: ComputeContext) => boolean;
+  /** L'élément d'accord remplace celui de la convention (sinon : le plus favorable des deux). */
+  replacesConvention?: boolean;
   inclusDansSMH?: boolean | 'ifSuperiorToConvention';
   stateKeyActif?: string;
   stateKeyHeures?: string;
-  conditions?: string[];
   sourceArticle?: string;
   conditionTexte?: string;
   tooltip?: string;
-  tooltipStrategy?: 'legalBlock' | 'rawHtml' | 'computed';
-  uiSection?: 'main' | 'extra';
-  config?: Record<string, unknown>;
+  /** Prime d'accord versée un mois donné (1 à 12). */
+  moisVersement?: number;
+  /** Taux ou montant modifiable dans le formulaire (`nationalPrimeOverrides`). */
+  allowUserOverride?: boolean;
 }
-
-// ── ComputeContext ──
 
 export interface ComputeContext {
   state: Record<string, unknown>;
-  /** Taux horaire de base du minimum (SMH) — pivot unique des formules `heuresXtaux` et aligné sur l’en-tête résultat. */
+  /** Taux horaire de base du minimum (SMH) : base des formules horaires et du taux affiché. */
   tauxHoraireBase: number;
   baseSMH: number;
-  salaireBase: number;
   pointTerritorial: number;
   classe: number;
   activityRate: number;
-  agreement?: Record<string, unknown> | undefined;
-  configValues: Record<string, unknown>;
+  agreement?: Agreement | undefined;
 }
-
-// ── ElementResult ──
 
 export interface ElementResult {
   amount: number;
@@ -177,8 +114,5 @@ export interface ElementResult {
   sourceArticle?: string | undefined;
   conditionTexte?: string | undefined;
   tooltip?: string | undefined;
-  breakdown?: { label: string; value: number }[] | undefined;
   inclusDansSMH: boolean | 'ifSuperiorToConvention';
-  isAgreementSpecific: boolean;
-  meta?: Record<string, unknown> | undefined;
 }

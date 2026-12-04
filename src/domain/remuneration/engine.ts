@@ -1,5 +1,4 @@
 import Decimal from 'decimal.js';
-import { CONFIG } from '../config';
 import {
   roundHourlyRate,
   roundToCents,
@@ -8,67 +7,37 @@ import {
 } from '../utils/rounding';
 import { getSmhHourlyBaseRate, resolveActivityRate } from './rates';
 import { applySmhInclusionPolicy, applySmhInclusionPolicyToResult } from './smhConformity';
-import { getAccordInput, isFlagOn } from '../agreements/interface';
-import {
-  type ComputeRef,
-  type ComputeMode,
-  type ComputeContext,
-  type ElementDef,
-  type ElementResult,
-  type SubstitutionDecl,
-} from '../types';
-
-// ── Ref resolution ──
+import { getAccordInput, isFlagOn, type Agreement } from '../agreements/interface';
+import type { ComputeRef, ComputeMode, ComputeContext, ElementDef, ElementResult } from '../types';
 
 export function resolveRef(ref: ComputeRef, ctx: ComputeContext): number {
   switch (ref.ref) {
     case 'constant':
       return toFiniteNumber(ref.value);
-    case 'config':
-      return toFiniteNumber(getNestedValue(ctx.configValues, ref.path));
     case 'context':
-      return toFiniteNumber((ctx as unknown as Record<string, unknown>)[ref.key]);
+      return toFiniteNumber(ctx[ref.key]);
     case 'state':
       return toFiniteNumber(ctx.state[ref.key]);
-    case 'input':
-      return toFiniteNumber(ctx.state[ref.stateKey]);
     case 'accordInputOrState': {
       const raw = getAccordInput(ctx.state, ref.key);
-      if (raw == null || raw === '') {
-        return ref.defaultIfMissing !== undefined ? toFiniteNumber(ref.defaultIfMissing) : 0;
-      }
+      if (raw == null || raw === '') return toFiniteNumber(ref.defaultIfMissing ?? 0);
       const n = Number(raw);
       return Number.isFinite(n) ? n : 0;
     }
     case 'heuresSupTranche': {
       const total = toFiniteNumber(ctx.state[ref.stateKeyHeures]);
-      const seuil = ref.seuilMensuel;
-      const h25 = Math.min(Math.max(total, 0), seuil);
-      const h50 = Math.max(total - seuil, 0);
-      return ref.tranche === '25' ? h25 : h50;
+      return ref.tranche === '25'
+        ? Math.min(Math.max(total, 0), ref.seuilMensuel)
+        : Math.max(total - ref.seuilMensuel, 0);
     }
     case 'bareme':
-      return resolveBareme(ref.table, ref.lookupKey, ctx);
-    default:
-      return 0;
+      return resolveBareme(ref.table, ctx);
   }
-}
-
-function resolveBaremeLookupKey(
-  lookupKey: 'anciennete' | 'classe' | 'ancienneteAccordPrime',
-  ctx: ComputeContext,
-): number {
-  if (lookupKey === 'classe') return ctx.classe;
-  const rawAnc = toFiniteNumber(ctx.state['anciennete']);
-  if (lookupKey === 'anciennete') return rawAnc;
-  const agr = ctx.agreement as { anciennete?: { plafond?: number } } | undefined;
-  const plafond = agr?.anciennete?.plafond ?? 0;
-  return Math.min(rawAnc, plafond);
 }
 
 const baremeKeysCache = new WeakMap<Record<number, number>, readonly number[]>();
 
-/** Clés numériques d'un barème, par ordre décroissant (barèmes immuables : calculées une fois). */
+/** Clés d'un barème par ordre décroissant (barèmes immuables : calculées une fois). */
 function sortedBaremeKeys(table: Record<number, number>): readonly number[] {
   let keys = baremeKeysCache.get(table);
   if (!keys) {
@@ -81,20 +50,16 @@ function sortedBaremeKeys(table: Record<number, number>): readonly number[] {
   return keys;
 }
 
-function resolveBareme(
-  table: Record<number, number>,
-  lookupKey: 'anciennete' | 'classe' | 'ancienneteAccordPrime',
-  ctx: ComputeContext,
-): number {
-  const key = resolveBaremeLookupKey(lookupKey, ctx);
+/** Taux du barème pour l'ancienneté (plafonnée par l'accord) : palier exact, sinon palier inférieur. */
+function resolveBareme(table: Record<number, number>, ctx: ComputeContext): number {
+  const anciennete = toFiniteNumber(ctx.state['anciennete']);
+  const key = Math.min(anciennete, ctx.agreement?.anciennete?.plafond ?? 0);
   if (table[key] !== undefined) return toFiniteNumber(table[key]);
   for (const k of sortedBaremeKeys(table)) {
     if (k <= key) return toFiniteNumber(table[k]);
   }
   return 0;
 }
-
-// ── Element computation ──
 
 export function computeElement(def: ElementDef, ctx: ComputeContext): ElementResult {
   const zero: ElementResult = {
@@ -103,18 +68,19 @@ export function computeElement(def: ElementDef, ctx: ComputeContext): ElementRes
     kind: def.kind,
     source: def.source,
     semanticId: def.semanticId,
-    inclusDansSMH: applySmhInclusionPolicy(def, resolveSmhInclusion(def)),
-    isAgreementSpecific: def.source === 'accord',
+    inclusDansSMH: applySmhInclusionPolicy(
+      def,
+      def.inclusDansSMH === 'ifSuperiorToConvention'
+        ? 'ifSuperiorToConvention'
+        : def.inclusDansSMH === true,
+    ),
   };
-
   if (!isActivated(def, ctx)) return zero;
 
-  const raw = executeComputeMode(def.computeMode, ctx);
-  const amount = guardFinite(raw);
-
+  const amount = executeComputeMode(def.computeMode, ctx);
   return {
     ...zero,
-    amount,
+    amount: Number.isFinite(amount) ? amount : 0,
     sourceArticle: def.sourceArticle,
     conditionTexte: def.conditionTexte,
     tooltip: def.tooltip,
@@ -124,78 +90,52 @@ export function computeElement(def: ElementDef, ctx: ComputeContext): ElementRes
 function executeComputeMode(mode: ComputeMode, ctx: ComputeContext): number {
   switch (mode.mode) {
     case 'heuresXtaux': {
-      const heures = resolveRef(mode.heures, ctx);
       const taux = resolveRef(mode.taux, ctx);
-      const base = resolveRef(mode.base, ctx);
       const mult = mode.majorationSeule === true ? new Decimal(taux) : new Decimal(1).plus(taux);
-      const monthly = new Decimal(heures).times(base).times(mult);
-      return mode.period === 'annual'
-        ? annualFromMonthly(monthly.toNumber())
-        : roundToCents(monthly.toNumber());
+      const monthly = new Decimal(resolveRef(mode.heures, ctx))
+        .times(resolveRef(mode.base, ctx))
+        .times(mult);
+      return annualFromMonthly(monthly.toNumber());
     }
-    case 'pourcentageXbase': {
-      const taux = resolveRef(mode.taux, ctx);
-      const base = resolveRef(mode.base, ctx);
-      const annees = mode.annees ? resolveRef(mode.annees, ctx) : 1;
-      /** Base déjà annuelle (ex. SMH × %) — pas de coefficient mensuel `×12`, quelle que soit la période. */
-      return roundToCents(new Decimal(base).times(taux).times(annees).toNumber());
-    }
+    case 'pourcentageXbase':
+      return roundToCents(
+        new Decimal(resolveRef(mode.base, ctx)).times(resolveRef(mode.taux, ctx)).toNumber(),
+      );
     case 'unitesXmontant': {
       let unites = resolveRef(mode.unites, ctx);
-      if (mode.prorataActivite) {
-        unites = applyProrataActivite(unites, ctx);
-      }
-      const montant = resolveRef(mode.montant, ctx);
-      const raw = new Decimal(unites).times(montant).toNumber();
-      if (mode.forfaitAnnuel === true && mode.period === 'annual') {
-        return roundToCents(raw);
-      }
-      return mode.period === 'annual' ? annualFromMonthly(raw) : roundToCents(raw);
+      if (mode.prorataActivite) unites = applyProrataActivite(unites, ctx);
+      const raw = new Decimal(unites).times(resolveRef(mode.montant, ctx)).toNumber();
+      return mode.forfaitAnnuel === true ? roundToCents(raw) : annualFromMonthly(raw);
     }
     case 'periodesIndemniteSmh': {
-      const periodes = resolveRef(mode.periodes, ctx);
-      const th = ctx.tauxHoraireBase;
-      const monthly = new Decimal(periodes).times(mode.coefficientSmhParPeriode).times(th);
-      return mode.period === 'annual'
-        ? annualFromMonthly(monthly.toNumber())
-        : roundToCents(monthly.toNumber());
+      const monthly = new Decimal(resolveRef(mode.periodes, ctx))
+        .times(mode.coefficientSmhParPeriode)
+        .times(ctx.tauxHoraireBase);
+      return annualFromMonthly(monthly.toNumber());
     }
-    case 'montantFixe': {
-      const montant = resolveRef(mode.montant, ctx);
-      return roundToCents(montant);
-    }
+    case 'montantFixe':
+      return roundToCents(resolveRef(mode.montant, ctx));
     case 'postesXdureeXtaux': {
       let postes = resolveRef(mode.postes, ctx);
-      if (mode.prorataActivite) {
-        postes = applyProrataActivite(postes, ctx);
-      }
-      const dureeMinutes = resolveRef(mode.dureeMinutes, ctx);
-      const taux = resolveRef(mode.taux, ctx);
-      const heuresParPoste = dureeMinutes / 60;
-      const monthly = new Decimal(postes).times(heuresParPoste).times(taux);
-      return mode.period === 'annual'
-        ? annualFromMonthly(monthly.toNumber())
-        : roundToCents(monthly.toNumber());
+      if (mode.prorataActivite) postes = applyProrataActivite(postes, ctx);
+      const heuresParPoste = resolveRef(mode.dureeMinutes, ctx) / 60;
+      const monthly = new Decimal(postes).times(heuresParPoste).times(resolveRef(mode.taux, ctx));
+      return annualFromMonthly(monthly.toNumber());
     }
     case 'custom':
       return mode.compute(ctx);
-    default:
-      return 0;
   }
 }
-
-// ── Substitution ──
 
 export interface ResolvedElement {
   result: ElementResult;
   def: ElementDef;
   origin: 'convention' | 'accord';
-  note?: string;
 }
 
 /**
- * Résout `inclusDansSMH: 'ifSuperiorToConvention'` après comparaison au montant conventionnel
- * (assiette SMH seulement si le montant accord dépasse la référence branche).
+ * `inclusDansSMH: 'ifSuperiorToConvention'` : dans l'assiette SMH seulement si le montant
+ * de l'accord dépasse celui de la convention.
  */
 function normalizeIfSuperiorSmhResult(
   result: ElementResult,
@@ -205,223 +145,91 @@ function normalizeIfSuperiorSmhResult(
   conventionAmount?: number,
 ): ElementResult {
   if (result.inclusDansSMH !== 'ifSuperiorToConvention') return result;
-  if (origin !== 'accord') {
-    return { ...result, inclusDansSMH: false };
-  }
-  const conv =
-    conventionAmount !== undefined
-      ? conventionAmount
-      : conventionDef
-        ? computeElement(conventionDef, ctx).amount
-        : 0;
-  const effectiveIncluded = result.amount > conv;
-  return applySmhInclusionPolicyToResult({ ...result, inclusDansSMH: effectiveIncluded });
+  if (origin !== 'accord') return { ...result, inclusDansSMH: false };
+  const conv = conventionAmount ?? (conventionDef ? computeElement(conventionDef, ctx).amount : 0);
+  return applySmhInclusionPolicyToResult({ ...result, inclusDansSMH: result.amount > conv });
 }
 
+/**
+ * Éléments retenus, convention et accord confondus : pour une même sémantique, l'accord
+ * remplace la convention s'il le déclare, sinon le montant le plus favorable l'emporte.
+ */
 export function resolveBySubstitution(
   conventionDefs: readonly ElementDef[],
-  accordDefs: ElementDef[],
+  accordDefs: readonly ElementDef[],
   ctx: ComputeContext,
 ): ResolvedElement[] {
-  const bySemanticId = new Map<
-    string,
-    { convention?: ElementDef; accord?: ElementDef; sub?: SubstitutionDecl }
-  >();
-
+  const bySemanticId = new Map<string, { convention?: ElementDef; accord?: ElementDef }>();
   for (const def of conventionDefs) {
-    const entry = bySemanticId.get(def.semanticId) ?? {};
-    entry.convention = def;
-    bySemanticId.set(def.semanticId, entry);
+    bySemanticId.set(def.semanticId, { ...bySemanticId.get(def.semanticId), convention: def });
   }
-
   for (const def of accordDefs) {
-    const entry = bySemanticId.get(def.semanticId) ?? {};
-    entry.accord = def;
-    if (def.substitution) entry.sub = def.substitution;
-    bySemanticId.set(def.semanticId, entry);
+    bySemanticId.set(def.semanticId, { ...bySemanticId.get(def.semanticId), accord: def });
   }
 
   const results: ResolvedElement[] = [];
+  const keep = (def: ElementDef, origin: 'convention' | 'accord', result: ElementResult) => {
+    if (result.amount > 0) results.push({ result, def, origin });
+  };
 
-  for (const [, { convention, accord, sub }] of bySemanticId) {
-    const strategy = sub?.strategy ?? (accord ? 'favorPrinciple' : undefined);
-
-    if (!accord && convention) {
-      const r = computeElement(convention, ctx);
-      if (r.amount > 0)
-        results.push({
-          result: normalizeIfSuperiorSmhResult(r, 'convention', ctx, convention),
-          def: convention,
-          origin: 'convention',
-        });
+  for (const { convention, accord } of bySemanticId.values()) {
+    if (!accord) {
+      if (convention) {
+        const r = computeElement(convention, ctx);
+        keep(
+          convention,
+          'convention',
+          normalizeIfSuperiorSmhResult(r, 'convention', ctx, convention),
+        );
+      }
       continue;
     }
-
-    if (accord && !convention) {
+    if (!convention || accord.replacesConvention) {
       const r = computeElement(accord, ctx);
-      if (r.amount > 0)
-        results.push({
-          result: normalizeIfSuperiorSmhResult(r, 'accord', ctx, undefined),
-          def: accord,
-          origin: 'accord',
-        });
+      keep(accord, 'accord', normalizeIfSuperiorSmhResult(r, 'accord', ctx, convention));
       continue;
     }
-
-    if (!accord || !convention) continue;
-
-    switch (strategy) {
-      case 'replaces': {
-        const r = computeElement(accord, ctx);
-        if (r.amount > 0)
-          results.push({
-            result: normalizeIfSuperiorSmhResult(r, 'accord', ctx, convention),
-            def: accord,
-            origin: 'accord',
-            note: 'Se substitue à la convention',
-          });
-        break;
-      }
-      case 'cumulative': {
-        const rConv = computeElement(convention, ctx);
-        const rAcc = computeElement(accord, ctx);
-        if (rConv.amount > 0)
-          results.push({
-            result: normalizeIfSuperiorSmhResult(rConv, 'convention', ctx, convention),
-            def: convention,
-            origin: 'convention',
-          });
-        if (rAcc.amount > 0)
-          results.push({
-            result: normalizeIfSuperiorSmhResult(rAcc, 'accord', ctx, convention, rConv.amount),
-            def: accord,
-            origin: 'accord',
-          });
-        break;
-      }
-      case 'conditionalFavor': {
-        const rConv = computeElement(convention, ctx);
-        const rAcc = computeElement(accord, ctx);
-        if (rAcc.amount >= rConv.amount && rAcc.amount > 0) {
-          results.push({
-            result: normalizeIfSuperiorSmhResult(rAcc, 'accord', ctx, convention, rConv.amount),
-            def: accord,
-            origin: 'accord',
-            note: 'Plus favorable que la convention',
-          });
-        } else if (rConv.amount > 0) {
-          results.push({
-            result: normalizeIfSuperiorSmhResult(rConv, 'convention', ctx, convention),
-            def: convention,
-            origin: 'convention',
-            note: 'Convention plus favorable',
-          });
-        }
-        break;
-      }
-      case 'favorPrinciple':
-      default: {
-        const rConv = computeElement(convention, ctx);
-        const rAcc = computeElement(accord, ctx);
-        if (rAcc.amount > rConv.amount) {
-          results.push({
-            result: normalizeIfSuperiorSmhResult(rAcc, 'accord', ctx, convention, rConv.amount),
-            def: accord,
-            origin: 'accord',
-            note: 'Plus favorable que la convention',
-          });
-        } else if (rConv.amount > 0) {
-          results.push({
-            result: normalizeIfSuperiorSmhResult(rConv, 'convention', ctx, convention),
-            def: convention,
-            origin: 'convention',
-          });
-        }
-        break;
-      }
+    const rConv = computeElement(convention, ctx);
+    const rAcc = computeElement(accord, ctx);
+    if (rAcc.amount > rConv.amount) {
+      keep(
+        accord,
+        'accord',
+        normalizeIfSuperiorSmhResult(rAcc, 'accord', ctx, convention, rConv.amount),
+      );
+    } else {
+      keep(
+        convention,
+        'convention',
+        normalizeIfSuperiorSmhResult(rConv, 'convention', ctx, convention),
+      );
     }
   }
-
   return results;
 }
-
-// ── Context builder ──
 
 export function buildComputeContext(
   state: Record<string, unknown>,
   baseSMH: number,
   classe: number,
-  agreement?: Record<string, unknown>,
+  agreement?: Agreement,
 ): ComputeContext {
   const baseSMHFull = toFiniteNumber(state['baseSMHFull'] ?? baseSMH);
-  const activityRate = resolveActivityRate(
-    state['travailTempsPartiel'] === true,
-    state['tauxActivite'],
-  );
-  const tauxHoraireBase = roundHourlyRate(getSmhHourlyBaseRate(baseSMHFull));
-
   return {
     state,
-    tauxHoraireBase,
+    tauxHoraireBase: roundHourlyRate(getSmhHourlyBaseRate(baseSMHFull)),
     baseSMH,
-    salaireBase: baseSMH,
     pointTerritorial: toFiniteNumber(state['pointTerritorial']),
     classe,
-    activityRate,
+    activityRate: resolveActivityRate(state['travailTempsPartiel'] === true, state['tauxActivite']),
     agreement,
-    configValues: CONFIG as unknown as Record<string, unknown>,
   };
 }
 
-// ── Helpers ──
-
-function guardFinite(v: number): number {
-  return Number.isFinite(v) ? v : 0;
-}
-
-function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
-  const keys = path.split('.');
-  let current: unknown = obj;
-  for (const key of keys) {
-    if (current == null || typeof current !== 'object') return undefined;
-    current = (current as Record<string, unknown>)[key];
-  }
-  return current;
-}
-
 function isActivated(def: ElementDef, ctx: ComputeContext): boolean {
-  if (def.activation) {
-    switch (def.activation.type) {
-      case 'always':
-        return true;
-      case 'stateFlag':
-        return isFlagOn(ctx.state[def.activation.key]);
-      case 'anciennete':
-        return toFiniteNumber(ctx.state['anciennete']) >= def.activation.seuil;
-      case 'custom':
-        return def.activation.check(ctx);
-      default:
-        return true;
-    }
-  }
-
-  const cfg = def.config as { inclusDansSMH?: unknown; stateKeyActif?: string } | undefined;
-  if (def.source === 'accord' && cfg?.inclusDansSMH === true) return true;
-
-  const actifKey =
-    def.stateKeyActif ?? (typeof cfg?.stateKeyActif === 'string' ? cfg.stateKeyActif : undefined);
-  if (actifKey) {
-    return isFlagOn(getAccordInput(ctx.state, actifKey));
-  }
-
-  if (def.source === 'accord') return false;
-
-  return true;
-}
-
-function resolveSmhInclusion(def: ElementDef): boolean | 'ifSuperiorToConvention' {
-  if (def.inclusDansSMH === 'ifSuperiorToConvention') return 'ifSuperiorToConvention';
-  return def.inclusDansSMH === true;
+  if (def.activation) return def.activation(ctx);
+  if (def.stateKeyActif) return isFlagOn(getAccordInput(ctx.state, def.stateKeyActif));
+  return def.source !== 'accord';
 }
 
 /** Quantité mensuelle proratisée au taux d'activité (temps partiel). */

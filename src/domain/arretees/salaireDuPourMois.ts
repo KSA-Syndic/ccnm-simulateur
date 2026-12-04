@@ -34,9 +34,7 @@ export function libellesPrimesVerseesCeMois(
   options: { smhOnly?: boolean } = {},
 ): string[] {
   if (!mois || mois < 1 || mois > 12) return [];
-  let defs = accordDefs.filter(
-    (d) => d.valueKind === 'montant' && Number(d.config?.['moisVersement'] ?? 0) === mois,
-  );
+  let defs = accordDefs.filter((d) => d.valueKind === 'montant' && (d.moisVersement ?? 0) === mois);
   if (options.smhOnly) defs = defs.filter((d) => d.inclusDansSMH === true);
   const out: string[] = [];
   for (const def of defs) {

@@ -43,29 +43,15 @@ function buildAccordPrimeAncienneteElementDef(agreement: Agreement): ElementDef 
     valueKind: 'pourcentage',
     label,
     inclusDansSMH,
-    substitution: { semanticId: SEMANTIC_ID.PRIME_ANCIENNETE, strategy: 'favorPrinciple' },
-    activation: {
-      type: 'custom',
-      check: (ctx) => {
-        const anc = Number(ctx.state['anciennete'] ?? 0);
-        if (isCadre(ctx.classe) && !agreement.anciennete.tousStatuts) return false;
-        return anc >= seuil;
-      },
-    },
-    config: {
-      barème,
-      inclusDansSMH,
-      nomCourt: agreement.nomCourt,
+    activation: (ctx) => {
+      const anc = Number(ctx.state['anciennete'] ?? 0);
+      if (isCadre(ctx.classe) && !agreement.anciennete.tousStatuts) return false;
+      return anc >= seuil;
     },
     computeMode: {
       mode: 'pourcentageXbase',
-      taux: {
-        ref: 'bareme',
-        table: barème as Record<number, number>,
-        lookupKey: 'ancienneteAccordPrime',
-      },
-      base: { ref: 'context', key: 'salaireBase' },
-      period: 'annual',
+      taux: { ref: 'bareme', table: barème },
+      base: { ref: 'context', key: 'baseSMH' },
     },
   };
 
@@ -74,8 +60,7 @@ function buildAccordPrimeAncienneteElementDef(agreement: Agreement): ElementDef 
 
 /** Prime déclarée `remplaceConvention` : le calcul accord est retenu (pas le max CCN / accord). */
 function attachConventionSubstitution(def: ElementDef, prime: PrimeDef): ElementDef {
-  if (prime.remplaceConvention !== true) return def;
-  return { ...def, substitution: { semanticId: def.semanticId, strategy: 'replaces' } };
+  return prime.remplaceConvention === true ? { ...def, replacesConvention: true } : def;
 }
 
 /** Sémantiques conventionnelles remplacées par l'accord (masquées côté formulaire CCNM). */
@@ -100,7 +85,7 @@ export function getAccordElementDefsForRemuneration(agreement: Agreement): Eleme
   if (anciennete) out.push(anciennete);
   for (const p of getPrimes(agreement)) {
     if (resolvePrimeSemanticId(p) === SEMANTIC_ID.PRIME_ANCIENNETE) continue;
-    out.push(attachConventionSubstitution(primeDefToElementDef(p, agreement), p));
+    out.push(attachConventionSubstitution(primeDefToElementDef(p), p));
   }
   return out;
 }

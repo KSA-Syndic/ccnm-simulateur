@@ -1,6 +1,6 @@
 import { z } from 'zod/v4';
 import { CONFIG } from '../config';
-import { SEMANTIC_ID, type ElementActivation, type ElementDef, type ComputeRef } from '../types';
+import { SEMANTIC_ID, type ComputeContext, type ElementDef, type ComputeRef } from '../types';
 import { roundToCents } from '../utils/rounding';
 import { MOIS_LONGS } from '../utils/date';
 
@@ -173,26 +173,28 @@ export function isFlagOn(v: unknown): boolean {
   return v === true || v === 'true';
 }
 
-/** Prime accord — activation et seuil `annees_revolues` pour `valueKind === 'montant'`. */
-function buildMontantAccordActivation(primeDef: PrimeDef): ElementActivation {
+/**
+ * Activation d'une prime d'accord : toujours versée si elle entre dans l'assiette SMH, sinon
+ * case cochée ; une prime forfaitaire peut en plus exiger des années d'ancienneté révolues.
+ */
+function accordPrimeActivation(primeDef: PrimeDef): (ctx: ComputeContext) => boolean {
   const cond = primeDef.conditionAnciennete;
   const seuilAnc =
-    cond?.type === 'annees_revolues' && typeof cond.annees === 'number' ? cond.annees : null;
-
-  return {
-    type: 'custom',
-    check: (ctx) => {
-      if (primeDef.inclusDansSMH !== true) {
-        const key = primeDef.stateKeyActif;
-        if (!isFlagOn(getAccordInput(ctx.state, key))) return false;
-      }
-      if (seuilAnc != null) {
-        const anc = Number(ctx.state['anciennete']);
-        const a = Number.isFinite(anc) ? anc : 0;
-        return a >= seuilAnc;
-      }
-      return true;
-    },
+    primeDef.valueType === 'montant' &&
+    cond?.type === 'annees_revolues' &&
+    typeof cond.annees === 'number'
+      ? cond.annees
+      : null;
+  return (ctx) => {
+    if (
+      primeDef.inclusDansSMH !== true &&
+      !isFlagOn(getAccordInput(ctx.state, primeDef.stateKeyActif))
+    ) {
+      return false;
+    }
+    if (seuilAnc == null) return true;
+    const anc = Number(ctx.state['anciennete']);
+    return (Number.isFinite(anc) ? anc : 0) >= seuilAnc;
   };
 }
 
@@ -230,7 +232,7 @@ function accordPrimeDisplayLabel(primeDef: PrimeDef): string {
   return primeDef.label;
 }
 
-export function primeDefToElementDef(primeDef: PrimeDef, agreement: Agreement): ElementDef {
+export function primeDefToElementDef(primeDef: PrimeDef): ElementDef {
   const semanticId = resolvePrimeSemanticId(primeDef);
   const defaultHeuresLeg = Number(primeDef.defaultHeures ?? CONFIG.DUREE_LEGALE_HEURES_MOIS);
 
@@ -249,7 +251,8 @@ export function primeDefToElementDef(primeDef: PrimeDef, agreement: Agreement): 
       : {}),
     ...(primeDef.sourceArticle !== undefined ? { sourceArticle: primeDef.sourceArticle } : {}),
     ...(primeDef.conditionTexte !== undefined ? { conditionTexte: primeDef.conditionTexte } : {}),
-    config: { ...primeDef, nomCourt: agreement.nomCourt },
+    ...(primeDef.moisVersement !== undefined ? { moisVersement: primeDef.moisVersement } : {}),
+    activation: accordPrimeActivation(primeDef),
   };
 
   if (primeDef.valueType === 'horaire') {
@@ -272,7 +275,6 @@ export function primeDefToElementDef(primeDef: PrimeDef, agreement: Agreement): 
           mode: 'unitesXmontant',
           unites,
           montant: { ref: 'constant', value: tarifAccord },
-          period: 'annual',
           ...(primeDef.prorataActivite === true ? { prorataActivite: true } : {}),
         },
       };
@@ -285,11 +287,9 @@ export function primeDefToElementDef(primeDef: PrimeDef, agreement: Agreement): 
       if (Number.isFinite(tarif)) {
         return {
           ...base,
-          activation: buildMontantAccordActivation(primeDef),
           computeMode: {
             mode: 'montantFixe',
             montant: { ref: 'constant', value: tarif },
-            period: 'annual',
           },
         };
       }
@@ -316,7 +316,6 @@ export function primeDefToElementDef(primeDef: PrimeDef, agreement: Agreement): 
             },
             taux: { ref: 'constant', value: tauxVal },
             base: { ref: 'context', key: 'tauxHoraireBase' },
-            period: 'annual',
             majorationSeule: true,
           },
         };

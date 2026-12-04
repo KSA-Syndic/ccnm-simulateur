@@ -13,7 +13,6 @@ describe('hints engine', () => {
         source: 'convention',
         semanticId: 'majorationNuit',
         inclusDansSMH: false,
-        isAgreementSpecific: false,
       },
     ];
     const blocks = buildResultHintBlocks({

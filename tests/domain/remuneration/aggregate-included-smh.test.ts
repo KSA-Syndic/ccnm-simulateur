@@ -12,7 +12,6 @@ describe('aggregateRemunerationDetails / primes incluses SMH', () => {
       source: 'accord',
       semanticId: SEMANTIC_ID.PRIME_VACANCES,
       inclusDansSMH: true,
-      isAgreementSpecific: true,
     };
     const maj: ElementResult = {
       amount: 50,
@@ -21,7 +20,6 @@ describe('aggregateRemunerationDetails / primes incluses SMH', () => {
       source: 'convention',
       semanticId: SEMANTIC_ID.MAJORATION_NUIT,
       inclusDansSMH: false,
-      isAgreementSpecific: false,
     };
     const agg = aggregateRemunerationDetails([primeIn, maj], 30_000, 12);
     expect(agg.includedInSmhItems).toHaveLength(1);

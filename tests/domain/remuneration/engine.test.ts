@@ -6,6 +6,7 @@ import {
   buildComputeContext,
 } from '@/domain/remuneration/engine';
 import { type ElementDef, SEMANTIC_ID } from '@/domain/types';
+import type { Agreement } from '@/domain/agreements/interface';
 import { annualFromMonthly } from '@/domain/utils/rounding';
 import { makeCtx } from '../../helpers/computeContext';
 
@@ -53,28 +54,24 @@ describe('resolveRef', () => {
     ).toBe(15);
   });
 
-  it('resolves bareme ref with exact key', () => {
+  const accordPlafond25 = { anciennete: { plafond: 25 } } as Agreement;
+
+  it('résout un barème au palier exact', () => {
     const table = { 1: 1.45, 2: 1.6, 3: 1.75 };
-    expect(resolveRef({ ref: 'bareme', table, lookupKey: 'classe' }, makeCtx({ classe: 2 }))).toBe(
-      1.6,
-    );
+    const ctx = makeCtx({ state: { anciennete: 2 }, agreement: accordPlafond25 });
+    expect(resolveRef({ ref: 'bareme', table }, ctx)).toBe(1.6);
   });
 
-  it('resolves bareme ref with interpolation', () => {
+  it('résout un barème au palier inférieur', () => {
     const table = { 2: 0.02, 5: 0.05, 10: 0.1 };
-    const ctx = makeCtx({ state: { anciennete: 7 } });
-    expect(resolveRef({ ref: 'bareme', table, lookupKey: 'anciennete' }, ctx)).toBe(0.05);
+    const ctx = makeCtx({ state: { anciennete: 7 }, agreement: accordPlafond25 });
+    expect(resolveRef({ ref: 'bareme', table }, ctx)).toBe(0.05);
   });
 
-  it('résout bareme ancienneteAccordPrime avec plafond accord (clé = min(ancienneté, plafond))', () => {
+  it('plafonne l’ancienneté du barème au plafond de l’accord', () => {
     const table = { 2: 0.02, 10: 0.1, 25: 0.16 };
-    const ctx = makeCtx({
-      state: { anciennete: 30 },
-      agreement: { anciennete: { plafond: 25 } },
-    });
-    expect(resolveRef({ ref: 'bareme', table, lookupKey: 'ancienneteAccordPrime' }, ctx)).toBe(
-      0.16,
-    );
+    const ctx = makeCtx({ state: { anciennete: 30 }, agreement: accordPlafond25 });
+    expect(resolveRef({ ref: 'bareme', table }, ctx)).toBe(0.16);
   });
 
   it('résout accordInputOrState (accordInputs prioritaire)', () => {
@@ -96,13 +93,12 @@ describe('resolveRef', () => {
       valueKind: 'horaire',
       label: 'PE',
       stateKeyActif: 'travailEquipe',
-      activation: { type: 'always' },
+      activation: () => true,
       computeMode: {
         mode: 'postesXdureeXtaux',
         postes: { ref: 'constant', value: 22 },
         dureeMinutes: { ref: 'constant', value: 30 },
         taux: { ref: 'constant', value: 10 },
-        period: 'annual',
         prorataActivite: true,
       },
     };
@@ -129,7 +125,6 @@ describe('computeElement', () => {
       computeMode: {
         mode: 'montantFixe',
         montant: { ref: 'constant', value: 1000 },
-        period: 'annual',
       },
       stateKeyActif: 'testActif',
     };
@@ -149,9 +144,8 @@ describe('computeElement', () => {
       computeMode: {
         mode: 'montantFixe',
         montant: { ref: 'constant', value: 525 },
-        period: 'annual',
       },
-      activation: { type: 'always' },
+      activation: () => true,
     };
     const result = computeElement(def, makeCtx());
     expect(result.amount).toBe(525);
@@ -167,7 +161,7 @@ describe('computeElement', () => {
       valueKind: 'montant',
       label: 'Broken',
       computeMode: { mode: 'custom', compute: () => Infinity },
-      activation: { type: 'always' },
+      activation: () => true,
     };
     const result = computeElement(def, makeCtx());
     expect(result.amount).toBe(0);
@@ -186,10 +180,9 @@ describe('computeElement', () => {
         mode: 'unitesXmontant',
         unites: { ref: 'constant', value: 3 },
         montant: { ref: 'constant', value: 100 },
-        period: 'annual',
         forfaitAnnuel: true,
       },
-      activation: { type: 'always' },
+      activation: () => true,
     };
     expect(computeElement(def, makeCtx()).amount).toBe(300);
   });
@@ -206,10 +199,9 @@ describe('computeElement', () => {
         mode: 'unitesXmontant',
         unites: { ref: 'constant', value: 151.67 },
         montant: { ref: 'constant', value: 0.86 },
-        period: 'annual',
         prorataActivite: true,
       },
-      activation: { type: 'always' },
+      activation: () => true,
     };
     const ctx = makeCtx({ activityRate: 0.9, state: {} });
     const attendu = annualFromMonthly(151.67 * 0.9 * 0.86);
@@ -228,9 +220,8 @@ describe('computeElement', () => {
         mode: 'periodesIndemniteSmh',
         periodes: { ref: 'constant', value: 2 },
         coefficientSmhParPeriode: 1,
-        period: 'annual',
       },
-      activation: { type: 'always' },
+      activation: () => true,
     };
     // tauxHoraireBase=14 → euro/période=14 → mensuel 28 → annuel 336
     expect(computeElement(def, makeCtx()).amount).toBe(336);
@@ -248,9 +239,8 @@ describe('resolveBySubstitution', () => {
     computeMode: {
       mode: 'montantFixe',
       montant: { ref: 'constant', value: 500 },
-      period: 'annual',
     },
-    activation: { type: 'always' },
+    activation: () => true,
   };
 
   const accDef: ElementDef = {
@@ -263,10 +253,8 @@ describe('resolveBySubstitution', () => {
     computeMode: {
       mode: 'montantFixe',
       montant: { ref: 'constant', value: 700 },
-      period: 'annual',
     },
-    activation: { type: 'always' },
-    substitution: { semanticId: SEMANTIC_ID.MAJORATION_NUIT, strategy: 'favorPrinciple' },
+    activation: () => true,
   };
 
   it('selects more favorable with favorPrinciple', () => {
@@ -282,7 +270,6 @@ describe('resolveBySubstitution', () => {
       computeMode: {
         mode: 'montantFixe',
         montant: { ref: 'constant', value: 300 },
-        period: 'annual',
       },
     };
     const results = resolveBySubstitution([convDef], [weakAccord], makeCtx());
@@ -297,30 +284,13 @@ describe('resolveBySubstitution', () => {
       computeMode: {
         mode: 'montantFixe',
         montant: { ref: 'constant', value: 300 },
-        period: 'annual',
       },
-      substitution: { semanticId: SEMANTIC_ID.MAJORATION_NUIT, strategy: 'replaces' },
+      replacesConvention: true,
     };
     const results = resolveBySubstitution([convDef], [replacingAccord], makeCtx());
     expect(results).toHaveLength(1);
     expect(results[0]!.origin).toBe('accord');
     expect(results[0]!.result.amount).toBe(300);
-  });
-
-  it('includes both with cumulative strategy', () => {
-    const cumAccord: ElementDef = {
-      ...accDef,
-      computeMode: {
-        mode: 'montantFixe',
-        montant: { ref: 'constant', value: 200 },
-        period: 'annual',
-      },
-      substitution: { semanticId: SEMANTIC_ID.MAJORATION_NUIT, strategy: 'cumulative' },
-    };
-    const results = resolveBySubstitution([convDef], [cumAccord], makeCtx());
-    expect(results).toHaveLength(2);
-    const total = results.reduce((s, r) => s + r.result.amount, 0);
-    expect(total).toBe(700);
   });
 
   it('résout ifSuperiorToConvention quand le montant accord dépasse la convention (favorPrinciple)', () => {
@@ -334,9 +304,8 @@ describe('resolveBySubstitution', () => {
       computeMode: {
         mode: 'montantFixe',
         montant: { ref: 'constant', value: 400 },
-        period: 'annual',
       },
-      activation: { type: 'always' },
+      activation: () => true,
       inclusDansSMH: false,
     };
     const accPrime: ElementDef = {
@@ -347,10 +316,8 @@ describe('resolveBySubstitution', () => {
       computeMode: {
         mode: 'montantFixe',
         montant: { ref: 'constant', value: 700 },
-        period: 'annual',
       },
       inclusDansSMH: 'ifSuperiorToConvention',
-      substitution: { semanticId: SEMANTIC_ID.PRIME_ANCIENNETE, strategy: 'favorPrinciple' },
     };
     const results = resolveBySubstitution([convPrime], [accPrime], makeCtx());
     expect(results).toHaveLength(1);
@@ -358,7 +325,7 @@ describe('resolveBySubstitution', () => {
     expect(results[0]!.result.inclusDansSMH).toBe(true);
   });
 
-  it('résout ifSuperiorToConvention à false si accord non strictement supérieur (conditionalFavor)', () => {
+  it('résout ifSuperiorToConvention à false si l’accord remplaçant n’est pas supérieur', () => {
     const convPrime: ElementDef = {
       id: 'primeAnciennete',
       semanticId: SEMANTIC_ID.PRIME_ANCIENNETE,
@@ -369,9 +336,8 @@ describe('resolveBySubstitution', () => {
       computeMode: {
         mode: 'montantFixe',
         montant: { ref: 'constant', value: 500 },
-        period: 'annual',
       },
-      activation: { type: 'always' },
+      activation: () => true,
       inclusDansSMH: false,
     };
     const accPrime: ElementDef = {
@@ -381,10 +347,9 @@ describe('resolveBySubstitution', () => {
       computeMode: {
         mode: 'montantFixe',
         montant: { ref: 'constant', value: 500 },
-        period: 'annual',
       },
       inclusDansSMH: 'ifSuperiorToConvention',
-      substitution: { semanticId: SEMANTIC_ID.PRIME_ANCIENNETE, strategy: 'conditionalFavor' },
+      replacesConvention: true,
     };
     const results = resolveBySubstitution([convPrime], [accPrime], makeCtx());
     expect(results).toHaveLength(1);
@@ -403,9 +368,8 @@ describe('resolveBySubstitution', () => {
       computeMode: {
         mode: 'montantFixe',
         montant: { ref: 'constant', value: 800 },
-        period: 'annual',
       },
-      activation: { type: 'always' },
+      activation: () => true,
       inclusDansSMH: 'ifSuperiorToConvention',
     };
     const results = resolveBySubstitution([], [accPrime], makeCtx());

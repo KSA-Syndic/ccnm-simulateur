@@ -138,12 +138,7 @@ export function prepareWizardCompute(
     nationalPrimeOverrides: input.situation.nationalPrimeOverrides ?? {},
   };
 
-  const ctx = buildComputeContext(
-    state,
-    baseSMH,
-    active.classe,
-    accDoc ? (accDoc as unknown as Record<string, unknown>) : undefined,
-  );
+  const ctx = buildComputeContext(state, baseSMH, active.classe, accDoc ?? undefined);
 
   return { active, baseSMH, state, ctx, accDoc };
 }
