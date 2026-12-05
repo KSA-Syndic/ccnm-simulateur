@@ -59,7 +59,7 @@ const accordTooltipHtml = computed(() => {
 .accord-options-panel {
   margin: 1rem 0;
   padding: 1rem 1.25rem;
-  border-radius: var(--charte-radius-md);
+  border-radius: var(--charte-radius-none);
   border: 1px solid var(--charte-color-border);
   background: var(--charte-color-neutral-50);
 }

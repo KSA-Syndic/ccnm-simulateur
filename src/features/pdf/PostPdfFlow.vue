@@ -218,13 +218,10 @@ defineExpose({ showSyndicatPrompt });
 }
 
 .syndicat-compose {
-  /* carte de la charte 1.3 : angles droits, ombre pleine décalée */
-  margin-right: var(--charte-card-offset);
-  margin-bottom: var(--charte-card-offset);
+  /* carte de la charte 1.3 : angles droits, à plat */
   border: var(--charte-border-width) solid var(--charte-color-card-border);
   border-radius: var(--charte-radius-card);
   background: var(--charte-color-card-background);
-  box-shadow: var(--charte-shadow-card);
 }
 
 .syndicat-compose-toolbar {

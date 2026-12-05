@@ -189,13 +189,12 @@ const legalContent = computed(() =>
 }
 
 .arretees-results-card {
-  /* carte de la charte 1.3 : angles droits, ombre pleine décalée */
+  /* carte de la charte 1.3 : angles droits, à plat */
   padding: 30px;
   border: var(--charte-border-width) solid var(--charte-color-card-border);
   border-radius: var(--charte-radius-card);
   background: var(--charte-color-card-background);
-  box-shadow: var(--charte-shadow-card);
-  margin: 0 var(--charte-card-offset) calc(20px + var(--charte-card-offset)) 0;
+  margin-bottom: 20px;
 }
 
 .arretees-results-title {

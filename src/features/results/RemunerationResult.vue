@@ -293,7 +293,7 @@ function selectNbMois(target: 12 | 13) {
 .result-card {
   text-align: center;
   padding: 30px 20px;
-  margin: 20px var(--charte-card-offset) calc(20px + var(--charte-card-offset)) 0;
+  margin: 20px 0;
 }
 
 .result-main .result-value {
@@ -351,12 +351,11 @@ function selectNbMois(target: 12 | 13) {
 }
 
 .result-card {
-  /* carte de la charte 1.3 : angles droits, ombre pleine décalée */
+  /* carte de la charte 1.3 : angles droits, à plat */
   padding: 30px;
   border: var(--charte-border-width) solid var(--charte-color-card-border);
   border-radius: var(--charte-radius-card);
   background: var(--charte-color-card-background);
-  box-shadow: var(--charte-shadow-card);
   text-align: center;
 }
 

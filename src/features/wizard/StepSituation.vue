@@ -298,7 +298,7 @@ function onAncienneteBlockedByMax() {
 .cadre-debutant {
   margin-top: 0.75rem;
   padding: 0.75rem 1rem;
-  border-radius: var(--charte-radius-md);
+  border-radius: var(--charte-radius-none);
   border: 1px solid var(--charte-color-border);
   background: var(--charte-color-neutral-50);
 }
