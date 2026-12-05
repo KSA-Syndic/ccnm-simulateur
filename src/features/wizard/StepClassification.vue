@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue';
+import { ref, computed } from 'vue';
 import { useWizardStore } from '../../stores/wizard';
 import { useWizardNavigation } from '../../composables/useWizardNavigation';
 import { CONFIG } from '../../domain/config';
@@ -25,14 +25,11 @@ const groupes = Object.keys(CONFIG.GROUPE_CLASSES) as string[];
 
 const classesForGroupe = computed(() => (wizard.groupe ? getClassesForGroupe(wizard.groupe) : []));
 
-watch(
-  () => wizard.groupe,
-  (newGroup, oldGroup) => {
-    if (!newGroup || oldGroup === undefined || newGroup === oldGroup) return;
-    const first = classesForGroupe.value[0];
-    if (first != null) wizard.classe = first;
-  },
-);
+/** Groupe choisi dans la liste : la classe repart sur la première du groupe. */
+function onGroupeChange() {
+  const first = classesForGroupe.value[0];
+  if (first != null) wizard.classe = first;
+}
 
 const previewClassification = computed(() =>
   calculateClassification(scoresArrayFromWizardScores(wizard.scores)),
@@ -107,7 +104,12 @@ function validateEstimation() {
             >Groupe
             <AppTooltip :content="groupeClasseTooltipHtml()" variant="result" position="top" />
           </label>
-          <select id="select-groupe" v-model="wizard.groupe" class="book-select book-select-large">
+          <select
+            id="select-groupe"
+            v-model="wizard.groupe"
+            class="book-select"
+            @change="onGroupeChange"
+          >
             <option v-for="g in groupes" :key="g" :value="g">
               {{ GROUPE_SELECT_LABELS[g] ?? g }}
             </option>
@@ -118,11 +120,7 @@ function validateEstimation() {
             >Classe
             <AppTooltip :content="groupeClasseTooltipHtml()" variant="result" position="top" />
           </label>
-          <select
-            id="select-classe"
-            v-model.number="wizard.classe"
-            class="book-select book-select-large"
-          >
+          <select id="select-classe" v-model.number="wizard.classe" class="book-select">
             <option v-for="c in classesForGroupe" :key="c" :value="c">
               {{ c }}
             </option>
