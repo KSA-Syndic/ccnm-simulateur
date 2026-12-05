@@ -205,17 +205,17 @@ function validateEstimation() {
   flex-direction: column;
   align-items: center;
   padding: 25px 20px;
-  background: var(--body-background);
-  border: 2px solid var(--gray-300);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-background);
+  border: 2px solid var(--charte-color-neutral-300);
+  border-radius: var(--charte-radius-none);
   cursor: pointer;
-  transition: var(--transition-fast);
+  transition: var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
   text-align: center;
 }
 
 .choice-card:hover {
-  border-color: var(--color-primary);
-  background: var(--color-primary-bg);
+  border-color: var(--charte-color-primary);
+  background: var(--charte-color-primary-tint);
 }
 
 .choice-icon {
@@ -231,7 +231,7 @@ function validateEstimation() {
 
 .choice-desc {
   font-size: 0.85rem;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
 }
 
 /* Classification directe (Étape 1B) */
@@ -254,8 +254,8 @@ function validateEstimation() {
   justify-content: center;
   gap: 15px;
   padding: 20px;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-neutral-100);
+  border-radius: var(--charte-radius-none);
   margin-bottom: 25px;
 }
 
@@ -271,8 +271,8 @@ function validateEstimation() {
   justify-content: center;
   gap: 15px;
   padding: 15px;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-neutral-100);
+  border-radius: var(--charte-radius-none);
   margin: 20px 0;
   flex-wrap: wrap;
 }
@@ -290,18 +290,18 @@ function validateEstimation() {
 
 .score-mini .score-label {
   font-size: 0.85rem;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
 }
 
 .score-mini .score-value {
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--charte-color-primary);
 }
 
 .score-mini .score-max {
   font-size: 0.85rem;
-  color: var(--gray-400);
+  color: var(--charte-color-text-muted);
 }
 
 .roulettes-container {
@@ -315,18 +315,18 @@ function validateEstimation() {
 
 .score-label {
   font-weight: 600;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
 }
 
 .score-value {
   font-size: 2rem;
   font-weight: 700;
-  color: var(--color-link);
+  color: var(--charte-color-primary);
 }
 
 .score-max {
   font-size: 1.2rem;
-  color: var(--gray-400);
+  color: var(--charte-color-text-muted);
 }
 
 @media (max-width: 768px) {

@@ -53,11 +53,11 @@ function openPrivacy() {
 /* Footer */
 .simulator-footer {
   padding: 20px 24px;
-  background: var(--gray-100);
+  background: var(--charte-color-neutral-100);
   text-align: center;
   font-size: 0.8rem;
   line-height: 1.4;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
   min-width: 0;
   overflow-wrap: break-word;
 }
@@ -90,12 +90,12 @@ function openPrivacy() {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: var(--gray-400);
+  background: var(--charte-color-neutral-400);
   flex-shrink: 0;
 }
 
 .simulator-footer .footer-privacy-link {
-  color: var(--color-link);
+  color: var(--charte-color-primary);
   text-decoration: none;
   font-size: inherit;
 }
@@ -141,7 +141,7 @@ function openPrivacy() {
 }
 .footer-disclaimer {
   font-size: 0.9em;
-  color: var(--text-secondary, #666);
+  color: var(--charte-color-text-muted);
 }
 .footer-links {
   margin-top: 0.75rem;

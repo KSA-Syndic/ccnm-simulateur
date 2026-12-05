@@ -40,32 +40,32 @@ const accordTooltipHtml = computed(() => {
 /* Checkbox mise en valeur (accord entreprise) */
 .checkbox-highlight {
   padding: 12px 15px;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
-  border: 2px solid var(--gray-200);
-  transition: var(--transition-fast);
+  background: var(--charte-color-neutral-100);
+  border-radius: var(--charte-radius-none);
+  border: 2px solid var(--charte-color-neutral-200);
+  transition: var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
 }
 
 .checkbox-highlight:hover {
-  background: var(--gray-200);
-  border-color: var(--gray-300);
+  background: var(--charte-color-neutral-200);
+  border-color: var(--charte-color-neutral-300);
 }
 
 .checkbox-highlight:has(input:checked) {
-  background: var(--color-primary-bg);
-  border-color: var(--color-primary);
+  background: var(--charte-color-primary-tint);
+  border-color: var(--charte-color-primary);
 }
 
 .accord-options-panel {
   margin: 1rem 0;
   padding: 1rem 1.25rem;
-  border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--border-color, #e5e7eb);
-  background: var(--gray-50, #f9fafb);
+  border-radius: var(--charte-radius-md);
+  border: 1px solid var(--charte-color-border);
+  background: var(--charte-color-neutral-50);
 }
 .accord-options-muted {
   margin: 0.5rem 0 0;
   font-size: 0.88rem;
-  color: var(--text-secondary, #666);
+  color: var(--charte-color-text-muted);
 }
 </style>

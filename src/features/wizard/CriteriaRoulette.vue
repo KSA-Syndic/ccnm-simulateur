@@ -177,10 +177,10 @@ function labelFor(deg: number): string {
 .roulette-item {
   display: flex;
   flex-direction: column;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-neutral-100);
+  border-radius: var(--charte-radius-none);
   padding: 15px;
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--charte-color-neutral-200);
 }
 
 .roulette-header {
@@ -196,7 +196,7 @@ function labelFor(deg: number): string {
   gap: 8px;
   font-weight: 700;
   font-size: 1rem;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
 }
 
 /* Badge du degré sélectionné */
@@ -204,7 +204,7 @@ function labelFor(deg: number): string {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--color-link);
+  background: var(--charte-color-primary);
   color: white;
   padding: 6px 14px;
   border-radius: 0;
@@ -219,9 +219,9 @@ function labelFor(deg: number): string {
   height: auto;
   min-height: 5.5em;
   overflow: hidden;
-  border-radius: var(--border-radius);
+  border-radius: var(--charte-radius-none);
   background: white;
-  border: 2px solid var(--gray-300);
+  border: 2px solid var(--charte-color-neutral-300);
   cursor: pointer;
   user-select: none;
 }
@@ -256,9 +256,9 @@ function labelFor(deg: number): string {
   left: 50%;
   width: 12em;
   transform: translateX(-50%);
-  background: var(--color-primary-bg);
-  border-left: 2px solid var(--color-primary);
-  border-right: 2px solid var(--color-primary);
+  background: var(--charte-color-primary-tint);
+  border-left: 2px solid var(--charte-color-primary);
+  border-right: 2px solid var(--charte-color-primary);
   pointer-events: none;
   z-index: 1;
 }
@@ -267,7 +267,7 @@ function labelFor(deg: number): string {
 .roulette-scroll {
   display: flex;
   align-items: stretch;
-  transition: transform var(--transition-normal);
+  transition: transform var(--charte-motion-duration-normal) var(--charte-motion-easing-standard);
   min-height: 100%;
   /* Laisse passer les clics vers les chevrons (souvent au-dessus en empilement sur mobile) */
   pointer-events: none;
@@ -283,7 +283,7 @@ function labelFor(deg: number): string {
   width: 12em;
   padding: 0.6em 1em;
   text-align: center;
-  transition: var(--transition-fast);
+  transition: var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
   flex-shrink: 0;
   pointer-events: auto;
 }
@@ -291,32 +291,32 @@ function labelFor(deg: number): string {
 .roulette-value .degree-number {
   font-size: 1.4em;
   font-weight: 700;
-  color: var(--gray-400);
+  color: var(--charte-color-text-muted);
   margin-bottom: 0.2em;
   flex-shrink: 0;
   line-height: 1.2;
-  transition: var(--transition-fast);
+  transition: var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
 }
 
 .roulette-value .degree-text {
   font-size: 0.85em;
   line-height: 1.5;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   padding-bottom: 0.15em;
-  transition: var(--transition-fast);
+  transition: var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
 }
 
 .roulette-value.selected .degree-number {
-  color: var(--color-link);
+  color: var(--charte-color-primary);
   font-size: 1.6em;
 }
 
 .roulette-value.selected .degree-text {
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
   font-weight: 600;
 }
 
@@ -325,15 +325,15 @@ function labelFor(deg: number): string {
   margin-top: 12px;
   padding: 12px 15px;
   background: white;
-  border-radius: var(--border-radius);
-  border-left: 3px solid var(--color-link);
+  border-radius: var(--charte-radius-none);
+  border-left: 3px solid var(--charte-color-primary);
 }
 
 .roulette-full-description p {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.5;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
 }
 
 @media (max-width: 768px) {
@@ -394,7 +394,7 @@ function labelFor(deg: number): string {
   background: transparent;
   cursor: pointer;
   opacity: 0.7;
-  transition: var(--transition-fast);
+  transition: var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
 }
 
 .roulette-chevron:hover {
@@ -422,11 +422,11 @@ function labelFor(deg: number): string {
 }
 
 .roulette-chevron.chevron-up::before {
-  border-right: 12px solid var(--color-link);
+  border-right: 12px solid var(--charte-color-primary);
 }
 
 .roulette-chevron.chevron-down::before {
-  border-left: 12px solid var(--color-link);
+  border-left: 12px solid var(--charte-color-primary);
 }
 
 .roulette-value {

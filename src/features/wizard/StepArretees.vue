@@ -488,8 +488,8 @@ async function onPdfGenerate(data: ExportDocumentsPayload) {
 .arretees-base-info {
   margin: 20px 0;
   padding: 20px;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-neutral-100);
+  border-radius: var(--charte-radius-none);
 }
 
 /* Courbe interactive pour saisie des salaires */
@@ -497,8 +497,8 @@ async function onPdfGenerate(data: ExportDocumentsPayload) {
   margin: 30px 0;
   padding: 25px;
   background: white;
-  border-radius: var(--border-radius);
-  border: 1px solid var(--gray-200);
+  border-radius: var(--charte-radius-none);
+  border: 1px solid var(--charte-color-neutral-200);
   position: relative;
 }
 
@@ -508,20 +508,20 @@ async function onPdfGenerate(data: ExportDocumentsPayload) {
 }
 
 .curve-help {
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
   font-size: 0.9rem;
   margin-bottom: 20px;
   line-height: 1.6;
 }
 
 .curve-help kbd {
-  background: var(--gray-100);
-  border: 1px solid var(--gray-300);
+  background: var(--charte-color-neutral-100);
+  border: 1px solid var(--charte-color-neutral-300);
   border-radius: 0;
   padding: 2px 6px;
   font-family: monospace;
   font-size: 0.85em;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
 }
 
 .curve-host {
@@ -538,20 +538,20 @@ async function onPdfGenerate(data: ExportDocumentsPayload) {
 
 .curve-progress {
   text-align: center;
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
   font-size: 0.9rem;
   margin-top: 15px;
 }
 
 .curve-progress--reopen {
   cursor: pointer;
-  color: var(--color-link);
+  color: var(--charte-color-primary);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .curve-progress--reopen:hover {
-  color: var(--color-primary-dark);
+  color: var(--charte-color-primary-strong);
 }
 
 .curve-progress-reopen-hint {
@@ -568,7 +568,7 @@ async function onPdfGenerate(data: ExportDocumentsPayload) {
 /* Frise chronologique - Style calendrier */
 
 .timeline-help {
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
   font-size: 0.9rem;
   margin-bottom: 20px;
   line-height: 1.5;
@@ -576,7 +576,7 @@ async function onPdfGenerate(data: ExportDocumentsPayload) {
 
 /* Aide courte sous un champ de formulaire */
 .field-hint {
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
   font-size: 0.85rem;
   margin: 6px 0 0;
   line-height: 1.4;
@@ -618,7 +618,7 @@ async function onPdfGenerate(data: ExportDocumentsPayload) {
   margin-top: 1rem;
 }
 .curve-help {
-  color: var(--text-secondary, #666);
+  color: var(--charte-color-text-muted);
   font-size: 0.9em;
 }
 .bulk-action {
@@ -634,7 +634,7 @@ async function onPdfGenerate(data: ExportDocumentsPayload) {
 }
 .timeline-help {
   margin: 0.5rem 0 0;
-  color: var(--gray-600, #666);
+  color: var(--charte-color-neutral-600);
 }
 .arretees-results-anchor {
   scroll-margin-top: 1.25rem;

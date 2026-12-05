@@ -144,7 +144,7 @@ defineExpose({ show });
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.5;
-  color: var(--text-secondary, #555);
+  color: var(--charte-color-text-muted);
 }
 
 .letter-toggle {
@@ -158,7 +158,7 @@ defineExpose({ show });
   gap: 1.35rem;
   margin-top: 0.15rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--border-subtle, #e5e5e5);
+  border-top: 1px solid var(--charte-color-border-subtle);
 }
 
 .letter-fields .form-group {

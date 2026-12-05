@@ -180,21 +180,21 @@ function onTauxActiviteBlocked() {
 /* Conditions de travail (collapsible) */
 .conditions-details {
   margin-top: 20px;
-  border: 1px solid var(--gray-200);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--charte-color-neutral-200);
+  border-radius: var(--charte-radius-none);
 }
 
 .conditions-details summary {
   padding: 12px 15px;
   cursor: pointer;
   font-weight: 500;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-neutral-100);
+  border-radius: var(--charte-radius-none);
 }
 
 .conditions-details[open] summary {
-  border-radius: var(--border-radius) var(--border-radius) 0 0;
-  border-bottom: 1px solid var(--gray-200);
+  border-radius: var(--charte-radius-none) var(--charte-radius-none) 0 0;
+  border-bottom: 1px solid var(--charte-color-neutral-200);
 }
 
 .conditions-content {

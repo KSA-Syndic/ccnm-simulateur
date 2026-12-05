@@ -1,29 +1,8 @@
-/* ============================================
-   Simulateur Classification Métallurgie 2024
-   Styles CSS — Charte CFDT orange
-   ============================================ */
-
-/* Reset & Base */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+/* Styles partagés du simulateur. Couleurs, polices et base : charte commune (@ksa-syndic/charte). */
 
 body {
-  font-family:
-    'Inter',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    'Helvetica Neue',
-    Arial,
-    sans-serif;
-  background: var(--gray-100);
-  color: var(--body-font-color);
+  background: var(--charte-color-neutral-100);
   line-height: 1.6;
-  margin: 0;
   padding: 20px;
 }
 
@@ -31,8 +10,8 @@ body {
 .simulator-container {
   max-width: 900px;
   margin: 0 auto;
-  background: var(--body-background);
-  border: 1px solid var(--gray-200);
+  background: var(--charte-color-background);
+  border: 1px solid var(--charte-color-neutral-200);
   overflow: hidden;
 }
 
@@ -45,7 +24,7 @@ body.iframe-mode {
 body.iframe-mode .simulator-container {
   box-shadow: none;
   border-radius: 0;
-  background: var(--body-background);
+  background: var(--charte-color-background);
 }
 
 body.iframe-mode .simulator-container.iframe-container {
@@ -53,12 +32,12 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .progress-step.active .progress-dot {
-  background: var(--color-primary);
+  background: var(--charte-color-primary);
   color: white;
 }
 
 .progress-step.active .progress-label {
-  color: var(--color-primary);
+  color: var(--charte-color-primary);
   font-weight: 600;
 }
 
@@ -84,12 +63,12 @@ body.iframe-mode .simulator-container.iframe-container {
 .step-content h2 {
   margin: 0 0 8px 0;
   font-size: 1.3rem;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
 }
 
 .step-subtitle {
   margin: 0 0 25px 0;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
   font-size: 0.95rem;
 }
 
@@ -124,7 +103,7 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .input-unit {
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
   font-size: 0.9rem;
 }
 
@@ -175,7 +154,7 @@ body.iframe-mode .simulator-container.iframe-container {
   gap: 15px;
   margin-top: 25px;
   padding-top: 20px;
-  border-top: 1px solid var(--gray-200);
+  border-top: 1px solid var(--charte-color-neutral-200);
 }
 
 .step-actions .book-btn {
@@ -190,7 +169,7 @@ body.iframe-mode .simulator-container.iframe-container {
 
 .month-btn.active {
   background: rgba(255, 255, 255, 0.95);
-  color: var(--color-primary-dark);
+  color: var(--charte-color-primary-strong);
 }
 
 /* Switch 12/13 mois verrouillé par l'accord (reste cliquable pour afficher le message) */
@@ -202,8 +181,8 @@ body.iframe-mode .simulator-container.iframe-container {
 /* Détails du calcul (collapsible) – style de référence pour étape 3 et arriérés */
 .result-details-toggle {
   margin: 15px 0;
-  border: 1px solid var(--gray-200);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--charte-color-neutral-200);
+  border-radius: var(--charte-radius-none);
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
@@ -280,8 +259,8 @@ body.iframe-mode .simulator-container.iframe-container {
     margin: 16px 0;
     padding: 14px;
     border: none;
-    border-top: 1px solid var(--gray-200);
-    border-bottom: 1px solid var(--gray-200);
+    border-top: 1px solid var(--charte-color-neutral-200);
+    border-bottom: 1px solid var(--charte-color-neutral-200);
     border-radius: 0;
   }
   #step-4 .salary-curve-container h3 {
@@ -391,9 +370,9 @@ body.iframe-mode .simulator-container.iframe-container {
 
 /* Contenu résumé arriérés – même style que .result-details étape 3 */
 .arretees-summary.result-details {
-  background: var(--gray-100);
+  background: var(--charte-color-neutral-100);
   padding: 0 15px 15px;
-  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  border-radius: 0 0 var(--charte-radius-none) var(--charte-radius-none);
   margin-bottom: 0;
 }
 
@@ -415,7 +394,7 @@ body.iframe-mode .simulator-container.iframe-container {
   justify-content: space-between;
   align-items: center;
   padding: 10px 0;
-  border-bottom: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--charte-color-neutral-200);
 }
 .arretees-summary.result-details .result-detail-item:last-child,
 .arretees-summary.result-details .result-detail-item.total-row {
@@ -426,10 +405,10 @@ body.iframe-mode .simulator-container.iframe-container {
   font-size: 1.15rem;
   margin-top: 15px;
   padding-top: 15px;
-  border-top: 2px solid var(--gray-300);
+  border-top: 2px solid var(--charte-color-neutral-300);
 }
 .arretees-summary.result-details .result-detail-item.total-row .result-detail-value {
-  color: var(--color-link);
+  color: var(--charte-color-primary);
   font-size: 1.3rem;
 }
 
@@ -437,9 +416,9 @@ body.iframe-mode .simulator-container.iframe-container {
 .arretees-accordion-summary:not(.result-details-toggle),
 .arretees-accordion-detail:not(.result-details-toggle) {
   margin-bottom: 12px;
-  border: 1px solid var(--gray-200);
-  border-radius: var(--border-radius);
-  background: var(--gray-50);
+  border: 1px solid var(--charte-color-neutral-200);
+  border-radius: var(--charte-radius-none);
+  background: var(--charte-color-neutral-50);
 }
 
 .result-details-toggle.arretees-accordion-summary,
@@ -450,8 +429,8 @@ body.iframe-mode .simulator-container.iframe-container {
 /* Détail par période : même fond et padding que "Détail du calcul" étape 3 */
 .arretees-details-table.result-details {
   padding: 0 15px 15px;
-  background: var(--gray-100);
-  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  background: var(--charte-color-neutral-100);
+  border-radius: 0 0 var(--charte-radius-none) var(--charte-radius-none);
 }
 
 @keyframes evolution-augmentation-pulse {
@@ -471,7 +450,7 @@ body.iframe-mode .simulator-container.iframe-container {
   align-items: center;
   gap: 5px;
   padding: 15px 30px;
-  background: var(--color-primary);
+  background: var(--charte-color-primary);
 }
 
 .classification-badge .groupe {
@@ -497,13 +476,13 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .statut-badge.non-cadre {
-  background: var(--color-primary-bg);
-  color: var(--color-primary-dark);
+  background: var(--charte-color-primary-tint);
+  color: var(--charte-color-primary-strong);
 }
 
 .statut-badge.cadre {
   background: rgba(22, 163, 74, 0.08);
-  color: var(--color-success);
+  color: var(--charte-color-success);
 }
 
 /* Modalités de paie */
@@ -517,13 +496,13 @@ body.iframe-mode .simulator-container.iframe-container {
   gap: 8px;
   margin-bottom: 8px;
   font-weight: 600;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
 }
 
 .result-details {
   padding: 20px;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-neutral-100);
+  border-radius: var(--charte-radius-none);
   text-align: left;
 }
 
@@ -532,7 +511,7 @@ body.iframe-mode .simulator-container.iframe-container {
   justify-content: space-between;
   align-items: flex-start;
   padding: 8px 0;
-  border-bottom: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--charte-color-neutral-200);
   gap: 0.75em;
 }
 
@@ -547,7 +526,7 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .result-detail-item.total-row {
-  border-top: 2px solid var(--gray-300);
+  border-top: 2px solid var(--charte-color-neutral-300);
   border-bottom: none;
   padding-top: 12px;
   margin-top: 8px;
@@ -568,7 +547,7 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 /* Rétablir le séparateur après la dernière sous-ligne SMH du groupe */
 .result-detail-item.smh-sub-line:has(+ .result-detail-item:not(.smh-sub-line)) {
-  border-bottom: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--charte-color-neutral-200);
 }
 .result-detail-item.smh-sub-line .result-detail-label {
   font-style: italic;
@@ -578,7 +557,7 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .result-detail-label {
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
   display: inline-flex;
   flex: 1 1 auto;
   min-width: 0;
@@ -597,14 +576,14 @@ body.iframe-mode .simulator-container.iframe-container {
 
 .result-detail-value {
   font-weight: 600;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
   flex: 0 0 auto;
   white-space: nowrap;
   text-align: right;
 }
 
 .result-detail-value.positive {
-  color: var(--color-success);
+  color: var(--charte-color-success);
 }
 
 /* Composants hugo book */
@@ -616,7 +595,7 @@ body.iframe-mode .simulator-container.iframe-container {
   gap: 10px;
   padding: 12px 24px;
   border: none;
-  border-radius: var(--border-radius);
+  border-radius: var(--charte-radius-none);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -634,12 +613,12 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .book-btn.btn-primary {
-  background: var(--color-primary);
+  background: var(--charte-color-primary);
   color: white;
 }
 
 .book-btn.btn-primary:hover {
-  background: var(--color-primary-dark);
+  background: var(--charte-color-primary-strong);
 }
 
 .book-btn.btn-primary:active {
@@ -647,19 +626,19 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .book-btn.btn-secondary {
-  background: var(--body-background);
-  color: var(--gray-500);
-  border: 2px solid var(--gray-300);
+  background: var(--charte-color-background);
+  color: var(--charte-color-text-muted);
+  border: 2px solid var(--charte-color-neutral-300);
 }
 
 .book-btn.btn-secondary:hover {
-  background: var(--gray-100);
-  border-color: var(--gray-400);
-  color: var(--body-font-color);
+  background: var(--charte-color-neutral-100);
+  border-color: var(--charte-color-neutral-400);
+  color: var(--charte-color-text);
 }
 
 .book-btn.btn-secondary:active {
-  background: var(--gray-200);
+  background: var(--charte-color-neutral-200);
 }
 
 /* Icônes dans les boutons */
@@ -681,25 +660,25 @@ body.iframe-mode .simulator-container.iframe-container {
 .book-select {
   width: 100%;
   padding: 10px 15px;
-  border: 1px solid var(--gray-300);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--charte-color-neutral-300);
+  border-radius: var(--charte-radius-none);
   font-size: 1rem;
   background: white;
-  color: var(--body-font-color);
-  transition: var(--transition-fast);
+  color: var(--charte-color-text);
+  transition: var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
 }
 
 .book-input:focus,
 .book-select:focus {
   outline: none;
-  border-color: var(--color-link);
-  box-shadow: 0 0 0 2px var(--color-primary-border);
+  border-color: var(--charte-color-primary);
+  box-shadow: 0 0 0 2px var(--charte-color-primary-border);
 }
 
 /* Hints / Alertes */
 .book-hint {
   padding: 15px 20px;
-  border-radius: var(--border-radius);
+  border-radius: var(--charte-radius-none);
   margin-top: 20px;
 }
 
@@ -712,18 +691,18 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .book-hint.info {
-  background: var(--color-primary-bg);
-  border-left: 4px solid var(--color-info);
+  background: var(--charte-color-primary-tint);
+  border-left: 4px solid var(--charte-color-primary);
 }
 
 .book-hint.warning {
   background: rgba(202, 138, 4, 0.08);
-  border-left: 4px solid var(--color-warning);
+  border-left: 4px solid var(--charte-color-warning);
 }
 
 .book-hint.success {
   background: rgba(22, 163, 74, 0.06);
-  border-left: 4px solid var(--color-success);
+  border-left: 4px solid var(--charte-color-success);
 }
 
 /* Responsive */
@@ -815,8 +794,8 @@ body.iframe-mode .simulator-container.iframe-container {
 .conditions-details .conditions-autres-modalites {
   margin: 12px -15px 0;
   width: calc(100% + 30px);
-  border: 1px solid var(--gray-200);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--charte-color-neutral-200);
+  border-radius: var(--charte-radius-none);
   box-sizing: border-box;
 }
 
@@ -828,13 +807,13 @@ body.iframe-mode .simulator-container.iframe-container {
   gap: 10px;
   cursor: pointer;
   font-weight: 500;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
 }
 
 .checkbox-label input[type='checkbox'] {
   width: 18px;
   height: 18px;
-  accent-color: var(--color-link);
+  accent-color: var(--charte-color-primary);
   cursor: pointer;
 }
 
@@ -847,14 +826,14 @@ body.iframe-mode .simulator-container.iframe-container {
   margin-top: 8px;
   margin-left: 28px;
   padding: 10px;
-  background: var(--body-background);
+  background: var(--charte-color-background);
   border-radius: 0;
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--charte-color-neutral-200);
 }
 
 .sub-field label {
   font-size: 0.85rem;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
   margin-bottom: 4px;
   display: block;
 }

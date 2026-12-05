@@ -64,19 +64,19 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown));
 
 <style scoped>
 .app-modal {
-  border: var(--modal-border-width) solid var(--modal-border-color);
-  border-radius: var(--modal-radius);
+  border: var(--charte-border-width) solid var(--charte-color-border-strong);
+  border-radius: var(--charte-radius-md);
   padding: 0;
   max-width: min(90vw, 560px);
   width: 100%;
-  box-shadow: var(--modal-shadow);
+  box-shadow: var(--charte-shadow-modal);
   outline: none;
 }
 .app-modal::backdrop {
-  background: var(--modal-backdrop-bg);
+  background: var(--charte-color-overlay-backdrop);
 }
 .app-modal__inner {
-  padding: var(--modal-padding);
+  padding: var(--charte-space-lg);
 }
 .app-modal__body {
   min-width: 0;
@@ -99,7 +99,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown));
   cursor: pointer;
   line-height: 1;
   padding: 0.25rem;
-  color: var(--text-secondary, #666);
+  color: var(--charte-color-text-muted);
 }
 .app-modal__footer {
   margin-top: 1.25rem;

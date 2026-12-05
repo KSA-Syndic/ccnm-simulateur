@@ -71,9 +71,9 @@ defineExpose({ show });
 <style scoped>
 .privacy-feedback {
   font-weight: 600;
-  color: var(--color-success-text, #166534);
+  color: var(--charte-color-success-text);
 }
 .privacy-external-link {
-  color: var(--color-primary, #c2410c);
+  color: var(--charte-color-primary);
 }
 </style>

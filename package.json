@@ -53,6 +53,7 @@
   },
   "dependencies": {
     "@floating-ui/dom": "^1.7.6",
+    "@ksa-syndic/charte": "github:KSA-Syndic/charte#v1.0.0",
     "chart.js": "^4.5.1",
     "decimal.js": "^10.6.0",
     "jspdf": "^4.2.1",

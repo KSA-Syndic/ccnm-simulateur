@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   drawPdfAutoTable,
   importPdfAutoTable,
+  PDF_COULEURS,
   pdfEcartCell,
   sanitizePdfAutoTableOptions,
   sanitizePdfStandardFontText,
@@ -23,11 +24,11 @@ describe('pdfEcartCell', () => {
   it('formate signe et couleur selon le signe de l’écart', () => {
     const positif = pdfEcartCell(1200) as { content: string; styles: { textColor: number[] } };
     expect(positif.content).toMatch(/^\+ /);
-    expect(positif.styles.textColor).toEqual([200, 50, 50]);
+    expect(positif.styles.textColor).toEqual(PDF_COULEURS.arrieres);
 
     const negatif = pdfEcartCell(-500) as { content: string; styles: { textColor: number[] } };
     expect(negatif.content).toMatch(/^- /);
-    expect(negatif.styles.textColor).toEqual([50, 130, 70]);
+    expect(negatif.styles.textColor).toEqual(PDF_COULEURS.surplus);
 
     const zero = pdfEcartCell(0) as { content: string };
     expect(zero.content).toBe('0 €');

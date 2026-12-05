@@ -415,9 +415,9 @@ defineExpose({
   background: white;
   padding: 20px;
   padding-top: 36px;
-  border-radius: var(--border-radius);
+  border-radius: var(--charte-radius-none);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--charte-color-primary);
   z-index: 2;
   min-width: 280px;
   max-width: min(320px, 92vw);
@@ -432,7 +432,11 @@ defineExpose({
   bottom: -34px;
   width: 2px;
   height: 34px;
-  background: linear-gradient(to bottom, var(--color-primary), var(--color-primary-light));
+  background: linear-gradient(
+    to bottom,
+    var(--charte-color-primary),
+    var(--charte-color-primary-soft)
+  );
   transform: translateX(-50%);
   border-radius: 1px;
 }
@@ -452,8 +456,8 @@ defineExpose({
   min-height: 36px;
   padding: 0;
   border: none;
-  background: var(--gray-100);
-  color: var(--gray-600);
+  background: var(--charte-color-neutral-100);
+  color: var(--charte-color-neutral-600);
   font-size: 1.5rem;
   line-height: 1;
   border-radius: 50%;
@@ -469,8 +473,8 @@ defineExpose({
 
 .floating-block-close:hover,
 .floating-block-close:focus {
-  background: var(--gray-200);
-  color: var(--body-font-color);
+  background: var(--charte-color-neutral-200);
+  color: var(--charte-color-text);
 }
 
 @media (pointer: fine) {
@@ -501,7 +505,7 @@ defineExpose({
   gap: 8px;
   margin-bottom: 12px;
   font-weight: 600;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
   font-size: 1rem;
 }
 
@@ -512,7 +516,7 @@ defineExpose({
 .floating-hint {
   margin: 8px 0 0 0;
   font-size: 0.85rem;
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
   text-align: center;
 }
 
@@ -523,7 +527,7 @@ defineExpose({
   margin-top: 6px;
   font-size: 0.72rem;
   line-height: 1.25;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
 }
 
 .floating-hint--compact .floating-hint-line {
@@ -531,8 +535,8 @@ defineExpose({
 }
 
 .floating-hint kbd {
-  background: var(--gray-100);
-  border: 1px solid var(--gray-300);
+  background: var(--charte-color-neutral-100);
+  border: 1px solid var(--charte-color-neutral-300);
   border-radius: 0;
   padding: 2px 6px;
   font-family: monospace;
@@ -578,7 +582,11 @@ defineExpose({
   width: 2px;
   height: 34px;
   transform: translateX(-50%);
-  background: linear-gradient(to bottom, var(--color-primary), var(--color-primary-light));
+  background: linear-gradient(
+    to bottom,
+    var(--charte-color-primary),
+    var(--charte-color-primary-soft)
+  );
   border-radius: 1px;
   pointer-events: none;
   z-index: 13;
@@ -597,7 +605,7 @@ defineExpose({
   width: 22px;
   height: 22px;
   margin: -11px 0 0 -11px;
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--charte-color-primary);
   border-radius: 50%;
   opacity: 0;
   transform: scale(0.6);
@@ -611,10 +619,10 @@ defineExpose({
   width: 10px;
   height: 10px;
   margin: -5px 0 0 -5px;
-  background: var(--color-primary);
+  background: var(--charte-color-primary);
   border: 2px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--color-primary-border);
+  box-shadow: 0 0 0 2px var(--charte-color-primary-border);
   opacity: 0;
 }
 

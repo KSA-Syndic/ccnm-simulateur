@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { ref, watch, onBeforeUnmount, nextTick, computed } from 'vue';
-import { createChart, type ChartType } from '../../infra/adapters/chartjs';
+import {
+  COULEURS_GRAPHIQUE,
+  createChart,
+  transparence,
+  type ChartType,
+} from '../../infra/adapters/chartjs';
 import { storeToRefs } from 'pinia';
 import { useRemunerationStore } from '@/stores/remuneration';
 import {
@@ -96,8 +101,8 @@ async function dessiner() {
       {
         label: salaryLabel,
         data: salaryLine.map((p) => p.salary),
-        borderColor: '#2563eb',
-        backgroundColor: 'rgba(37, 99, 235, 0.15)',
+        borderColor: COULEURS_GRAPHIQUE.salaire,
+        backgroundColor: transparence(COULEURS_GRAPHIQUE.salaire, 0.15),
         fill: true,
         tension: 0.3,
         borderWidth: 2,
@@ -107,8 +112,8 @@ async function dessiner() {
       {
         label: inflationLabel,
         data: inflLine.map((p) => p.salary),
-        borderColor: '#dc2626',
-        backgroundColor: 'rgba(220, 38, 38, 0.1)',
+        borderColor: COULEURS_GRAPHIQUE.inflation,
+        backgroundColor: transparence(COULEURS_GRAPHIQUE.inflation, 0.1),
         fill: true,
         tension: 0.3,
         borderWidth: 2,
@@ -276,8 +281,8 @@ onBeforeUnmount(() => {
 /* Évolution (collapsible) */
 .evolution-details {
   margin: 0;
-  border: 1px solid var(--gray-200);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--charte-color-neutral-200);
+  border-radius: var(--charte-radius-none);
 }
 
 .evolution-details-wrap {
@@ -317,7 +322,7 @@ onBeforeUnmount(() => {
   gap: 12px 18px;
   margin-bottom: 12px;
   font-size: 0.85rem;
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
 }
 
 .evolution-controls label {
@@ -345,9 +350,9 @@ onBeforeUnmount(() => {
 .evolution-augmentation-field--prompt {
   padding: 6px 10px;
   margin: -6px -10px;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--border-radius);
-  background: var(--color-primary-bg);
+  border: 2px solid var(--charte-color-primary);
+  border-radius: var(--charte-radius-none);
+  background: var(--charte-color-primary-tint);
   animation: evolution-augmentation-pulse 1.6s ease-in-out 3;
 }
 
@@ -361,11 +366,11 @@ onBeforeUnmount(() => {
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.45;
-  color: var(--gray-800);
+  color: var(--charte-color-neutral-800);
   white-space: normal;
   background: #fff;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--border-radius);
+  border: 2px solid var(--charte-color-primary);
+  border-radius: var(--charte-radius-none);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   animation: fadeIn 0.35s ease-out;
 }
@@ -376,13 +381,13 @@ onBeforeUnmount(() => {
   top: 100%;
   left: 1.25rem;
   border: 8px solid transparent;
-  border-top-color: var(--color-primary);
+  border-top-color: var(--charte-color-primary);
 }
 
 .evolution-panel {
-  background: var(--gray-100);
-  border: 1px solid var(--gray-300);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-neutral-100);
+  border: 1px solid var(--charte-color-neutral-300);
+  border-radius: var(--charte-radius-none);
   padding: 15px;
   margin-top: 10px;
   animation: fadeIn 0.2s ease;
@@ -393,9 +398,9 @@ onBeforeUnmount(() => {
   width: auto;
   padding: 4px 8px;
   font-size: 0.85rem;
-  border: 1px solid var(--gray-300);
-  border-radius: var(--border-radius);
-  background: var(--body-background);
+  border: 1px solid var(--charte-color-neutral-300);
+  border-radius: var(--charte-radius-none);
+  background: var(--charte-color-background);
 }
 
 .book-input-small {
@@ -403,8 +408,8 @@ onBeforeUnmount(() => {
   width: 60px;
   padding: 4px 8px;
   font-size: 0.85rem;
-  border: 1px solid var(--gray-300);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--charte-color-neutral-300);
+  border-radius: var(--charte-radius-none);
   text-align: center;
 }
 
@@ -412,15 +417,15 @@ onBeforeUnmount(() => {
   position: relative;
   height: 220px;
   width: 100%;
-  background: var(--body-background);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-background);
+  border-radius: var(--charte-radius-none);
   padding: 10px;
 }
 
 .evolution-summary {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid var(--gray-200);
+  border-top: 1px solid var(--charte-color-neutral-200);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -432,12 +437,12 @@ onBeforeUnmount(() => {
 .evolution-summary .evolution-summary-text {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
   line-height: 1.4;
 }
 
 .evolution-summary .data-source {
-  color: var(--gray-400);
+  color: var(--charte-color-text-muted);
   font-size: 0.75rem;
 }
 

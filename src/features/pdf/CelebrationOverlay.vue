@@ -215,9 +215,9 @@ onUnmounted(() => {
   padding: 28px 32px;
   max-width: 380px;
   width: 90%;
-  border: var(--modal-border-width) solid var(--modal-border-color);
-  border-radius: var(--modal-radius);
-  box-shadow: var(--modal-shadow);
+  border: var(--charte-border-width) solid var(--charte-color-border-strong);
+  border-radius: var(--charte-radius-md);
+  box-shadow: var(--charte-shadow-modal);
   text-align: center;
 }
 
@@ -240,7 +240,7 @@ onUnmounted(() => {
   width: 48px;
   height: 48px;
   margin: 0 auto 14px;
-  background: var(--color-primary, #e15c12);
+  background: var(--charte-color-primary);
   color: #fff;
   display: flex;
   align-items: center;
@@ -255,19 +255,19 @@ onUnmounted(() => {
 .celebration-overlay .celebration-card .celebration-title {
   margin: 0 0 8px;
   font-size: 1.25rem;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
 }
 
 .celebration-overlay .celebration-card .celebration-text {
   margin: 0 0 12px;
   font-size: 0.95rem;
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
 }
 
 .celebration-overlay .celebration-card .celebration-hint {
   margin: 0 0 20px;
   font-size: 0.85rem;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
 }
 
 .celebration-overlay .celebration-card .celebration-actions {

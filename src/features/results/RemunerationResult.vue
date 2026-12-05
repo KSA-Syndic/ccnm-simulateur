@@ -279,7 +279,7 @@ function selectNbMois(target: 12 | 13) {
 .result-card-caption {
   display: block;
   margin-top: 10px;
-  color: var(--gray-400);
+  color: var(--charte-color-text-muted);
   font-size: 0.78rem;
   letter-spacing: 0.02em;
 }
@@ -293,7 +293,7 @@ function selectNbMois(target: 12 | 13) {
 .result-card {
   text-align: center;
   padding: 30px 20px;
-  border-radius: var(--border-radius);
+  border-radius: var(--charte-radius-none);
   margin: 20px 0;
 }
 
@@ -354,7 +354,7 @@ function selectNbMois(target: 12 | 13) {
 .result-card {
   background: white;
   padding: 30px;
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--charte-color-neutral-200);
   text-align: center;
 }
 
@@ -365,7 +365,7 @@ function selectNbMois(target: 12 | 13) {
 .result-label {
   display: block;
   font-size: 0.9rem;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
   margin-bottom: 5px;
 }
 
@@ -373,7 +373,7 @@ function selectNbMois(target: 12 | 13) {
   display: block;
   font-size: 2.5rem;
   font-weight: 700;
-  color: var(--color-success);
+  color: var(--charte-color-success);
 }
 
 .result-detail-label-text {
@@ -383,14 +383,14 @@ function selectNbMois(target: 12 | 13) {
 
 .result-monthly {
   padding-top: 15px;
-  border-top: 2px dashed var(--gray-300);
+  border-top: 2px dashed var(--charte-color-neutral-300);
 }
 
 .result-value-secondary {
   display: block;
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--charte-color-primary);
 }
 
 @media (max-width: 768px) {

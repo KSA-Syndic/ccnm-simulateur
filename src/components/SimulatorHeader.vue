@@ -103,7 +103,7 @@ const tooltipHtml = computed(() => {
 <style scoped>
 /* Header */
 .simulator-header {
-  background: var(--color-primary);
+  background: var(--charte-color-primary);
   color: white;
   padding: 20px;
   text-align: center;

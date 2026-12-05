@@ -218,7 +218,7 @@ defineExpose({ showSyndicatPrompt });
 }
 
 .syndicat-compose {
-  border: 1px solid var(--gray-200, #e5e7eb);
+  border: 1px solid var(--charte-color-neutral-200);
   border-radius: 10px;
   overflow: hidden;
   background: #fff;
@@ -230,15 +230,15 @@ defineExpose({ showSyndicatPrompt });
   align-items: center;
   gap: 0.35rem;
   padding: 0.55rem 0.85rem;
-  background: var(--gray-100, #f3f4f6);
-  border-bottom: 1px solid var(--gray-200, #e5e7eb);
+  background: var(--charte-color-neutral-100);
+  border-bottom: 1px solid var(--charte-color-neutral-200);
 }
 
 .syndicat-compose-dot {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: var(--gray-300, #d1d5db);
+  background: var(--charte-color-neutral-300);
 }
 
 .syndicat-compose-row {
@@ -247,12 +247,12 @@ defineExpose({ showSyndicatPrompt });
   gap: 0.5rem 0.75rem;
   align-items: baseline;
   padding: 0.65rem 0.9rem;
-  border-bottom: 1px solid var(--gray-100, #f3f4f6);
+  border-bottom: 1px solid var(--charte-color-neutral-100);
   font-size: 0.9rem;
 }
 
 .syndicat-compose-label {
-  color: var(--gray-500, #6b7280);
+  color: var(--charte-color-text-muted);
   font-weight: 600;
   font-size: 0.82rem;
   text-transform: uppercase;
@@ -260,7 +260,7 @@ defineExpose({ showSyndicatPrompt });
 }
 
 .syndicat-compose-value {
-  color: var(--body-font-color, #333);
+  color: var(--charte-color-text);
   font-weight: 500;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -274,19 +274,19 @@ defineExpose({ showSyndicatPrompt });
   font-size: inherit;
   font-family: inherit;
   line-height: inherit;
-  color: var(--color-hyperlink);
+  color: var(--charte-color-link);
   text-decoration: underline;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 .syndicat-compose-mailto:hover {
-  color: var(--color-hyperlink-hover);
+  color: var(--charte-color-link-hover);
   text-decoration: underline;
 }
 
 .syndicat-compose-mailto:focus-visible {
-  outline: 2px solid var(--color-hyperlink);
+  outline: 2px solid var(--charte-color-link);
   outline-offset: 2px;
 }
 
@@ -308,7 +308,7 @@ defineExpose({ showSyndicatPrompt });
 
 .syndicat-compose-attachments {
   padding: 0.75rem 0.9rem;
-  border-bottom: 1px solid var(--gray-100, #f3f4f6);
+  border-bottom: 1px solid var(--charte-color-neutral-100);
 }
 
 .syndicat-compose-attachments .syndicat-compose-label {
@@ -330,8 +330,8 @@ defineExpose({ showSyndicatPrompt });
   align-items: center;
   gap: 0.55rem;
   padding: 0.45rem 0.55rem;
-  background: var(--gray-50, #f9fafb);
-  border: 1px solid var(--gray-200, #e5e7eb);
+  background: var(--charte-color-neutral-50);
+  border: 1px solid var(--charte-color-neutral-200);
   border-radius: 6px;
 }
 
@@ -364,13 +364,13 @@ defineExpose({ showSyndicatPrompt });
 .syndicat-compose-pj-name {
   font-size: 0.88rem;
   font-weight: 500;
-  color: var(--body-font-color, #333);
+  color: var(--charte-color-text);
 }
 
 .syndicat-compose-pj-hint {
   margin: 0.5rem 0 0;
   font-size: 0.78rem;
-  color: var(--gray-500, #6b7280);
+  color: var(--charte-color-text-muted);
   line-height: 1.4;
   overflow-wrap: break-word;
   word-break: break-word;
@@ -378,14 +378,14 @@ defineExpose({ showSyndicatPrompt });
 
 .syndicat-compose-actions {
   padding: 0.85rem 0.9rem 1rem;
-  background: var(--gray-50, #f9fafb);
+  background: var(--charte-color-neutral-50);
 }
 
 .syndicat-compose-open-label {
   margin: 0 0 0.6rem;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--gray-500, #6b7280);
+  color: var(--charte-color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
@@ -405,9 +405,9 @@ defineExpose({ showSyndicatPrompt });
   font-size: 0.9rem;
   font-weight: 600;
   font-family: inherit;
-  color: var(--body-font-color, #333);
+  color: var(--charte-color-text);
   background: #fff;
-  border: 1px solid var(--gray-300, #d1d5db);
+  border: 1px solid var(--charte-color-neutral-300);
   border-radius: 8px;
   cursor: pointer;
   text-decoration: none;
@@ -421,12 +421,12 @@ defineExpose({ showSyndicatPrompt });
 }
 
 .syndicat-webmail-btn:hover {
-  border-color: var(--gray-400, #9ca3af);
+  border-color: var(--charte-color-neutral-400);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .syndicat-webmail-btn:focus-visible {
-  outline: 2px solid var(--color-link, #e15c12);
+  outline: 2px solid var(--charte-color-primary);
   outline-offset: 2px;
 }
 

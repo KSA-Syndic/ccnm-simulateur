@@ -43,8 +43,8 @@ const visibleSteps = computed(() =>
   align-items: flex-start;
   justify-content: center;
   padding: 20px 30px;
-  background: var(--gray-100);
-  border-bottom: 1px solid var(--gray-200);
+  background: var(--charte-color-neutral-100);
+  border-bottom: 1px solid var(--charte-color-neutral-200);
 }
 
 .progress-step {
@@ -53,7 +53,7 @@ const visibleSteps = computed(() =>
   align-items: center;
   gap: 5px;
   cursor: default;
-  transition: var(--transition-fast);
+  transition: var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
 }
 
 .progress-step.clickable {
@@ -70,16 +70,16 @@ const visibleSteps = computed(() =>
   justify-content: center;
   width: 36px;
   height: 36px;
-  background: var(--gray-300);
-  color: var(--gray-500);
+  background: var(--charte-color-neutral-300);
+  color: var(--charte-color-text-muted);
   border-radius: 50%;
   font-weight: 600;
   font-size: 0.95rem;
-  transition: var(--transition-normal);
+  transition: var(--charte-motion-duration-normal) var(--charte-motion-easing-standard);
 }
 
 .progress-step.completed .progress-dot {
-  background: var(--color-success);
+  background: var(--charte-color-success);
   color: white;
 }
 
@@ -94,27 +94,27 @@ const visibleSteps = computed(() =>
 
 .progress-label {
   font-size: 0.75rem;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
   font-weight: 500;
-  transition: var(--transition-fast);
+  transition: var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
 }
 
 .progress-step.completed .progress-label {
-  color: var(--color-success);
+  color: var(--charte-color-success);
 }
 
 .progress-line {
   flex: 1;
   height: 3px;
-  background: var(--gray-300);
+  background: var(--charte-color-neutral-300);
   margin: 0 10px;
   margin-top: 16px; /* Centre sur le dot (36px/2 - 3px/2) */
   max-width: 60px;
-  transition: var(--transition-normal);
+  transition: var(--charte-motion-duration-normal) var(--charte-motion-easing-standard);
 }
 
 .progress-line.completed {
-  background: var(--color-success);
+  background: var(--charte-color-success);
 }
 
 @media (max-width: 768px) {

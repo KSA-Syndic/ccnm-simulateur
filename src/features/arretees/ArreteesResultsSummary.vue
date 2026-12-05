@@ -178,20 +178,20 @@ const legalContent = computed(() =>
   margin-top: 0;
   margin-bottom: 15px;
   font-size: 1.1rem;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
 }
 
 /* Résultats arriérés : aligné sur la section résultat rémunération */
 .arretees-results {
   margin-top: 24px;
   padding-top: 24px;
-  border-top: 2px solid var(--gray-200);
+  border-top: 2px solid var(--charte-color-neutral-200);
 }
 
 .arretees-results-card {
   background: white;
   padding: 30px;
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--charte-color-neutral-200);
   margin-bottom: 20px;
 }
 
@@ -199,7 +199,7 @@ const legalContent = computed(() =>
   margin: 0 0 20px 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
   text-align: center;
 }
 
@@ -208,16 +208,16 @@ const legalContent = computed(() =>
   padding: 16px;
   font-size: 1.1rem;
   font-weight: 500;
-  color: var(--color-success);
+  color: var(--charte-color-success);
   text-align: center;
   background: rgba(22, 163, 74, 0.06);
-  border-radius: var(--border-radius);
+  border-radius: var(--charte-radius-none);
 }
 
 .arretees-details-table {
   background: white;
-  border: 1px solid var(--gray-200);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--charte-color-neutral-200);
+  border-radius: var(--charte-radius-none);
   overflow: hidden;
 }
 
@@ -258,10 +258,10 @@ const legalContent = computed(() =>
   padding: 10px 0 12px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  border-bottom: 2px solid var(--gray-200);
+  border-bottom: 2px solid var(--charte-color-neutral-200);
   align-items: center;
 }
 
@@ -289,7 +289,7 @@ const legalContent = computed(() =>
   gap: 8px 10px;
   padding: 8px 0;
   font-size: 1rem;
-  border-bottom: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--charte-color-neutral-200);
   align-items: center;
 }
 
@@ -299,12 +299,12 @@ const legalContent = computed(() =>
 
 .arretees-detail-row-elegant .detail-periode {
   font-weight: 500;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
   text-align: left;
 }
 
 .arretees-detail-row-elegant .detail-montants-inline {
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
   text-align: center;
 }
 
@@ -315,30 +315,30 @@ const legalContent = computed(() =>
 
 /* Arriérés (sous-paiement) en rouge */
 .detail-row-arretees .detail-diff-value {
-  color: var(--color-danger);
+  color: var(--charte-color-danger);
 }
 
 /* Mois positif (conforme ou surplus) en vert */
 .detail-row-positif .detail-diff-value {
-  color: var(--color-success);
+  color: var(--charte-color-success);
 }
 
 .detail-periode {
   font-weight: 600;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
   text-transform: capitalize;
 }
 
 .detail-diff-value {
   font-weight: 700;
-  color: var(--color-link);
+  color: var(--charte-color-primary);
   font-size: 1.05rem;
 }
 
 .arretees-legal-info {
   background: rgba(202, 138, 4, 0.06);
-  border: 1px solid var(--color-warning);
-  border-radius: var(--border-radius);
+  border: 1px solid var(--charte-color-warning);
+  border-radius: var(--charte-radius-none);
   padding: 15px;
   margin: 15px 0;
   font-size: 0.9rem;
@@ -372,7 +372,7 @@ const legalContent = computed(() =>
   display: block;
   font-size: 0.85em;
   font-weight: 400;
-  color: var(--gray-600, #666);
+  color: var(--charte-color-neutral-600);
   margin-top: 0.15rem;
 }
 .arretees-export-action {

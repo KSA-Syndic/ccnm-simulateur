@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { estPetitEcran } from '@/utils/media';
 import { ref, onMounted, watch, onBeforeUnmount, computed } from 'vue';
-import { createChart, type ChartConfiguration, type ChartType } from '../../infra/adapters/chartjs';
+import {
+  COULEURS_GRAPHIQUE as C,
+  createChart,
+  transparence,
+  type ChartConfiguration,
+  type ChartType,
+} from '../../infra/adapters/chartjs';
 import { useArreteesStore } from '../../stores/arretees';
 import { formatMoney } from '../../domain/utils/format';
 import { getChartPointCoordsInWrapper } from './chartPointCoords';
@@ -26,9 +32,9 @@ function buildChartData() {
   const highlight = ci >= 0;
   const pointColors = periodes.map((p, i) => {
     if (p.salaireVerse != null && p.salaireVerse > 0) {
-      return highlight && i === ci ? '#2e7d32' : '#4caf50';
+      return highlight && i === ci ? C.saisiCourant : C.saisi;
     }
-    return highlight && i === ci ? '#f57c00' : '#ff9800';
+    return highlight && i === ci ? C.aSaisirCourant : C.aSaisir;
   });
   return {
     labels: periodes.map((p) => p.label),
@@ -36,8 +42,8 @@ function buildChartData() {
       {
         label: 'Salaire réel saisi',
         data: periodes.map((p) => (p.salaireVerse === undefined ? null : p.salaireVerse)),
-        borderColor: '#4caf50',
-        backgroundColor: 'rgba(76, 175, 80, 0.1)',
+        borderColor: C.saisi,
+        backgroundColor: transparence(C.saisi, 0.1),
         pointBackgroundColor: pointColors,
         pointBorderColor: pointColors,
         pointBorderWidth: periodes.map((_, i) => (highlight && i === ci ? 3 : 1)),
@@ -50,8 +56,8 @@ function buildChartData() {
       {
         label: 'Salaire dû',
         data: periodes.map((p) => p.salaireDu || 0),
-        borderColor: '#2196f3',
-        backgroundColor: 'rgba(33, 150, 243, 0.1)',
+        borderColor: C.du,
+        backgroundColor: transparence(C.du, 0.1),
         pointRadius: 3,
         pointHoverRadius: 5,
         borderWidth: 2,
@@ -109,7 +115,7 @@ async function drawChart() {
           position: 'top',
           align: 'center',
           labels: {
-            color: '#4b5563',
+            color: C.legende,
             usePointStyle: true,
             pointStyle: 'line',
             boxWidth: compact ? 10 : 14,
@@ -220,8 +226,8 @@ onBeforeUnmount(() => {
   height: 400px;
   margin: 20px 0;
   padding: 10px;
-  background: var(--gray-50);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-neutral-50);
+  border-radius: var(--charte-radius-none);
   overflow: visible; /* Permettre au bloc flottant de dépasser */
 }
 

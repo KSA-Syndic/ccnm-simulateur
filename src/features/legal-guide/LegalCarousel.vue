@@ -112,8 +112,8 @@ function onKeydown(e: KeyboardEvent) {
   margin-bottom: 20px;
   padding: 15px;
   background: white;
-  border-left: 4px solid var(--color-link);
-  border-radius: var(--border-radius);
+  border-left: 4px solid var(--charte-color-primary);
+  border-radius: var(--charte-radius-none);
   transition: all 0.3s ease;
 }
 
@@ -123,7 +123,7 @@ function onKeydown(e: KeyboardEvent) {
 
 .legal-step h4 {
   margin-top: 0;
-  color: var(--color-link);
+  color: var(--charte-color-primary);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -135,7 +135,7 @@ function onKeydown(e: KeyboardEvent) {
   justify-content: center;
   width: 28px;
   height: 28px;
-  background: var(--color-link);
+  background: var(--charte-color-primary);
   color: white;
   border-radius: 50%;
   font-weight: 700;
@@ -144,7 +144,7 @@ function onKeydown(e: KeyboardEvent) {
 
 .legal-step-content {
   margin-top: 10px;
-  color: var(--gray-700);
+  color: var(--charte-color-neutral-700);
   line-height: 1.6;
 }
 
@@ -161,7 +161,7 @@ function onKeydown(e: KeyboardEvent) {
 
 .carousel-btn {
   background: white;
-  border: 1px solid var(--gray-300);
+  border: 1px solid var(--charte-color-neutral-300);
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -170,13 +170,13 @@ function onKeydown(e: KeyboardEvent) {
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
   padding: 0;
 }
 
 .carousel-btn:hover:not(:disabled) {
-  background: var(--color-link);
-  border-color: var(--color-link);
+  background: var(--charte-color-primary);
+  border-color: var(--charte-color-primary);
   color: white;
   transform: scale(1.05);
 }
@@ -188,7 +188,7 @@ function onKeydown(e: KeyboardEvent) {
 
 .carousel-counter {
   font-weight: 600;
-  color: var(--gray-700);
+  color: var(--charte-color-neutral-700);
   font-size: 0.95rem;
   min-width: 50px;
   text-align: center;
@@ -210,9 +210,9 @@ function onKeydown(e: KeyboardEvent) {
 .legal-guide-section {
   margin: 32px 0;
   padding: 28px;
-  background: var(--gray-100);
+  background: var(--charte-color-neutral-100);
   border-radius: 0;
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--charte-color-neutral-200);
   box-shadow: none;
 }
 
@@ -228,14 +228,14 @@ function onKeydown(e: KeyboardEvent) {
   gap: 16px;
   margin-bottom: 24px;
   padding-bottom: 20px;
-  border-bottom: 2px solid var(--color-link);
+  border-bottom: 2px solid var(--charte-color-primary);
 }
 
 .legal-guide-title {
   margin: 0;
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -273,7 +273,7 @@ function onKeydown(e: KeyboardEvent) {
   gap: 12px;
   margin: 0 0 16px 0;
   font-size: 1.05rem;
-  color: var(--color-link);
+  color: var(--charte-color-primary);
 }
 
 .legal-guide-content .legal-step-number {
@@ -282,7 +282,7 @@ function onKeydown(e: KeyboardEvent) {
   justify-content: center;
   width: 28px;
   height: 28px;
-  background: var(--color-primary);
+  background: var(--charte-color-primary);
   color: white;
   border-radius: 50%;
   font-size: 0.9rem;
@@ -292,7 +292,7 @@ function onKeydown(e: KeyboardEvent) {
 .legal-guide-content .legal-step-content {
   font-size: 0.95rem;
   line-height: 1.6;
-  color: var(--gray-700);
+  color: var(--charte-color-neutral-700);
 }
 
 @media (max-width: 768px) {

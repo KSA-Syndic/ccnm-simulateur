@@ -119,26 +119,26 @@ const hintBlocks = computed(() => {
 .result-disclaimer {
   font-size: 0.85rem;
   line-height: 1.45;
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
   margin: 0 0 16px;
   padding: 12px 14px;
-  background: var(--gray-100);
-  border-left: 3px solid var(--color-primary);
+  background: var(--charte-color-neutral-100);
+  border-left: 3px solid var(--charte-color-primary);
 }
 
 /* Carte de vérification arriérés (Étape 3) */
 .arretees-check-card {
   margin: 20px 0;
   padding: 25px;
-  background: var(--color-primary-bg);
-  border: 2px solid var(--color-primary);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-primary-tint);
+  border: 2px solid var(--charte-color-primary);
+  border-radius: var(--charte-radius-none);
   text-align: center;
 }
 
 .arretees-check-text {
   margin: 0 0 10px 0;
-  color: var(--body-font-color);
+  color: var(--charte-color-text);
   font-size: 0.95rem;
   line-height: 1.6;
 }

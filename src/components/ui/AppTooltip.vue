@@ -224,7 +224,7 @@ onUnmounted(() => {
 <style scoped>
 .tooltip-fade-enter-active,
 .tooltip-fade-leave-active {
-  transition: opacity var(--transition-fast, 150ms ease);
+  transition: opacity var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
 }
 .tooltip-fade-enter-from,
 .tooltip-fade-leave-to {

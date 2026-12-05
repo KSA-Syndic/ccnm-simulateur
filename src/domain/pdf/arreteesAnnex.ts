@@ -25,6 +25,7 @@ import { getTerritoirePoint } from '../remuneration/pointTerritorial';
 import { MOIS_LONGS, todayFrLong } from '../utils/date';
 import type { ExportDocumentsPayload } from './exportDocumentsPayload';
 import {
+  PDF_COULEURS,
   PDF_MARGIN_MM,
   addPdfFooter,
   checkPdfPageBreak,
@@ -159,37 +160,37 @@ export function renderArreteesAnnex(
 
   doc.setFontSize(14);
   doc.setFont('helvetica', 'bold');
-  doc.setTextColor(30, 30, 30);
+  doc.setTextColor(...PDF_COULEURS.texte);
   doc.text('Annexe — Rappel de salaire / arriérés', pw / 2, y, { align: 'center' });
   y += 7;
   doc.setFontSize(10);
   doc.setFont('helvetica', 'normal');
-  doc.setTextColor(80, 80, 80);
+  doc.setTextColor(...PDF_COULEURS.secondaire);
   doc.text('Détail indicatif des écarts par période (simulateur)', pw / 2, y, {
     align: 'center',
   });
   y += 8;
   doc.setFontSize(9);
-  doc.setTextColor(0, 0, 0);
+  doc.setTextColor(...PDF_COULEURS.texte);
   for (const line of smhHeaderLines()) {
     doc.text(line, pw / 2, y, { align: 'center' });
     y += 4;
   }
-  doc.setTextColor(60, 60, 60);
+  doc.setTextColor(...PDF_COULEURS.titre);
   doc.text(`Document établi le ${todayFrLong()}`, PDF_MARGIN_MM, y);
   y += 6;
-  doc.setDrawColor(200, 200, 200);
+  doc.setDrawColor(...PDF_COULEURS.trait);
   doc.line(PDF_MARGIN_MM, y, pw - PDF_MARGIN_MM, y);
   y += 8;
 
   doc.setFontSize(11);
   doc.setFont('helvetica', 'bold');
-  doc.setTextColor(55, 65, 81);
+  doc.setTextColor(...PDF_COULEURS.titre);
   doc.text('1. Informations du contrat (saisie assistant)', PDF_MARGIN_MM, y);
   y += 7;
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
-  doc.setTextColor(0, 0, 0);
+  doc.setTextColor(...PDF_COULEURS.texte);
 
   const contractRows: [string, string][] = [];
   if (data.infos.nom) contractRows.push(['Salarié', sanitizePdfStandardFontText(data.infos.nom)]);
@@ -326,7 +327,7 @@ export function renderArreteesAnnex(
   y = docWithPageBreak(doc, y, 40);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.setTextColor(55, 65, 81);
+  doc.setTextColor(...PDF_COULEURS.titre);
   doc.text('2. Paramètres de calcul (moteur simulateur)', PDF_MARGIN_MM, y);
   y += 6;
   y =
@@ -336,7 +337,7 @@ export function renderArreteesAnnex(
       theme: 'striped',
       styles: { fontSize: 7.5, cellPadding: 1.5 },
       columnStyles: { 0: { fontStyle: 'bold', cellWidth: 52 } },
-      headStyles: { fillColor: [249, 250, 251] },
+      headStyles: { fillColor: PDF_COULEURS.fondEntete },
       margin: { left: PDF_MARGIN_MM, right: PDF_MARGIN_MM },
     }) + 8;
 
@@ -344,7 +345,7 @@ export function renderArreteesAnnex(
     y = docWithPageBreak(doc, y, 35);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.setTextColor(55, 65, 81);
+    doc.setTextColor(...PDF_COULEURS.titre);
     doc.text("Synthèse accord d'entreprise (paramètres)", PDF_MARGIN_MM, y);
     y += 6;
     const accordExtra: [string, string][] = [];
@@ -390,7 +391,7 @@ export function renderArreteesAnnex(
           body: primeBody,
           theme: 'grid',
           styles: { fontSize: 7 },
-          headStyles: { fillColor: [74, 144, 217] },
+          headStyles: { fillColor: PDF_COULEURS.enteteTableau },
           margin: { left: PDF_MARGIN_MM, right: PDF_MARGIN_MM },
         }) + 8;
     } else {
@@ -411,12 +412,12 @@ export function renderArreteesAnnex(
   y = docWithPageBreak(doc, y, 45);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.setTextColor(55, 65, 81);
+  doc.setTextColor(...PDF_COULEURS.titre);
   doc.text('3. Méthodologie (rappel)', PDF_MARGIN_MM, y);
   y += 6;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
-  doc.setTextColor(40, 40, 40);
+  doc.setTextColor(...PDF_COULEURS.texte);
 
   const p1 = scopeSmhSeul
     ? `Principe (Art. 140 CCNM, indicatif) : le SMH s'apprécie notamment sur l'année civile. L'assiette SMH du moteur inclut (éléments actifs) : ${inclusTxt}. Éléments exclus (actifs) : ${exclusTxt}.`
@@ -441,12 +442,12 @@ export function renderArreteesAnnex(
   y = docWithPageBreak(doc, y, 30);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);
-  doc.setTextColor(55, 65, 81);
+  doc.setTextColor(...PDF_COULEURS.titre);
   doc.text('4. Références juridiques (indicatif)', PDF_MARGIN_MM, y);
   y += 6;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
-  doc.setTextColor(40, 40, 40);
+  doc.setTextColor(...PDF_COULEURS.texte);
   const legalLines = doc.splitTextToSize(
     sanitizePdfStandardFontText(LEGAL_SNIPPET_INDICATIF),
     textW,
@@ -461,7 +462,7 @@ export function renderArreteesAnnex(
   y = docWithPageBreak(doc, y, 32);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
-  doc.setTextColor(55, 65, 81);
+  doc.setTextColor(...PDF_COULEURS.titre);
   doc.text(
     sanitizePdfStandardFontText(PDF_RESOURCES_LABELS.pdfResourcesSectionTitle),
     PDF_MARGIN_MM,
@@ -470,7 +471,7 @@ export function renderArreteesAnnex(
   y += 5;
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
-  doc.setTextColor(40, 40, 40);
+  doc.setTextColor(...PDF_COULEURS.texte);
 
   const resourceRows: [string, string][] = [
     [
@@ -509,12 +510,12 @@ export function renderArreteesAnnex(
   y = docWithPageBreak(doc, y, 35);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.setTextColor(55, 65, 81);
+  doc.setTextColor(...PDF_COULEURS.titre);
   doc.text('6. Résumé (périodes avec salaire versé renseigné)', PDF_MARGIN_MM, y);
   y += 6;
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
-  doc.setTextColor(0, 0, 0);
+  doc.setTextColor(...PDF_COULEURS.texte);
   y =
     drawPdfAutoTable(doc, autoTable, {
       startY: y,
@@ -540,7 +541,7 @@ export function renderArreteesAnnex(
   y = docWithPageBreak(doc, y, 25);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(11);
-  doc.setTextColor(55, 65, 81);
+  doc.setTextColor(...PDF_COULEURS.titre);
   doc.text('7. Détail par période', PDF_MARGIN_MM, y);
   y += 6;
 
@@ -560,7 +561,7 @@ export function renderArreteesAnnex(
       head: [['Période', 'Salaire dû', 'Salaire versé', 'Écart']],
       body: tableData,
       theme: 'grid',
-      headStyles: { fillColor: [74, 144, 217] },
+      headStyles: { fillColor: PDF_COULEURS.enteteTableau },
       styles: { fontSize: 8, overflow: 'linebreak' },
       columnStyles: {
         1: { halign: 'right' },
@@ -572,7 +573,7 @@ export function renderArreteesAnnex(
   } else {
     doc.setFontSize(9);
     doc.setFont('helvetica', 'italic');
-    doc.setTextColor(120, 120, 120);
+    doc.setTextColor(...PDF_COULEURS.secondaire);
     doc.text('Aucune période avec salaire versé renseigné.', PDF_MARGIN_MM, y);
   }
 

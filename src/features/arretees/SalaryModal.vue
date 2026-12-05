@@ -75,7 +75,7 @@ defineExpose({ show });
   align-items: center;
   gap: 0.15rem 0.5rem;
   padding: 0.35rem 0;
-  border-bottom: 1px solid var(--gray-200, #ebebeb);
+  border-bottom: 1px solid var(--charte-color-neutral-200);
 }
 .salary-modal-row:last-child {
   border-bottom: none;
@@ -93,7 +93,7 @@ defineExpose({ show });
 .salary-modal-due {
   grid-column: 1 / -1;
   margin: 0;
-  color: var(--text-secondary, #666);
+  color: var(--charte-color-text-muted);
   font-size: 0.78rem;
   line-height: 1.3;
 }

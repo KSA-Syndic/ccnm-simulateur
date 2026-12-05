@@ -12,15 +12,15 @@
   z-index: 10050;
   margin: 0;
   padding: 0.6rem 0.9rem;
-  background: var(--tooltip-bg);
-  color: var(--tooltip-text);
-  border: 1px solid var(--tooltip-border);
-  border-radius: var(--radius-md);
+  background: var(--charte-color-background-inverse);
+  color: var(--charte-color-text-inverse);
+  border: 1px solid var(--charte-color-border-inverse);
+  border-radius: var(--charte-radius-md);
   font-size: 0.82rem;
   line-height: 1.45;
   max-width: min(420px, calc(100vw - 16px));
   width: max-content;
-  box-shadow: var(--tooltip-shadow);
+  box-shadow: var(--charte-shadow-tooltip);
   pointer-events: auto;
   text-align: left;
 }
@@ -30,7 +30,7 @@
 }
 
 .app-tooltip-popper .app-tooltip__content a.tooltip-link {
-  color: var(--tooltip-text);
+  color: var(--charte-color-text-inverse);
   text-decoration: underline;
   font-weight: 600;
 }
@@ -79,10 +79,10 @@
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: var(--gray-600);
+  color: var(--charte-color-neutral-600);
   cursor: help;
   vertical-align: middle;
-  transition: color var(--transition-fast);
+  transition: color var(--charte-motion-duration-fast) var(--charte-motion-easing-standard);
 }
 
 .app-tooltip-trigger svg {
@@ -94,7 +94,7 @@
 .app-tooltip-trigger:hover,
 .app-tooltip-trigger:focus-visible {
   background: transparent;
-  color: var(--color-primary);
+  color: var(--charte-color-primary);
   outline: none;
 }
 
@@ -116,7 +116,7 @@
 /* Liens dans infobulles et contenus riches */
 .app-tooltip-popper .app-tooltip__content a.tooltip-link,
 .app-tooltip-popper .app-tooltip__content a[href] {
-  color: var(--color-link);
+  color: var(--charte-color-primary);
   text-decoration: underline;
   font-weight: 600;
 }

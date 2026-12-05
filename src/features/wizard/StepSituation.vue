@@ -244,8 +244,8 @@ function onAncienneteBlockedByMax() {
   justify-content: space-between;
   gap: 10px;
   padding: 12px 15px;
-  background: var(--gray-100);
-  border-radius: var(--border-radius);
+  background: var(--charte-color-neutral-100);
+  border-radius: var(--charte-radius-none);
   margin-bottom: 20px;
   font-size: 0.9rem;
 }
@@ -260,7 +260,7 @@ function onAncienneteBlockedByMax() {
 .btn-link {
   background: none;
   border: none;
-  color: var(--color-link);
+  color: var(--charte-color-primary);
   cursor: pointer;
   font-size: 0.85rem;
   padding: 0;
@@ -292,13 +292,13 @@ function onAncienneteBlockedByMax() {
 .cadre-debutant-smh {
   margin: 0.75rem 0 0;
   font-size: 0.92rem;
-  color: var(--text-secondary, #444);
+  color: var(--charte-color-text-muted);
 }
 .cadre-debutant {
   margin-top: 0.75rem;
   padding: 0.75rem 1rem;
-  border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--border-color, #e5e7eb);
-  background: var(--gray-50, #f9fafb);
+  border-radius: var(--charte-radius-md);
+  border: 1px solid var(--charte-color-border);
+  background: var(--charte-color-neutral-50);
 }
 </style>

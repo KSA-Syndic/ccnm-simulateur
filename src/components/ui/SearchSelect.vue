@@ -182,7 +182,7 @@ watch(filtered, () => {
 
 .search-select--open .search-select__input {
   cursor: text;
-  border-color: var(--color-primary);
+  border-color: var(--charte-color-primary);
 }
 
 .search-select__current-meta {
@@ -191,7 +191,7 @@ watch(filtered, () => {
   right: 12px;
   transform: translateY(-50%);
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--charte-color-primary);
   pointer-events: none;
 }
 
@@ -207,7 +207,7 @@ watch(filtered, () => {
   overflow-y: auto;
   list-style: none;
   background: white;
-  border: 1px solid var(--color-primary-border);
+  border: 1px solid var(--charte-color-primary-border);
 }
 
 .search-select__option {
@@ -217,15 +217,15 @@ watch(filtered, () => {
   gap: 12px;
   padding: 8px 12px;
   cursor: pointer;
-  border-bottom: 1px solid var(--gray-100);
+  border-bottom: 1px solid var(--charte-color-neutral-100);
 }
 
 .search-select__option--active {
-  background: var(--color-primary-bg);
+  background: var(--charte-color-primary-tint);
 }
 
 .search-select__option--selected .search-select__label {
-  color: var(--color-primary);
+  color: var(--charte-color-primary);
 }
 
 .search-select__text {
@@ -240,7 +240,7 @@ watch(filtered, () => {
 
 .search-select__detail {
   font-size: 0.8rem;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
 }
 
 .search-select__meta {
@@ -251,6 +251,6 @@ watch(filtered, () => {
 
 .search-select__empty {
   padding: 10px 12px;
-  color: var(--gray-500);
+  color: var(--charte-color-text-muted);
 }
 </style>

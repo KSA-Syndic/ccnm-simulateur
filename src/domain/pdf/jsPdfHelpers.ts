@@ -1,3 +1,4 @@
+import { get, toRgb } from '@ksa-syndic/charte';
 import type { CellInput, RowInput, UserOptions } from 'jspdf-autotable';
 import { formatMoney } from '../utils/format';
 import { roundToCents } from '../utils/rounding';
@@ -8,13 +9,23 @@ export const PDF_MARGIN_MM = 20;
 /** Zone réservée au pied de page (disclaimer + numéro) — évite le chevauchement avec autoTable. */
 const PDF_FOOTER_RESERVE_MM = 34;
 
-/** Arriérés (dû > versé) — couleur d’accentuation PDF. */
-const PDF_ECART_COLOR_ARRETEES: [number, number, number] = [200, 50, 50];
+type Rvb = [number, number, number];
+const rvb = (token: Parameters<typeof get>[0]): Rvb => {
+  const [r, g, b] = toRgb(String(get(token)));
+  return [r, g, b];
+};
 
-/** Trop-perçu (dû < versé) — couleur d’accentuation PDF. */
-const PDF_ECART_COLOR_SURPLUS: [number, number, number] = [50, 130, 70];
-
-const PDF_ECART_COLOR_ZERO: [number, number, number] = [100, 100, 100];
+/** Couleurs de l'annexe PDF, issues de la charte commune. */
+export const PDF_COULEURS = {
+  texte: rvb('color.text.default'),
+  titre: rvb('color.neutral.700'),
+  secondaire: rvb('color.text.muted'),
+  trait: rvb('color.border.strong'),
+  enteteTableau: rvb('color.primary.strong'),
+  fondEntete: rvb('color.background.subtle'),
+  arrieres: rvb('color.danger.text'),
+  surplus: rvb('color.success.text'),
+} as const;
 
 interface PdfDocWithAutoTable {
   lastAutoTable?: { finalY: number };
@@ -128,18 +139,18 @@ export function pdfEcartCell(ecart: number, opts?: { bold?: boolean }): CellInpu
   if (n > 0) {
     return {
       content: sanitizePdfStandardFontText(`+ ${formatMoney(n)}`),
-      styles: { ...base, textColor: PDF_ECART_COLOR_ARRETEES },
+      styles: { ...base, textColor: PDF_COULEURS.arrieres },
     };
   }
   if (n < 0) {
     return {
       content: sanitizePdfStandardFontText(`- ${formatMoney(Math.abs(n))}`),
-      styles: { ...base, textColor: PDF_ECART_COLOR_SURPLUS },
+      styles: { ...base, textColor: PDF_COULEURS.surplus },
     };
   }
   return {
     content: '0 €',
-    styles: { ...base, textColor: PDF_ECART_COLOR_ZERO },
+    styles: { ...base, textColor: PDF_COULEURS.secondaire },
   };
 }
 
@@ -193,7 +204,7 @@ export function addPdfFooter(doc: JsPdfLike, disclaimer = PDF_FOOTER_DISCLAIMER)
   for (let i = 1; i <= total; i++) {
     doc.setPage(i);
     doc.setFontSize(7);
-    doc.setTextColor(140, 140, 140);
+    doc.setTextColor(...PDF_COULEURS.secondaire);
     doc.text(sanitizePdfStandardFontText(disclaimer), pw / 2, ph - 20, { align: 'center' });
     doc.text(`Page ${i} / ${total}`, pw / 2, ph - 11, { align: 'center' });
   }

@@ -63,22 +63,22 @@ defineExpose({ addToast });
 }
 .app-toast {
   padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-md, 8px);
+  border-radius: var(--charte-radius-md);
   font-size: 0.9rem;
   color: #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 .app-toast--success {
-  background: var(--color-success, #4caf50);
+  background: var(--charte-color-success);
 }
 .app-toast--warning {
-  background: var(--color-warning, #ff9800);
+  background: var(--charte-color-warning);
 }
 .app-toast--info {
-  background: var(--color-info, #2196f3);
+  background: var(--charte-color-primary);
 }
 .app-toast--error {
-  background: var(--color-error, #f44336);
+  background: var(--charte-color-danger);
 }
 
 .app-toast-enter-active,
