@@ -103,17 +103,17 @@
   margin-left: 5px;
 }
 
-/* Liens dans infobulles et contenus riches */
+/* Liens des infobulles : orange clair, distinct du texte blanc sur le fond sombre (contraste 9:1). */
 .app-tooltip-popper .app-tooltip__content a.tooltip-link,
 .app-tooltip-popper .app-tooltip__content a[href] {
-  color: var(--charte-color-text-inverse);
+  color: var(--charte-color-primary-soft);
   text-decoration: underline;
   font-weight: 600;
 }
 
 .app-tooltip-popper .app-tooltip__content a.tooltip-link:hover,
 .app-tooltip-popper .app-tooltip__content a[href]:hover {
-  opacity: 0.9;
+  color: var(--charte-color-text-inverse);
 }
 
 .app-tooltip-trigger {
