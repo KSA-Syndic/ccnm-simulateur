@@ -22,7 +22,7 @@ import {
 } from '../arretees/timeline';
 import { getBaremeDebutantTranche } from '../remuneration/smh';
 import { getTerritoirePoint } from '../remuneration/pointTerritorial';
-import { MOIS_LONGS, todayFrLong } from '../utils/date';
+import { MOIS_LONGS, parseIsoLocal, todayFrLong } from '../utils/date';
 import type { ExportDocumentsPayload } from './exportDocumentsPayload';
 import {
   PDF_COULEURS,
@@ -67,9 +67,7 @@ const LEGAL_SNIPPET_INDICATIF =
   'Références indicatives (à contrôler sur les textes en vigueur et le dossier) : CCNM Art. 140 et 141 (SMH) ; Code du travail L. 3245-1 (reclassement des salaires, prescription), L. 2254-2 (nullité des clauses inférieures au minimum).';
 
 function formatFrDateSafe(value: string, options?: Intl.DateTimeFormatOptions): string {
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return value;
-  return d.toLocaleDateString('fr-FR', options);
+  return parseIsoLocal(value)?.toLocaleDateString('fr-FR', options) ?? value;
 }
 
 function smhHeaderLines(): string[] {

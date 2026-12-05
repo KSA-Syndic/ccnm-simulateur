@@ -1,3 +1,4 @@
+import { parseIsoLocal } from '../utils/date';
 import { CONSTANTS } from '../config';
 
 interface ArreteesLegalNotes {
@@ -31,7 +32,7 @@ export function buildArreteesLegalNotes(params: {
 }): ArreteesLegalNotes {
   const today = params.today ?? new Date();
   const annees = CONSTANTS.PRESCRIPTION_ANNEES;
-  const rupture = params.dateRupture ? new Date(params.dateRupture) : null;
+  const rupture = parseIsoLocal(params.dateRupture);
   const neg: string[] = [];
   const pos: string[] = [];
 

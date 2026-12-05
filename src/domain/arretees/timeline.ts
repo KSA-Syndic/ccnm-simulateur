@@ -1,6 +1,6 @@
 import { CONSTANTS } from '../config';
 import type { WizardRemunerationInput } from '../remuneration/compute';
-import { getWorkingDaysBetween } from '../utils/date';
+import { getWorkingDaysBetween, parseIsoLocal } from '../utils/date';
 import { roundToEuro } from '../utils/rounding';
 import {
   calculateSalaireMensuelDuPourPeriode,
@@ -43,11 +43,7 @@ function debutFriseMensuelle(dateEmbauche: Date): Date {
 }
 
 /** Date `YYYY-MM-DD` valide, sinon `null`. */
-function parseDate(value: string | null | undefined): Date | null {
-  if (!value) return null;
-  const d = new Date(value);
-  return Number.isNaN(d.getTime()) ? null : d;
-}
+const parseDate = parseIsoLocal;
 
 /** Date de rupture retenue : valide et postérieure (ou égale) à l'embauche, sinon ignorée. */
 export function resolveDateRupture(

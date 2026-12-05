@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { isCompleteIsoDateString } from '../../../src/domain/utils/date';
+import { describe, expect, it, vi } from 'vitest';
+import { fileDateStamp, isCompleteIsoDateString, parseIsoLocal } from '@/domain/utils/date';
 
 describe('isCompleteIsoDateString', () => {
   it('accepte une date ISO complète et crédible', () => {
@@ -16,5 +16,21 @@ describe('isCompleteIsoDateString', () => {
     expect(isCompleteIsoDateString('2019-01')).toBe(false);
     expect(isCompleteIsoDateString('2019-13-01')).toBe(false);
     expect(isCompleteIsoDateString('2019-02-30')).toBe(false);
+  });
+});
+
+describe('parseIsoLocal et fileDateStamp', () => {
+  it('lit AAAA-MM-JJ à minuit heure locale', () => {
+    const d = parseIsoLocal('2025-03-01')!;
+    expect([d.getFullYear(), d.getMonth(), d.getDate(), d.getHours()]).toEqual([2025, 2, 1, 0]);
+    expect(parseIsoLocal('pas une date')).toBeNull();
+    expect(parseIsoLocal('')).toBeNull();
+  });
+
+  it('nom de fichier daté du jour local, même juste après minuit', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 0, 15, 0, 30));
+    expect(fileDateStamp()).toBe('2026-01-15');
+    vi.useRealTimers();
   });
 });

@@ -11,7 +11,7 @@ import {
 import { computeElement } from '../remuneration/engine';
 import { computeSmhAssietteVerif } from '../remuneration/smhConformity';
 import type { ComputeContext, ElementDef, ElementResult } from '../types';
-import { computeSalaireProrataPeriode } from '../utils/date';
+import { computeSalaireProrataPeriode, parseIsoLocal } from '../utils/date';
 import { roundToEuro } from '../utils/rounding';
 
 export interface SalaireMensuelDuCalcule {
@@ -113,7 +113,7 @@ export function calculateSalaireMensuelDuPourPeriode(
   const year = Number(yStr);
   const month = Number(mStr);
   const dateMois = new Date(year, month - 1, 1);
-  const emb = new Date(params.dateEmbauche);
+  const emb = parseIsoLocal(params.dateEmbauche) ?? dateMois;
 
   const prepared = prepareWizardCompute(input, overridesPourMois(dateMois, emb));
   const { ctx, accDoc: agreement } = prepared;
@@ -137,8 +137,8 @@ export function calculateSalaireMensuelDuPourPeriode(
   let salaireMensuelDu = roundToEuro(repartition.mensuelDuBase + repartition.primesVerseesCeMois);
   const memeMois = (d: Date) => d.getFullYear() === year && d.getMonth() === month - 1;
   const estPremierMois = memeMois(emb);
-  const rupture = params.dateRupture ? new Date(params.dateRupture) : null;
-  const estMoisRupture = rupture != null && !Number.isNaN(rupture.getTime()) && memeMois(rupture);
+  const rupture = parseIsoLocal(params.dateRupture);
+  const estMoisRupture = rupture != null && memeMois(rupture);
   if (estPremierMois || estMoisRupture) {
     const debut = estPremierMois ? emb : dateMois;
     const fin = estMoisRupture ? rupture : new Date(year, month, 0);

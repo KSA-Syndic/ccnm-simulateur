@@ -30,6 +30,17 @@ export function isCompleteIsoDateString(
   return date.getFullYear() === y && date.getMonth() === m - 1 && date.getDate() === d;
 }
 
+/**
+ * Date `AAAA-MM-JJ` à minuit heure locale (`new Date('AAAA-MM-JJ')` lit l'heure UTC, ce qui
+ * décale d'un jour à l'ouest de Greenwich) ; autre format : lecture standard. `null` si invalide.
+ */
+export function parseIsoLocal(value: string | null | undefined): Date | null {
+  if (!value) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
+  const d = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(value);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
 export function getWorkingDaysBetween(startDate: Date, endDate: Date): number {
   const start = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate());
   const end = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate());
@@ -87,5 +98,6 @@ export function todayFrLong(): string {
 
 /** Horodatage AAAA-MM-JJ pour les noms de fichiers exportés. */
 export function fileDateStamp(): string {
-  return new Date().toISOString().split('T')[0] ?? '';
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
