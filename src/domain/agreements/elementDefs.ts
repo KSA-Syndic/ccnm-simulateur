@@ -126,7 +126,8 @@ function primeComputeMode(prime: PrimeDef): ComputeMode {
           ? {
               ref: 'accordInputOrState',
               key: prime.stateKeyHeures,
-              defaultIfMissing: heuresParDefaut,
+              // Champ vide : les heures affichées dans le formulaire (resolvePrimeDefaultHours).
+              defaultIfMissing: prime.defaultHeures ?? 0,
             }
           : { ref: 'constant', value: 0 },
         taux: { ref: 'constant', value: prime.valeurAccord },
