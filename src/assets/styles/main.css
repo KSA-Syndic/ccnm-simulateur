@@ -593,14 +593,16 @@ body.iframe-mode .simulator-container.iframe-container {
 
 /* Composants hugo book */
 
-/* Boutons */
+/* Boutons (charte 1.3) : en pilule, mesures button.*, principal orange foncé, secondaire pêche */
 .book-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 24px;
+  justify-content: center;
+  min-height: var(--charte-button-height);
+  gap: var(--charte-button-gap);
+  padding: var(--charte-button-padding-y) var(--charte-button-padding-x);
   border: none;
-  border-radius: var(--charte-radius-none);
+  border-radius: var(--charte-radius-button);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -618,12 +620,12 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .book-btn.btn-primary {
-  background: var(--charte-color-primary);
-  color: white;
+  background: var(--charte-color-button-primary-background);
+  color: var(--charte-color-button-primary-text);
 }
 
 .book-btn.btn-primary:hover {
-  background: var(--charte-color-primary-strong);
+  background: var(--charte-color-button-primary-hover);
 }
 
 .book-btn.btn-primary:active {
@@ -631,19 +633,14 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .book-btn.btn-secondary {
-  background: var(--charte-color-background);
-  color: var(--charte-color-text-muted);
-  border: 2px solid var(--charte-color-neutral-300);
+  background: var(--charte-color-button-secondary-background);
+  color: var(--charte-color-button-secondary-text);
+  border: var(--charte-border-width) solid var(--charte-color-button-secondary-border);
 }
 
 .book-btn.btn-secondary:hover {
-  background: var(--charte-color-neutral-100);
-  border-color: var(--charte-color-neutral-400);
-  color: var(--charte-color-text);
-}
-
-.book-btn.btn-secondary:active {
-  background: var(--charte-color-neutral-200);
+  background: var(--charte-color-button-secondary-hover);
+  border-color: var(--charte-color-button-secondary-border-hover);
 }
 
 /* Icônes dans les boutons */
@@ -680,11 +677,11 @@ body.iframe-mode .simulator-container.iframe-container {
   box-shadow: 0 0 0 2px var(--charte-color-primary-border);
 }
 
-/* Hints / Alertes */
+/* Hints / Alertes (charte 1.3) : angles droits, fond teinté, barre de couleur à gauche */
 .book-hint {
-  padding: 15px 20px;
-  border-radius: var(--charte-radius-none);
-  margin-top: 20px;
+  padding: var(--charte-hint-padding-y) var(--charte-hint-padding-x);
+  border-radius: var(--charte-radius-hint);
+  margin-top: var(--charte-hint-spacing);
 }
 
 .book-hint p {
@@ -697,17 +694,17 @@ body.iframe-mode .simulator-container.iframe-container {
 
 .book-hint.info {
   background: var(--charte-color-info-subtle);
-  border-left: 4px solid var(--charte-color-info);
+  border-left: var(--charte-hint-border-width) solid var(--charte-color-info);
 }
 
 .book-hint.warning {
   background: var(--charte-color-warning-subtle);
-  border-left: 4px solid var(--charte-color-warning);
+  border-left: var(--charte-hint-border-width) solid var(--charte-color-warning);
 }
 
 .book-hint.success {
   background: var(--charte-color-success-subtle);
-  border-left: 4px solid var(--charte-color-success);
+  border-left: var(--charte-hint-border-width) solid var(--charte-color-success);
 }
 
 /* Responsive */

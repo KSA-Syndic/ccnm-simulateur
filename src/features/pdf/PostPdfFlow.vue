@@ -218,11 +218,13 @@ defineExpose({ showSyndicatPrompt });
 }
 
 .syndicat-compose {
-  border: 1px solid var(--charte-color-neutral-200);
-  border-radius: 10px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  /* carte de la charte 1.3 : angles droits, ombre pleine décalée */
+  margin-right: var(--charte-card-offset);
+  margin-bottom: var(--charte-card-offset);
+  border: var(--charte-border-width) solid var(--charte-color-card-border);
+  border-radius: var(--charte-radius-card);
+  background: var(--charte-color-card-background);
+  box-shadow: var(--charte-shadow-card);
 }
 
 .syndicat-compose-toolbar {
@@ -405,10 +407,10 @@ defineExpose({ showSyndicatPrompt });
   font-size: 0.9rem;
   font-weight: 600;
   font-family: inherit;
-  color: var(--charte-color-text);
-  background: #fff;
-  border: 1px solid var(--charte-color-neutral-300);
-  border-radius: 8px;
+  color: var(--charte-color-button-secondary-text);
+  background: var(--charte-color-button-secondary-background);
+  border: var(--charte-border-width) solid var(--charte-color-button-secondary-border);
+  border-radius: var(--charte-radius-button);
   cursor: pointer;
   text-decoration: none;
   box-sizing: border-box;
@@ -421,21 +423,8 @@ defineExpose({ showSyndicatPrompt });
 }
 
 .syndicat-webmail-btn:hover {
-  border-color: var(--charte-color-neutral-400);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-.syndicat-webmail-btn:focus-visible {
-  outline: 2px solid var(--charte-color-primary);
-  outline-offset: 2px;
-}
-
-.syndicat-webmail-btn--gmail:hover {
-  border-color: #4285f4;
-}
-
-.syndicat-webmail-btn--outlook:hover {
-  border-color: #0078d4;
+  background: var(--charte-color-button-secondary-hover);
+  border-color: var(--charte-color-button-secondary-border-hover);
 }
 
 .syndicat-webmail-icon {

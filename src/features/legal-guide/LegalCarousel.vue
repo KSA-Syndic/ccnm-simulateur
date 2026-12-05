@@ -160,8 +160,8 @@ function onKeydown(e: KeyboardEvent) {
 /* Carrousel juridique — boutons */
 
 .carousel-btn {
-  background: white;
-  border: 1px solid var(--charte-color-neutral-300);
+  background: var(--charte-color-button-secondary-background);
+  border: var(--charte-border-width) solid var(--charte-color-button-secondary-border);
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -175,9 +175,8 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 .carousel-btn:hover:not(:disabled) {
-  background: var(--charte-color-primary);
-  border-color: var(--charte-color-primary);
-  color: white;
+  background: var(--charte-color-button-secondary-hover);
+  border-color: var(--charte-color-button-secondary-border-hover);
   transform: scale(1.05);
 }
 

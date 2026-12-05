@@ -126,13 +126,14 @@ const hintBlocks = computed(() => {
   border-left: 3px solid var(--charte-color-primary);
 }
 
-/* Carte de vérification arriérés (Étape 3) */
+/* Carte de vérification arriérés (Étape 3) : carte pêche de la charte 1.3 (aplat CFDT, ombre décalée) */
 .arretees-check-card {
-  margin: 20px 0;
+  margin: 20px var(--charte-card-offset) calc(20px + var(--charte-card-offset)) 0;
   padding: 25px;
-  background: var(--fond-accent);
-  border: 2px solid var(--charte-color-primary);
-  border-radius: var(--charte-radius-none);
+  background: var(--charte-color-card-peche-background);
+  color: var(--charte-color-card-peche-text);
+  border-radius: var(--charte-radius-card);
+  box-shadow: var(--charte-shadow-card);
   text-align: center;
 }
 
