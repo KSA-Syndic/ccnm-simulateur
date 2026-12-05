@@ -237,8 +237,9 @@ async function calculerArretees() {
 
 async function onPdfGenerate(data: ExportDocumentsPayload) {
   try {
-    generateWord(data);
+    // PDF d'abord : en cas d'échec, aucun fichier partiel n'a été téléchargé.
     await generatePdf(data);
+    generateWord(data);
     dispatchAppToast('Lettre Word et annexe PDF ont été téléchargés.', 'success');
     postPdfFlowRef.value?.showSyndicatPrompt();
   } catch (err) {

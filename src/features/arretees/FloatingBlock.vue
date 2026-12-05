@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { estPetitEcran, PETIT_ECRAN } from '@/utils/media';
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
+import { useWizardStore } from '@/stores/wizard';
 import { useArreteesStore } from '../../stores/arretees';
 import { AppTooltip, NumericInput } from '../../components/ui';
 import { formatMensuelDuAvecDetail } from '../../domain/arretees/formatDuDetail';
@@ -19,6 +20,7 @@ const emit = defineEmits<{
 }>();
 
 const arreteesStore = useArreteesStore();
+const wizardStore = useWizardStore();
 const salaryAmount = ref(0);
 const visible = ref(false);
 const dismissedByUser = ref(false);
@@ -283,8 +285,11 @@ async function submit() {
   }
 }
 
+/** Échap ferme le bloc affiché, sauf dans une fenêtre modale (qui se ferme elle-même). */
 function onGlobalKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && visible.value) {
+  const dansModale = e.target instanceof Element && e.target.closest('dialog') !== null;
+  const affiche = visible.value && wizardStore.currentStep === 4;
+  if (e.key === 'Escape' && affiche && !dansModale) {
     e.preventDefault();
     e.stopPropagation();
     dismiss();

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { nextTick, onUnmounted, ref, watch } from 'vue';
 
 const CONFETTI_COLORS = ['#E15C12', '#c04e0f', '#f4a261', '#d97706', '#a3a3a3', '#6b8e6b'];
 const CONFETTI_COUNT = 24;
@@ -57,6 +57,14 @@ function resetCelebration() {
 watch(
   () => props.open,
   (open) => {
+    // Écouteurs actifs seulement pendant l'affichage.
+    if (open) {
+      document.addEventListener('visibilitychange', onVisibilityChange);
+      document.addEventListener('keydown', onKeydown);
+    } else {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      document.removeEventListener('keydown', onKeydown);
+    }
     if (!open) {
       celebrateAnimated.value = false;
       return;
@@ -81,11 +89,6 @@ function onVisibilityChange() {
 function onKeydown(e: KeyboardEvent) {
   if (props.open && e.key === 'Escape') emit('close');
 }
-
-onMounted(() => {
-  document.addEventListener('visibilitychange', onVisibilityChange);
-  document.addEventListener('keydown', onKeydown);
-});
 
 onUnmounted(() => {
   document.removeEventListener('visibilitychange', onVisibilityChange);

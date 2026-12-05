@@ -25,6 +25,16 @@ async function capture(page: Page, nom: string) {
   await expect(page).toHaveScreenshot(`${nom}.png`, { fullPage: true, animations: 'disabled' });
 }
 
+/** Fenêtre modale seule : sa place à l'écran dépend du défilement en cours. */
+async function captureModale(page: Page, nom: string) {
+  await page.evaluate(() => document.fonts.ready);
+  // Tolérance de quelques pixels : anneau de focus du premier champ, rendu variable.
+  await expect(page.locator('dialog[open]')).toHaveScreenshot(`${nom}.png`, {
+    animations: 'disabled',
+    maxDiffPixels: 50,
+  });
+}
+
 async function texteVisible(page: Page, selecteur: string, nom: string) {
   const texte = await page.locator(selecteur).innerText();
   expect(texte).toMatchSnapshot(`${nom}.txt`);
@@ -103,10 +113,10 @@ for (const vp of VIEWPORTS) {
       await capture(page, `${vp.name}-4-options`);
       await saisirArreteesEtCalculer(page);
       await page.getByRole('button', { name: /Saisie groupée des salaires/i }).click();
-      await capture(page, `${vp.name}-4-modale-salaires`);
+      await captureModale(page, `${vp.name}-4-modale-salaires`);
       await page.keyboard.press('Escape');
       await page.getByRole('button', { name: /Générer mon rapport d'arriérés/i }).click();
-      await capture(page, `${vp.name}-4-modale-export`);
+      await captureModale(page, `${vp.name}-4-modale-export`);
     });
 
     test('étape 3', async ({ page }) => {

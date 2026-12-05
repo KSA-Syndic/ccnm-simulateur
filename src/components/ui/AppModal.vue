@@ -28,6 +28,8 @@ watch(
       document.removeEventListener('keydown', onKeydown);
     }
   },
+  // Modale montée déjà ouverte : ouverte dès que le <dialog> existe.
+  { immediate: true, flush: 'post' },
 );
 
 onUnmounted(() => document.removeEventListener('keydown', onKeydown));
