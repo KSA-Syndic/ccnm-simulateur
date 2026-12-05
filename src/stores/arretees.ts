@@ -79,6 +79,16 @@ export const useArreteesStore = defineStore('arretees', {
     },
   },
   actions: {
+    /** Plusieurs mois d'un coup (`YYYY-MM` → montant) ; `null` retire la saisie du mois. */
+    setSalairesVerses(valeurs: Record<string, number | null>) {
+      const next = { ...this.salairesVerses };
+      for (const [mois, montant] of Object.entries(valeurs)) {
+        if (montant == null) delete next[mois];
+        else next[mois] = montant;
+      }
+      this.salairesVerses = next;
+      this.summaryRequested = false;
+    },
     setSalaireVerse(index: number, amount: number) {
       const key = this.periodes[index]?.periodKey;
       if (!key) return;

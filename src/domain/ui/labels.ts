@@ -318,3 +318,21 @@ export function statutCadreLabel(classe: number): 'Cadre' | 'Non-Cadre' {
 export function statutCadreClass(classe: number): 'cadre' | 'non-cadre' {
   return isCadre(classe) ? 'cadre' : 'non-cadre';
 }
+
+/** Fenêtre de saisie groupée des salaires versés (étape 4). */
+export const SAISIE_GROUPEE_LABELS = {
+  titre: 'Saisir les salaires versés',
+  remplirTitre: 'Remplir plusieurs mois',
+  remplirAide:
+    'Même salaire brut sur une période, puis ajustez dans la liste les mois qui diffèrent (primes, absences…).',
+  montant: 'Salaire brut mensuel',
+  du: 'Du',
+  au: 'Au',
+  seulementVides: 'Seulement les mois non saisis',
+  appliquer: 'Appliquer',
+  appliques: (n: number) =>
+    n > 1 ? `${n} mois remplis.` : n === 1 ? '1 mois rempli.' : 'Aucun mois modifié.',
+  nonSaisi: 'Non saisi',
+  annuler: 'Annuler',
+  enregistrer: 'Enregistrer',
+} as const;

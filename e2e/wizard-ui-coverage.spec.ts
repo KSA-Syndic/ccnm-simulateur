@@ -115,12 +115,13 @@ test.describe('P5.2 — UI wizard (situation, header, footer, hints, graphiques,
     const dialog = page.getByRole('dialog', { name: /Saisir les salaires versés/i });
     await dialog.locator('.salary-modal-row').first().locator('input.book-input').fill('1900');
     await dialog.getByRole('button', { name: /^Enregistrer$/ }).click();
-    await expect(page.locator('#curve-progress-text')).toHaveText('6 / 6 mois saisis');
+    // Seul le mois rempli est saisi : les mois laissés vides le restent.
+    await expect(page.locator('#curve-progress-text')).toHaveText('1 / 6 mois saisis');
 
     await page.locator('#date-changement-classification-arretees').fill('2024-04-01');
     await expect(page.locator('#classe-avant-changement-arretees')).toBeVisible();
     await page.selectOption('#classe-avant-changement-arretees', '3');
-    await expect(page.locator('#curve-progress-text')).toHaveText('6 / 6 mois saisis');
+    await expect(page.locator('#curve-progress-text')).toHaveText('1 / 6 mois saisis');
     await page.getByRole('button', { name: /Saisie groupée des salaires/i }).click();
     await expect(
       dialog.locator('.salary-modal-row').first().locator('input.book-input'),
