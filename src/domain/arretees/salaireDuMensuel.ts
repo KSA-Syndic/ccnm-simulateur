@@ -25,8 +25,12 @@ export interface SalaireMensuelDuCalcule {
 
 /** Ancienneté en années complètes à la date du mois (depuis l'embauche). */
 function ancienneteAnneesPourMois(dateMois: Date, dateEmbauche: Date): number {
-  const ms = (dateMois.getTime() - dateEmbauche.getTime()) / ((365.25 * 24 * 60 * 60 * 1000) / 12);
-  return Math.max(0, Math.floor(ms / 12));
+  const avantAnniversaire =
+    dateMois.getMonth() < dateEmbauche.getMonth() ||
+    (dateMois.getMonth() === dateEmbauche.getMonth() &&
+      dateMois.getDate() < dateEmbauche.getDate());
+  const annees = dateMois.getFullYear() - dateEmbauche.getFullYear() - (avantAnniversaire ? 1 : 0);
+  return Math.max(0, annees);
 }
 
 /** Surcharges moteur d'un mois d'arriérés : grille de l'année, point à date, ancienneté à date. */

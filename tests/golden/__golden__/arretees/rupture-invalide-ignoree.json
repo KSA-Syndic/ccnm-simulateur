@@ -121,9 +121,9 @@
   {
    "label": "mars 2026",
    "periodKey": "2026-03",
-   "salaireDu": 1938,
-   "salaireVerse": 1898,
-   "mensuelDuBase": 1938,
+   "salaireDu": 1897,
+   "salaireVerse": 1857,
+   "mensuelDuBase": 1897,
    "primesVerseesCeMois": 0,
    "primesVerseesLabels": [],
    "estMois13eMois": false
@@ -222,8 +222,8 @@
    {
     "annee": 2026,
     "nbMoisSaisis": 9,
-    "totalDu": 19618,
-    "totalReel": 18983,
+    "totalDu": 19577,
+    "totalReel": 18942,
     "ecart": 635
    }
   ],
@@ -320,11 +320,11 @@
    },
    {
     "periode": "mars 2026",
-    "salaireMensuelReel": 1898,
-    "salaireMensuelDu": 1938,
+    "salaireMensuelReel": 1857,
+    "salaireMensuelDu": 1897,
     "difference": 40,
     "periodKey": "2026-03",
-    "mensuelDuBase": 1938,
+    "mensuelDuBase": 1897,
     "primesVerseesCeMois": 0
    },
    {
@@ -400,7 +400,7 @@
  "annex": {
   "totalArretees": 1130,
   "pages": 3,
-  "sha256": "0e0e9aa40d53851867a48e0ed2b4e83f940dbc2cbb6ab6181c082fead7257f4f",
+  "sha256": "e537e2f67106d5d5cd6c6d61799329623d6fb503f99acccedae5263654fe9ba1",
   "texts": [
    {
     "page": 1,
@@ -929,7 +929,7 @@
    },
    {
     "page": 2,
-    "text": "34 899 €"
+    "text": "34 858 €"
    },
    {
     "page": 2,
@@ -939,7 +939,7 @@
    },
    {
     "page": 2,
-    "text": "33 769 €"
+    "text": "33 728 €"
    },
    {
     "page": 2,
@@ -1212,11 +1212,11 @@
    },
    {
     "page": 3,
-    "text": "1 938 €"
+    "text": "1 897 €"
    },
    {
     "page": 3,
-    "text": "1 898 €"
+    "text": "1 857 €"
    },
    {
     "page": 3,
@@ -1520,11 +1520,11 @@
      ],
      [
       "Total salaire dû",
-      "34 899 €"
+      "34 858 €"
      ],
      [
       "Total salaire versé",
-      "33 769 €"
+      "33 728 €"
      ],
      [
       "Arriérés 2025 (8 mois)",
@@ -1612,8 +1612,8 @@
      ],
      [
       "mars 2026",
-      "1 938 €",
-      "1 898 €",
+      "1 897 €",
+      "1 857 €",
       "+ 40 €"
      ],
      [
