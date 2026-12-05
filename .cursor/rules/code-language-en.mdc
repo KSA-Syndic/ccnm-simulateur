@@ -1,5 +1,5 @@
 ---
-description: English for code and technical artifacts; French reserved for docs, comments, and business/legal wording.
+description: Technical terms in English; business and legal vocabulary in French (identifiers included); French for docs, comments and UI text.
 alwaysApply: true
 ---
 
@@ -9,12 +9,14 @@ alwaysApply: true
 
 Use **English** for anything **technical** that is not user-facing copy:
 
-- **Identifiers**: types, variables, functions, classes, file names (keep existing `kebab-case` / `camelCase` conventions), enum members, route names, store ids where they are dev-facing.
+- **Technical identifiers**: generic programming notions (`compute`, `resolve`, `build`, `store`, `input`, `cache`…), file names (keep existing `kebab-case` / `camelCase` conventions).
 - **Tooling & infra**: CI/CD workflows (`.github/workflows/**`), comments inside them, step names, script names, shell scripts aimed at developers, `package.json` script descriptions if added, technical `README` sections that describe build flags only (prefer aligning with this rule).
 - **Engineering logs / assertions**: `console` in dev tooling, test failure messages aimed at maintainers, internal error codes.
 - **Third-party / standard terms**: keep library API names and HTTP headers in English.
 
 ## French (allowed / required where applicable)
+
+- **Business vocabulary in identifiers**: terms of the convention and labour law keep their French name (`anciennete`, `arretees`, `salaireDu`, `primes`, `inclusDansSMH`, `Agreement` fields…), as listed in `docs/GLOSSAIRE.md`. Do not translate them: the code stays readable next to the legal texts.
 
 - **`src/domain/ui/labels.ts`** and any **user-visible** UI string (wizard, PDF, toasts, tooltips, `aria-label` when it is end-user wording): **French**, métier et ton du simulateur (see `no-meta-ui-text.mdc`).
 - **Legal / convention wording** sourced from CCNM or labour law: keep **French** as in the official texts.

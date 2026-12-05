@@ -8,35 +8,27 @@ globs:
 
 # Architecture du simulateur CCNM
 
-## 1. Couches (vérifiées par ESLint)
+Référence : `docs/ARCHITECTURE.md` (couches, moteur, état), `docs/REGLES_METIER.md` (règles de calcul).
 
-- `src/domain/**` : TypeScript pur. Aucun import de `vue`, `pinia`, `@/components/**`, `@/features/**`, `@/stores/**`.
-- `src/stores/**` : peut importer `@/domain/**`, jamais `@/components/**` ni `@/features/**`.
-- `src/composables/**` : peut importer `@/domain/**` et `@/stores/**`.
-- `src/components/**` et `src/features/**` : peuvent tout importer. Les règles métier restent dans `src/domain/**`.
+## Couches (règles ESLint dans `eslint.config.js`)
 
-## 2. Précision monétaire
+- `src/domain/**` : TypeScript pur ; n'importe ni Vue, ni Pinia, ni components, features, stores, composables, infra, accords.
+- `src/infra/**` : navigateur et services externes ; n'importe pas l'état ni l'interface.
+- `src/stores/**`, `src/composables/**` : n'importent pas components ni features.
+- `src/components/**`, `src/features/**` : affichage ; les règles métier restent dans `src/domain/**`.
 
-- `decimal.js` pour tout calcul de salaire, taux, heures, jours, ancienneté.
-- Configuration unique dans `src/domain/utils/rounding.ts` : `Decimal.set({ precision: 20, rounding: Decimal.ROUND_CEIL })` (arrondi au plafond, en faveur du salarié).
-- Helpers d'arrondi (même fichier) : `roundHourlyRate` (4 décimales), `roundToCents` (centimes), `roundToEuro` (euro entier), `annualFromMonthly` (× 12 puis un seul arrondi).
-- Pas de `Math.round` / `Math.floor` / `Math.ceil` directement sur des montants.
+## Calcul
 
-## 3. Données juridiques
+- Montants en décimal exact : helpers de `src/domain/utils/rounding.ts` (`somme`, `produit`, `quotient`, `roundToCents`, `roundToEuro`, `annualFromMonthly`) ; un seul arrondi, au plafond. Jamais `Math.round` sur un montant.
+- Dates `AAAA-MM-JJ` : `parseIsoLocal` (`src/domain/utils/date.ts`).
+- Valeurs de référence : `src/domain/config/`, procédure `docs/MAJ_DONNEES.md`.
+- Accords : `src/accords/<id>.ts` avec `defineAgreement` (guide `docs/ACCORDS.md`) ; aucun identifiant d'accord dans le code générique.
 
-- Valeurs de référence (SMH, barèmes, point territorial, taux) : `src/domain/config/index.ts`, validées par zod. Procédure : `docs/MAJ_DONNEES.md`.
-- Accords d'entreprise : `src/accords/<id>.ts`, déclaratifs (voir `docs/AJOUTER_ACCORD.md`). Pas d'identifiant d'accord en dur dans le code générique.
-- Tout `ElementDef` conserve ses métadonnées juridiques (`sourceArticle`, `conditionTexte`, `tooltip`).
+## Non-régression
 
-## 4. Style de code
+- `tests/golden/` fige montants, PDF et lettres ; `e2e/visual/` fige le rendu. Tout écart doit être compris ; un changement voulu des résultats est validé avant de régénérer les références.
 
-- TS strict (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`).
-- Composition API `<script setup lang="ts">`.
-- Imports absolus via l'alias `@/`.
-- Pas de `any` sans commentaire `// any: <raison>`.
-- Schémas zod pour toute entrée externe (paramètres d'URL, état persisté).
-- Voir aussi `ts-vue-code-quality.mdc`.
+## Style
 
-## 5. Git
-
-- Pré-commit `lint-staged` (eslint --fix + prettier sur les fichiers modifiés). Husky ne lance pas la suite de tests complète.
+- TS strict (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noUnused*`), `<script setup lang="ts">`, styles des composants en `<style scoped>`, couleurs et polices de la charte (`--charte-*`).
+- Voir aussi `ts-vue-code-quality.mdc` et `code-language-en.mdc`.

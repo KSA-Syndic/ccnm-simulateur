@@ -1,4 +1,4 @@
-# 📑 PRODUCT REQUIREMENTS DOCUMENT (PRD)
+# Exigences produit (PRD)
 
 ## Simulateur de Classification et Rémunération - Métallurgie
 
@@ -9,8 +9,8 @@
 - **Sources Juridiques :**
   - **CCNM 2024 :** Convention Collective Nationale de la Métallurgie (IDCC 3248) - Entrée en vigueur 01/01/2024
   - **Code du Travail :** Art. L2254-2 (Principe de faveur)
-  - **Accords d'entreprise :** Définis dans `src/accords/` et enregistrés au démarrage (voir documentation technique et `docs/AJOUTER_ACCORD.md`).
-- **Cible Technique :** Module web intégrable nativement dans un site de documentation statique (Hugo avec thème "Book") ou via iframe.
+  - **Accords d'entreprise :** un fichier par accord dans `src/accords/`, chargé automatiquement (voir `docs/ACCORDS.md`).
+- **Cible technique :** application web autonome, intégrable dans un site par iframe.
 - **Territoire cible :** Bas-Rhin (67) - valeur du point territorial configurée en conséquence.
 - **Extensibilité :** L'application supporte désormais un système générique d'accords d'entreprise, permettant d'ajouter facilement de nouveaux accords sans modifier le code de base.
 - **Conformité Juridique :** Le système applique systématiquement le principe de faveur (Art. L2254-2 Code du Travail) en comparant les règles CCN et Accord et en choisissant la plus avantageuse pour le salarié.
@@ -55,7 +55,7 @@ Le simulateur utilise une interface de type **wizard** (assistant pas à pas) po
 - **Frise chronologique interactive** : Affichage mois par mois de la période réclamable
 - **Saisie des salaires** : Clic sur une période → Modal pour saisir le salaire annuel brut
 - **Calcul précis** : Arriérés calculés mois par mois avec les salaires réels saisis
-- **Instructions juridiques interactives** : Guide pas à pas dans un accordéon
+- **Instructions juridiques interactives** : guide pas à pas en carrousel
 - **Génération PDF** : Rapport professionnel avec tous les détails
 
 ---
@@ -135,15 +135,13 @@ Les accords d'entreprise sont **définis en dehors du PRD** (`src/accords/<id>.t
 - Les primes et majorations spécifiques à l'accord (prime d'équipe, prime de vacances, etc.) sont décrites dans chaque fichier d'accord ; l'UI s'adapte dynamiquement (options conditionnelles, activation/désactivation liée à l'accord).
 - **Répartition 12/13 mois :** Si l'accord prévoit une répartition sur 13 mois (mois de versement défini dans l'accord, ex. novembre), le sélecteur et les calculs en tiennent compte.
 
-**Documentation :** Pour ajouter ou modifier un accord, voir `docs/AJOUTER_ACCORD.md` et `docs/INTEGRER_ACCORD_TEXTE_ET_IA.md`. Schéma : `src/domain/agreements/interface.ts` (Zod) ; exemple : `src/accords/kuhn.ts`.
+**Documentation :** ajouter ou modifier un accord : `docs/ACCORDS.md` (exemple : `src/accords/kuhn.ts`).
 
-**Règle d'architecture (ancre métier) :** L'application est **générique** vis-à-vis des accords : pas d'identifiants ni de conditions spécifiques à un accord ou à une prime ; seuls les types du schéma (ex. `valueType`, `stateKeyHeures`, `defaultActif`) sont utilisés. Options accord : affichage dynamique, délégation d'événements, `state.accordInputs`.
-
-**Règle commentaires (toutes modifications futures) :** Ne conserver que les commentaires à valeur ajoutée durable (règles métier, non-évidents, ancre pour maintenance). Proscrire les commentaires de simple mise à jour ou sans portée.
+**Règle d'architecture :** l'application est générique vis-à-vis des accords : aucun identifiant ni condition propre à un accord ou à une prime dans le code ; seuls les champs déclarés par l'accord sont utilisés.
 
 **Méthodologie prime d'ancienneté et assiette SMH (convention / accord — Art. 140 CCNM) :**
 
-- **Assiette SMH** (vérification du minimum conventionnel et mode « SMH seul » arriérés) = base SMH + majorations forfaits cadres + primes d'accord avec `inclusDansSMH: true` (ex. prime de vacances, complément salarial annuel). **Exclues** : prime d'ancienneté (CCN ou accord — formellement exclue par l'Art. 140 et le Conseil d'État), majorations nuit/dimanche/équipe, majorations pénibilité. La prime d'ancienneté **s'ajoute au minimum garanti** ; elle ne fait pas partie de l'assiette SMH.
+- **Assiette SMH** (vérification du minimum conventionnel et mode « SMH seul » des arriérés) = base SMH + majorations forfaits cadres + primes d'accord avec `inclusDansSMH: true` (ex. prime de vacances). **Exclues** : prime d'ancienneté **de branche** (CCNM art. 142, exclue par l'art. 140), majorations nuit / dimanche / équipe, sujétions. Une prime d'ancienneté **redéfinie par un accord d'entreprise** est incluse par défaut (TJ Paris, 2 déc. 2025, RG 25/08553). Règle détaillée : `docs/REGLES_METIER.md`.
 - **Base de calcul de la prime d'ancienneté :** CCN (non-cadres) = **valeur du point territorial** × taux (classe) × années (CCNM Art. 142). Accord (ex. Kuhn) = **rémunération de base brute** (dans l'app : SMH de la classe utilisé comme base) ; les dispositions accord se substituent aux art. 142/143 CCN.
 - **Principe de faveur (Art. L2254-2) :** Un accord **moins favorable ou illégal** par rapport à la convention n'est pas appliqué pour l'élément concerné ; la règle CCN prime.
 
@@ -157,7 +155,7 @@ Le 13e mois est une **modalité de versement**, pas un élément de rémunérati
   - Sur 12 mois : SMH annuel ÷ 12
   - Sur 13 mois : SMH annuel ÷ 13 (avec un mois de "bonus" versé selon l'entreprise)
 - **Versement (si accord avec 13e mois) :** Selon l'accord, le 13e mois est versé un mois donné (ex. novembre ; défini dans l'accord).
-- **Note importante :** Le 13e mois est **inclus** dans la vérification du SMH minimum (il fait **partie du SMH**), tout comme les primes d'accord marquées `inclusDansSMH: true` (ex. prime de vacances). En revanche, la prime d'ancienneté est **exclue** (Art. 140 CCNM). En mode « SMH seul » (étape 4 arriérés), la répartition sur 12 ou 13 mois s'applique à la base SMH hors primes fixes incluses, celles-ci étant concentrées dans leur mois de versement (ex. vacances en juillet).
+- **Note importante :** Le 13e mois est **inclus** dans la vérification du SMH minimum (il fait **partie du SMH**), tout comme les primes d'accord marquées `inclusDansSMH: true` (ex. prime de vacances). En revanche, la prime d'ancienneté de branche est **exclue** (Art. 140 CCNM). En mode « SMH seul » (étape 4 arriérés), la répartition sur 12 ou 13 mois s'applique à la base SMH hors primes fixes incluses, celles-ci étant concentrées dans leur mois de versement (ex. vacances en juillet).
 
 #### 3.4.1. Assiette SMH – Inclus / Exclus (Art. 140 CCNM)
 
@@ -165,7 +163,7 @@ Aligné sur la convention (IDCC 3248, Art. 140) et la configuration `CONFIG` (`s
 
 **INCLUS (comptent pour atteindre le minimum) :** Base SMH (ou CONFIG.BAREME_DEBUTANTS si cadre F11/F12 sous le seuil), majorations forfaits cadres (CONFIG.FORFAITS), majorations heures sup, 13e mois (répartition 12/13), primes d'accord avec `inclusDansSMH: true` (ex. prime de vacances = complément salarial annuel).
 
-**EXCLUS (s'ajoutent au minimum, ne servent pas à l'atteindre) :** Prime d'ancienneté (CCN ou accord — Art. 140, Conseil d'État), majorations pénibilité, majorations nuit / dimanche / prime d'équipe, primes d'accord avec `inclusDansSMH: false`.
+**EXCLUS (s'ajoutent au minimum, ne servent pas à l'atteindre) :** prime d'ancienneté de branche (art. 142, exclue par l'art. 140 ; une prime d'ancienneté d'accord est incluse par défaut), majorations pénibilité, majorations nuit / dimanche / prime d'équipe, primes d'accord avec `inclusDansSMH: false`.
 
 S'applique à la vérification du minimum conventionnel et au mode « SMH seul » des arriérés (étape 4). En mode SMH seul, les primes incluses avec `moisVersement` sont concentrées dans leur mois de versement pour une comparaison mensuelle correcte.
 
@@ -187,8 +185,9 @@ Fonctionnalité permettant de visualiser l'évolution projetée du salaire compa
 
 Ordre de priorité avec fallback automatique :
 
-1. **API Banque Mondiale** (source internationale officielle)
-2. **INSEE** (source officielle France - mise à jour manuellement)
+1. **Eurostat** (indice des prix harmonisé, taux annuel)
+2. **Banque mondiale** (si Eurostat ne répond pas)
+3. **Série INSEE intégrée** (secours hors ligne)
 
 L'affichage indique la source utilisée et la période des données (ex: "Banque Mondiale (1975-2024)").
 Plus la période récupérée sera longue, mieux ce sera.
@@ -205,7 +204,7 @@ Plus la période récupérée sera longue, mieux ce sera.
   - Appliquée sur la partie variable du salaire (hors primes à montant fixe type prime vacances, montant défini par l'accord)
   - Cumulée année après année
 - **Inflation cumulée** :
-  - Calcul basé sur la moyenne historique des données récupérées (API Banque Mondiale ou INSEE)
+  - Calcul basé sur la moyenne historique des données récupérées (Eurostat, Banque mondiale ou série INSEE intégrée)
   - Application progressive année après année
   - Affichage de la source et de la période des données
 
@@ -371,29 +370,26 @@ Si l'option « Calculer les arriérés sur le SMH seul » est cochée :
 
 ##### 3.9.5. Génération des Rapports PDF (Lettre + Annexe)
 
-**Deux fichiers PDF distincts :**
+**Deux fichiers :**
 
-1. **Lettre de mise en demeure** — modèle officiel (code.travail.gouv.fr/modeles-de-courriers/demande-de-paiement-de-salaire)
-2. **Annexe technique** — détail des calculs, méthodologie, références juridiques
+1. **Lettre de mise en demeure** (fichier Word `.doc`, ouvrable par Word et LibreOffice) — modèle code.travail.gouv.fr (demande de paiement de salaire)
+2. **Annexe technique** (PDF) — détail des calculs, méthodologie, références juridiques
 
-**Règle : PDF uniquement sur l'assiette SMH (mode « SMH seul », Art. 140 CCNM)**
+Les deux modes de calcul (« minimum conventionnel seul », recommandé, ou rémunération complète) peuvent être exportés ; le tableau de la lettre titre « SMH annuel dû » ou « Salaire annuel dû » selon le mode.
 
-- La génération n'est possible **qu'en mode « SMH seul »** : bloquée sinon avec avertissement.
-- L'utilisateur est prévenu par un toast et une notice dans le modal de saisie.
-
-**PDF 1 — Lettre de mise en demeure :**
+**Lettre de mise en demeure :**
 
 - Bloc expéditeur (salarié : nom, adresse, CP+ville)
 - Bloc destinataire (société, représentant, fonction, adresse, CP+ville)
 - Lieu et date, mention « Lettre recommandée avec AR »
 - Objet : « Demande de régularisation de salaire »
-- Corps : constat de l'écart, tableau par année civile (SMH dû, total perçu, écart), mise en demeure (délai défini par le modèle en vigueur), mention Conseil de Prud'hommes
+- Corps : constat de l'écart, tableau par année civile (dû, total perçu, écart), mise en demeure (délai défini par le modèle en vigueur), mention Conseil de Prud'hommes
 - Mention facultative : copie à l'inspection du travail
 - Référence à l'annexe technique en pièce jointe
 - Disclaimer : document indicatif, montants à vérifier
 - Formule de politesse et signature
 
-**PDF 2 — Annexe technique :**
+**Annexe technique (PDF) :**
 
 - Section 1 : Informations du contrat (classification, dates, employeur, SMH annuel, mention base 35h)
 - Section 2 : Méthodologie (Art. 140, assiette SMH, formule de comparaison par année civile)
@@ -403,7 +399,7 @@ Si l'option « Calculer les arriérés sur le SMH seul » est cochée :
 - Section 6 : Références juridiques (CCNM Art. 140, Code du travail L.3245-1, L.2254-2)
 - Disclaimer en pied de page
 
-**Format :** PDF générés avec jsPDF, noms de fichiers : `mise_en_demeure_[date].pdf` et `annexe_technique_[date].pdf`
+**Fichiers :** `mise_en_demeure_[date].doc` et `arretees-salaire-[date].pdf`.
 
 ##### 3.9.6. Instructions Juridiques Interactives (carrousel)
 
@@ -469,65 +465,9 @@ Si l'option « Calculer les arriérés sur le SMH seul » est cochée :
 
 ---
 
-### 4. Spécifications Techniques & UI
+### 4. Spécifications techniques
 
-#### A. Stack Technique
-
-- **Langages :** TypeScript, Vue 3 (Composition API, `<script setup>`), CSS3 ; build Vite.
-- **Dépendances :**
-  - `Pinia` (état, persistance sessionStorage).
-  - `@floating-ui/dom` (positionnement des infobulles).
-  - `Chart.js` (graphiques d'évolution et courbe des salaires).
-  - `jsPDF` + `jspdf-autotable` (rapports PDF), `docx` (lettre Word).
-  - `zod` (validation de la configuration, des accords et des entrées externes), `decimal.js` (calculs monétaires).
-- **APIs Externes :**
-  - Eurostat puis Banque Mondiale (inflation France), avec série de secours INSEE intégrée à `CONFIG`.
-
-#### B. Interface Utilisateur (UI)
-
-- **Charte graphique :**
-  - **Palette** : orange CFDT (#E15C12, Pantone 166) comme couleur primaire et d'accent. Déclinaisons : primary-dark (#c04e0f), primary-light (#f4a261), arrière-plan subtil (rgba 6 %). Gris neutres pour texte, bordures et fonds. Pas de bleu ni de gradient.
-  - **Design brut et épuré** : aucun border-radius (angles droits partout), pas de box-shadow décoratifs, pas de linear-gradient sur les composants. Bordures fines (1 px solid) pour délimiter les zones.
-  - **Typographie** : Inter (ou system fallback), hiérarchie claire par taille et graisse uniquement.
-  - **Principe** : modernité et sobriété ; l'identité CFDT transparaît par la couleur orange sans surcharge visuelle.
-- **Variables CSS** : `var(--color-primary)`, `var(--color-primary-dark)`, `var(--color-primary-bg)`, `var(--body-background)`, `var(--gray-100..600)`.
-- Composants natifs : Boutons `.book-btn`, Alertes `.book-hint`.
-
-- **Le Composant "Carrousel" (Tambour horizontal) :**
-  - Affichage horizontal des options (1 à 10) avec labels synthétiques.
-  - Chevrons indicateurs (Gauche/Droite).
-  - **Masques d'opacité :** Dégradés CSS gauche/droite pour focaliser sur la sélection centrale.
-  - **Interactivité :** Clic, Scroll ou Swipe tactile pour changer la valeur.
-  - **Description complète :** Affichée sous le carrousel (hint).
-
-- **Gestion des Contenus (Textes) :**
-- **Titres :** Vulgarisés (ex: "Autonomie").
-  - **Labels Carrousel :** Textes synthétiques courts.
-  - **Hint :** Description complète du degré sélectionné.
-- **Tooltips (?) :** Définition globale du critère.
-  - **Acronymes :** Chaque acronyme est défini **une seule fois**, à sa **première apparition** dans l'application (forme complète puis acronyme entre parenthèses, ex. « Convention collective nationale (CCN) »). Toutes les occurrences suivantes utilisent le seul acronyme. Exemples : CCN, CCNM, SMH, PDF.
-
-#### C. Structure des Données (`CONFIG`)
-
-Le code centralise les données **CCN** dans la configuration `CONFIG` : SMH, BAREME_DEBUTANTS, TAUX_ANCIENNETE, FORFAITS, MAJORATIONS_CCN, textes de tooltips et libellés UI. Les **accords d'entreprise** ne sont pas dans CONFIG : ils sont définis dans `src/accords/<id>.ts` et enregistrés dans le registre `src/domain/agreements/registry.ts`.
-
-**Règle d'architecture (obligatoire) :**
-
-- Les textes UI (titres, descriptions, tooltips, intitulés d'origine légale) doivent être pilotés par la config (`CONFIG.TOOLTIP_TEXTS`, `src/domain/ui/labels.ts`, glossaire) et **non codés en dur** dans les composants Vue.
-- Le template d'affichage des tooltips juridiques est unique : **source en gras + retour ligne + description**.
-- Les mentions redondantes dans les labels (ex. « conventionnelle » déjà explicité dans le tooltip) doivent être évitées.
-- Les modalités issues du **Code du travail** doivent conserver explicitement cette origine dans le rendu (pas de fallback CCNM erroné).
-- Objectif de maintenance : converger vers **une seule source de vérité de configuration** ; les éventuels fichiers de compatibilité runtime ne doivent être que des adaptateurs sans duplication métier.
-
-**Valeurs numériques (convention, accords) :** Les montants, taux, seuils et délais mentionnés dans ce PRD (SMH, majorations, forfaits, ancienneté, barèmes, prescription, etc.) sont donnés **à titre d'exemple** ou reflètent une version antérieure des textes. Les valeurs à jour à utiliser dans l'application doivent être cherchées dans la **configuration** (`src/domain/config/index.ts`, objet `CONFIG`) et dans les **définitions d'accord** (`src/accords/<id>.ts`).
-
-**Audit config vs calculs et tooltips :** Les calculs (rémunération, arriérés, évolution) s'appuient sur `CONFIG` (`src/domain/config/index.ts`) pour la CCN : SMH, BAREME_DEBUTANTS, TAUX_ANCIENNETE, POINT_TERRITORIAL, MAJORATIONS_CCN, FORFAITS. Les accords d'entreprise sont définis dans `src/accords/` et enregistrés via `src/domain/agreements/registry.ts`. Les tooltips du détail de rémunération (étape 3) indiquent l'origine de chaque ligne (CCN ou accord d'entreprise). Les conditions et montants doivent rester alignés sur la config et les définitions d'accord pour éviter les régressions.
-
-#### D. Architecture du Code
-
-Voir **`README_TECHNIQUE.md`** (couches `domain` / `stores` / `composables` / `features`, moteur de rémunération, arriérés, tests). Le graphique d'évolution réutilise le moteur de rémunération (`src/domain/evolution/projection.ts`) sans dupliquer la logique de calcul.
-
----
+Architecture, stack, structure des données et conventions : `docs/ARCHITECTURE.md` et `CONTRIBUTING.md`. Charte graphique : `@ksa-syndic/charte` (couleurs, polices, tokens).
 
 ### 5. Critères d'Acceptation (Definition of Done)
 
@@ -567,7 +507,7 @@ Voir **`README_TECHNIQUE.md`** (couches `domain` / `stores` / `composables` / `f
 16. **Évolution ancienneté :** L'ancienneté augmente de 1 par année projetée
 17. **Évolution expérience :** Pour cadres débutants, l'expérience augmente de 1 par année
 18. **Augmentation générale :** Le salaire variable évolue conformément au taux annuel paramétré sur la durée projetée
-19. **Source inflation :** Affichage de la source (Banque Mondiale ou INSEE) et de la période
+19. **Source inflation :** affichage de la source (Eurostat, Banque mondiale ou série INSEE intégrée) et de la période
 20. **Lazy loading :** Les données d'inflation ne sont chargées qu'à l'ouverture du panneau
 21. **Projection retraite :** Option "Jusqu'à la retraite" calcule correctement les années restantes (âge légal - âge actuel, ex. 64 ans)
 22. **Synchronisation :** Modification des paramètres (ancienneté, majorations, accord d'entreprise) → graphique mis à jour automatiquement
@@ -583,7 +523,7 @@ Voir **`README_TECHNIQUE.md`** (couches `domain` / `stores` / `composables` / `f
 21. **Wizard navigation :** Navigation possible via les numéros d'étapes (stepper)
 22. **Responsive :** Carrousel et graphique utilisables sur mobile
 23. **Tooltips :** Informations contextuelles sur tous les champs avec "?"
-24. **Intégration Hugo :** Le code s'intègre sans casser le style du thème Book
+24. **Intégration iframe :** paramètres `accord`, `bgcolor` et `iframe` (voir README)
 25. **Sélection automatique champs :** Focus sur champ numérique → contenu sélectionné automatiquement
 26. **Toast notifications :** Messages temporaires pour actions automatiques (activation/désactivation accord, prime équipe)
 
@@ -605,44 +545,22 @@ Voir **`README_TECHNIQUE.md`** (couches `domain` / `stores` / `composables` / `f
 36. **Calcul sans arriérés :** Tous les salaires saisis ≥ SMH mensuel → Message "aucun arriéré"
 37. **Calcul avec arriérés :** Salaires inférieurs au SMH → Calcul mois par mois des différences
     37bis. **Option « SMH seul » (Art. 140 CCNM) :** Si cochée, salaire dû = assiette SMH (base + forfaits + primes `inclusDansSMH: true` gérées dans distribution mensuelle ; exclues : ancienneté, majorations nuit/dim/équipe, pénibilité). Répartition 12/13 mois. Saisie utilisateur = brut incluant primes SMH (ex. vacances), excluant ancienneté et majorations ; avertissement dynamique et tooltip le rappellent.
-    37ter. **PDF uniquement sur SMH :** Conformément à la CCN Métallurgie (IDCC 3248), Art. 140, le rapport PDF n'est généré qu'en mode « SMH seul ». Si l'option n'est pas cochée, la génération est bloquée avec avertissement.
 38. **Prescription :** Période limitée au délai légal (ex. 3 ans) en arrière et/ou à l'entrée en vigueur CCNM selon les cas
 39. **CCNM 2024 :** Date embauche 2020 → Période commence au 01/01/2024 (pas avant)
-40. **Changement classification :** Date changement après embauche → Période commence à la date de changement
+40. **Changement classification :** avant la date de changement, le dû est calculé sur la classification antérieure ; le mois du changement est proratisé.
 41. **Rupture contrat :** Date rupture renseignée → Période se termine à la date de rupture
 42. **Validation saisie :** Modal refuse montant ≤ 0 avec toast d'avertissement
 43. **Pré-remplissage date embauche :** Ancienneté renseignée → Date embauche pré-remplie automatiquement
 44. **Génération PDF :** Tous les éléments présents (montants, détails mois par mois, points juridiques, instructions, numérotation pages)
-45. **Instructions juridiques :** Affichage interactif des 6 étapes dans accordéon avec cartes numérotées
+45. **Instructions juridiques :** affichage interactif des 6 étapes en carrousel avec cartes numérotées
 46. **Points juridiques :** Affichage des limitations (prescription, CCNM) et points favorables (accord écrit, changement documenté)
 47. **Calcul précis :** Variation de salaire dans le temps → Calcul correct mois par mois avec différences individuelles
 
 ---
 
-### 6. Référentiel technique dynamique
+### 6. Référentiel
 
-Ce PRD ne doit pas embarquer de valeurs chiffrées figées (montants, taux, seuils, grilles) afin d'éviter les obsolescences.
-
-Sources uniques :
-
-- **Convention (valeurs dynamiques + textes UI métier)** : `src/domain/config/index.ts` (`CONFIG` : SMH, barèmes débutants, taux ancienneté, majorations, forfaits, durée légale, `TOOLTIP_TEXTS`, etc.).
-- **Accords entreprise (valeurs dynamiques)** : `src/accords/<id>.ts`.
-
-Règle de non-régression :
-
-- Interdit d'introduire des chaînes juridiques/tooltip en dur dans la couche UI.
-- Toute nouvelle modalité doit fournir `sourceArticle` + `conditionTexte` (ou équivalent) dans la config/définition d'accord.
-
-Référence des clés de configuration (sans valeurs en dur dans ce PRD) :
-
-- `CONFIG.SMH`
-- `CONFIG.BAREME_DEBUTANTS`
-- `CONFIG.TAUX_ANCIENNETE`
-- `CONFIG.ANCIENNETE`
-- `CONFIG.MAJORATIONS_CCN`
-- `CONFIG.FORFAITS`
-- `CONFIG.POINT_TERRITORIAL`
-- `CONFIG.DUREE_LEGALE_HEURES_MOIS`
+Valeurs (SMH, barèmes, point territorial, taux) : `src/domain/config/index.ts`, procédure de mise à jour : `docs/MAJ_DONNEES.md`.
 
 #### 6.1. Textes des 6 Critères (Pour les Tooltips)
 
