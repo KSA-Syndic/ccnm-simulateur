@@ -149,6 +149,8 @@ export function calculateSalaireMensuelDuPourPeriode(
     salaireMensuelDu: roundToEuro(salaireMensuelDu),
     ...repartition,
     estMois13eMois:
-      month === getMois13eVersement(agreement) && !!agreement?.repartition13Mois?.actif,
+      params.nbMois === 13 &&
+      month === getMois13eVersement(agreement) &&
+      !!agreement?.repartition13Mois?.actif,
   };
 }

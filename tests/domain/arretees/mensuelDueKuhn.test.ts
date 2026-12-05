@@ -98,4 +98,14 @@ describe('arriérés — répartition mensuelle accord Kuhn', () => {
     expect(periodes[0]!.primesVerseesCeMois).toBe(525);
     expect(periodes[0]!.salaireDu).toBeGreaterThan(0);
   });
+
+  it('répartition sur 12 mois : novembre n’est pas marqué « mois du 13e mois »', () => {
+    const nov = calculateSalaireMensuelDuPourPeriode(kuhnWizardInput(5), {
+      periodKey: '2025-11',
+      dateEmbauche: '2020-01-15',
+      nbMois: 12,
+      smhSeul: false,
+    });
+    expect(nov.estMois13eMois).toBe(false);
+  });
 });
