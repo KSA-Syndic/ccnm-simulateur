@@ -1,7 +1,12 @@
 import { defineStore } from 'pinia';
 import { readURLParams } from '@/infra/browser';
 import { getAgreement, resolveActiveAgreement } from '../domain/agreements/registry';
-import { getNbMoisImpose, type PrimeDef } from '../domain/agreements/agreement';
+import {
+  getNbMoisImpose,
+  getPrimes,
+  resolvePrimeSemanticId,
+  type PrimeDef,
+} from '../domain/agreements/agreement';
 import {
   getPrimesHoraires,
   seedAgreementPrimeUiDefaults,
@@ -14,6 +19,8 @@ export const useAgreementStore = defineStore('agreement', {
     activeAccordId: null as string | null,
     accordActif: false,
     inputs: {} as Record<string, unknown>,
+    /** Accord dont les taux ont été préremplis dans `nationalPrimeOverrides`. */
+    accordPrerempli: null as string | null,
   }),
   getters: {
     /** Accord chargé (URL / registre), même si la case « Appliquer » est décochée. */
@@ -56,9 +63,23 @@ export const useAgreementStore = defineStore('agreement', {
     applyDefaults(): void {
       const doc = this.activeAgreement;
       if (!doc) return;
+      if (this.accordPrerempli !== doc.id) {
+        this.oublierTauxPreremplis();
+        this.accordPrerempli = doc.id;
+      }
       const inputs = withDefaultActivePrimes(doc, this.inputs);
       if (inputs) this.inputs = inputs;
       getPrimesHoraires(doc).forEach((p) => this.seedPrime(p));
+    },
+    /** Taux préremplis par un autre accord : retirés pour ne pas s'appliquer au nouvel accord. */
+    oublierTauxPreremplis(): void {
+      const ancien = this.accordPrerempli ? getAgreement(this.accordPrerempli) : null;
+      if (!ancien) return;
+      const situation = useSituationStore();
+      const cles = new Set(getPrimes(ancien).map(resolvePrimeSemanticId));
+      situation.nationalPrimeOverrides = Object.fromEntries(
+        Object.entries(situation.nationalPrimeOverrides).filter(([k]) => !cles.has(k)),
+      );
     },
   },
   persist: {

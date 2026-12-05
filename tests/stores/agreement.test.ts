@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import '@/accords';
+import { setActivePinia } from 'pinia';
 import { useAgreementStore } from '@/stores/agreement';
 import { createFreshPinia } from '../helpers/pinia';
 
@@ -74,5 +75,32 @@ describe('useAgreementStore', () => {
     a.bootstrapFromUrl();
     expect(a.activeAccordId).toBe('kuhn');
     expect(a.accordActif).toBe(true);
+  });
+});
+
+describe('taux préremplis par accord', () => {
+  it('changement d’accord : les taux de l’accord précédent ne restent pas', async () => {
+    const { defineAgreement } = await import('@/domain/agreements/agreement');
+    const { registerAgreement } = await import('@/domain/agreements/registry');
+    const { useSituationStore } = await import('@/stores/situation');
+    registerAgreement(
+      defineAgreement({
+        id: 'test-sans-prime',
+        nom: 'Test',
+        nomCourt: 'Test',
+        url: '',
+        dateEffet: '2024-01-01',
+      }),
+    );
+    const pinia = createFreshPinia();
+    setActivePinia(pinia);
+    const agreement = useAgreementStore();
+    agreement.$patch({ activeAccordId: 'kuhn', accordActif: true });
+    agreement.applyDefaults();
+    expect(useSituationStore().nationalPrimeOverrides.primeEquipe).toBe(0.86);
+
+    agreement.$patch({ activeAccordId: 'test-sans-prime' });
+    agreement.applyDefaults();
+    expect(useSituationStore().nationalPrimeOverrides.primeEquipe).toBeUndefined();
   });
 });
