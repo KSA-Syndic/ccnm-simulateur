@@ -35,3 +35,18 @@ export function roundHourlyRate(value: unknown): number {
 export function annualFromMonthly(monthlyAmount: unknown): number {
   return roundToCents(new Decimal(toFiniteNumber(monthlyAmount)).times(12));
 }
+
+/** Somme exacte de montants (sans erreur d'arrondi des flottants). */
+export function somme(montants: readonly number[]): number {
+  return montants.reduce((s, m) => s.plus(toFiniteNumber(m)), new Decimal(0)).toNumber();
+}
+
+/** Produit exact (ex. SMH × taux d'activité) ; à arrondir par l'appelant. */
+export function produit(...facteurs: number[]): number {
+  return facteurs.reduce((p, f) => p.times(toFiniteNumber(f)), new Decimal(1)).toNumber();
+}
+
+/** Quotient exact ; à arrondir par l'appelant. */
+export function quotient(dividende: number, diviseur: number): number {
+  return new Decimal(toFiniteNumber(dividende)).div(toFiniteNumber(diviseur)).toNumber();
+}

@@ -1,5 +1,7 @@
 import Decimal from 'decimal.js';
 import {
+  produit,
+  quotient,
   roundHourlyRate,
   roundToCents,
   annualFromMonthly,
@@ -118,7 +120,7 @@ function executeComputeMode(mode: ComputeMode, ctx: ComputeContext): number {
     case 'postesXdureeXtaux': {
       let postes = resolveRef(mode.postes, ctx);
       if (mode.prorataActivite) postes = applyProrataActivite(postes, ctx);
-      const heuresParPoste = resolveRef(mode.dureeMinutes, ctx) / 60;
+      const heuresParPoste = quotient(resolveRef(mode.dureeMinutes, ctx), 60);
       const monthly = new Decimal(postes).times(heuresParPoste).times(resolveRef(mode.taux, ctx));
       return annualFromMonthly(monthly.toNumber());
     }
@@ -236,5 +238,5 @@ function isActivated(def: ElementDef, ctx: ComputeContext): boolean {
 export function applyProrataActivite(qty: number, ctx: ComputeContext): number {
   const r = ctx.activityRate;
   const prorata = Number.isFinite(r) && r > 0 ? r : 1;
-  return Math.max(0, qty * prorata);
+  return Math.max(0, produit(qty, prorata));
 }

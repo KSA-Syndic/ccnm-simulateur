@@ -1,6 +1,6 @@
 import { CONFIG } from '../config';
 import { SEMANTIC_ID, type ComputeContext, type ComputeRef, type ElementDef } from '../types';
-import { roundToEuro, annualFromMonthly } from '../utils/rounding';
+import { annualFromMonthly, produit, quotient, roundToEuro } from '../utils/rounding';
 import { isCadre } from '../classification/engine';
 import { buildNationalModalityElementDefs } from './nationalModalityRegistry';
 import { isFlagOn } from '../agreements/agreement';
@@ -27,7 +27,7 @@ export function getConventionPrimeDefs(): ElementDef[] {
           const anneesPrime = Math.min(anciennete, CONFIG.ANCIENNETE.plafond);
           const tauxClasse = CONFIG.TAUX_ANCIENNETE[ctx.classe] ?? 0;
           const prorata = ctx.activityRate > 0 ? ctx.activityRate : 1;
-          return annualFromMonthly(ctx.pointTerritorial * tauxClasse * anneesPrime * prorata);
+          return annualFromMonthly(produit(ctx.pointTerritorial, tauxClasse, anneesPrime, prorata));
         },
       },
       inclusDansSMH: CONFIG.ANCIENNETE.inclusDansSMH,
@@ -242,8 +242,7 @@ function computeRachatJoursReposForfait(ctx: ComputeContext): number {
   const accordRate = Number(accordRateRaw);
   const minimum = CONFIG.FORFAIT_JOURS_RACHAT_MAJORATION_MIN;
   const majoration = Number.isFinite(accordRate) ? Math.max(minimum, accordRate) : minimum;
-  const baseJour = ctx.baseSMH / ref;
-  return roundToEuro(baseJour * jours * (1 + majoration));
+  return roundToEuro(produit(quotient(ctx.baseSMH, ref), jours, 1 + majoration));
 }
 
 /** Rachat de jours de repos (forfait jours, cadres). */

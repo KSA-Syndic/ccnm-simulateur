@@ -3,7 +3,7 @@
  * (libellés contenant une année type « janv. 2024 »).
  */
 
-import { roundToCents, roundToEuro } from '../utils/rounding';
+import { roundToCents, roundToEuro, somme } from '../utils/rounding';
 import { isPeriodeSaisie } from './timeline';
 
 export interface ArreteesAnneeStub {
@@ -48,8 +48,8 @@ export function aggregateArreteesParAnneeFromPeriodeLabels(
       e = { totalDu: 0, totalReel: 0, nbMoisSaisis: 0 };
       map.set(annee, e);
     }
-    e.totalDu += p.salaireDu;
-    e.totalReel += p.salaireVerse;
+    e.totalDu = somme([e.totalDu, p.salaireDu]);
+    e.totalReel = somme([e.totalReel, p.salaireVerse]);
     e.nbMoisSaisis += 1;
   }
 
@@ -58,7 +58,7 @@ export function aggregateArreteesParAnneeFromPeriodeLabels(
     .map(([annee, e]) => {
       const totalDu = roundToCents(e.totalDu);
       const totalReel = roundToCents(e.totalReel);
-      const ecart = roundToCents(Math.max(0, totalDu - totalReel));
+      const ecart = roundToCents(Math.max(0, somme([totalDu, -totalReel])));
       return {
         annee,
         nbMoisSaisis: e.nbMoisSaisis,
@@ -68,7 +68,7 @@ export function aggregateArreteesParAnneeFromPeriodeLabels(
       };
     });
 
-  const totalArretees = roundToEuro(detailsParAnnee.reduce((s, r) => s + r.ecart, 0));
+  const totalArretees = roundToEuro(somme(detailsParAnnee.map((r) => r.ecart)));
 
   return { detailsParAnnee, totalArretees };
 }

@@ -54,17 +54,17 @@
    },
    {
     "year": 2029,
-    "salary": 23652,
+    "salary": 23653,
     "total": 22287.98
    },
    {
     "year": 2030,
-    "salary": 24236,
+    "salary": 24237,
     "total": 22390.64
    },
    {
     "year": 2031,
-    "salary": 24834,
+    "salary": 24835,
     "total": 22493.3
    }
   ]
@@ -168,7 +168,7 @@
    },
    {
     "year": 2030,
-    "salary": 23980,
+    "salary": 23981,
     "total": 22153.91
    },
    {
@@ -257,27 +257,27 @@
   "projection5ans": [
    {
     "year": 2026,
-    "salary": 23545,
+    "salary": 23546,
     "total": 23545.24
    },
    {
     "year": 2027,
-    "salary": 24016,
+    "salary": 24017,
     "total": 23545.24
    },
    {
     "year": 2028,
-    "salary": 24496,
+    "salary": 24497,
     "total": 23545.24
    },
    {
     "year": 2029,
-    "salary": 24986,
+    "salary": 24987,
     "total": 23545.24
    },
    {
     "year": 2030,
-    "salary": 25486,
+    "salary": 25487,
     "total": 23545.24
    },
    {
@@ -372,27 +372,27 @@
    {
     "year": 2027,
     "salary": 26748,
-    "total": 26223.37
+    "total": 26223.36
    },
    {
     "year": 2028,
     "salary": 27445,
-    "total": 26379.13
+    "total": 26379.12
    },
    {
     "year": 2029,
-    "salary": 28159,
-    "total": 26534.89
+    "salary": 28160,
+    "total": 26534.88
    },
    {
     "year": 2030,
     "salary": 28891,
-    "total": 26690.65
+    "total": 26690.64
    },
    {
     "year": 2031,
     "salary": 29641,
-    "total": 26846.41
+    "total": 26846.4
    }
   ]
  },
@@ -476,7 +476,7 @@
    },
    {
     "year": 2027,
-    "salary": 46675,
+    "salary": 46676,
     "total": 45760
    },
    {
@@ -491,7 +491,7 @@
    },
    {
     "year": 2030,
-    "salary": 49532,
+    "salary": 49533,
     "total": 45760
    },
    {
@@ -551,7 +551,7 @@
    },
    {
     "year": 2028,
-    "salary": 71215,
+    "salary": 71216,
     "total": 68450
    },
    {
@@ -561,12 +561,12 @@
    },
    {
     "year": 2030,
-    "salary": 74092,
+    "salary": 74093,
     "total": 68450
    },
    {
     "year": 2031,
-    "salary": 75574,
+    "salary": 75575,
     "total": 68450
    }
   ]
@@ -651,7 +651,7 @@
    },
    {
     "year": 2027,
-    "salary": 42750,
+    "salary": 42751,
     "total": 41912
    },
    {
@@ -666,7 +666,7 @@
    },
    {
     "year": 2030,
-    "salary": 49532,
+    "salary": 49533,
     "total": 45760
    },
    {
@@ -731,17 +731,17 @@
    },
    {
     "year": 2029,
-    "salary": 23652,
+    "salary": 23653,
     "total": 22287.98
    },
    {
     "year": 2030,
-    "salary": 24236,
+    "salary": 24237,
     "total": 22390.64
    },
    {
     "year": 2031,
-    "salary": 24834,
+    "salary": 24835,
     "total": 22493.3
    }
   ]
@@ -801,17 +801,17 @@
    },
    {
     "year": 2029,
-    "salary": 23652,
+    "salary": 23653,
     "total": 22287.98
    },
    {
     "year": 2030,
-    "salary": 24236,
+    "salary": 24237,
     "total": 22390.64
    },
    {
     "year": 2031,
-    "salary": 24834,
+    "salary": 24835,
     "total": 22493.3
    }
   ]
@@ -871,17 +871,17 @@
    },
    {
     "year": 2029,
-    "salary": 23652,
+    "salary": 23653,
     "total": 22287.98
    },
    {
     "year": 2030,
-    "salary": 24236,
+    "salary": 24237,
     "total": 22390.64
    },
    {
     "year": 2031,
-    "salary": 24834,
+    "salary": 24835,
     "total": 22493.3
    }
   ]
@@ -941,17 +941,17 @@
    },
    {
     "year": 2029,
-    "salary": 23652,
+    "salary": 23653,
     "total": 22287.98
    },
    {
     "year": 2030,
-    "salary": 24236,
+    "salary": 24237,
     "total": 22390.64
    },
    {
     "year": 2031,
-    "salary": 24834,
+    "salary": 24835,
     "total": 22493.3
    }
   ]
@@ -1011,17 +1011,17 @@
    },
    {
     "year": 2029,
-    "salary": 23652,
+    "salary": 23653,
     "total": 22287.98
    },
    {
     "year": 2030,
-    "salary": 24236,
+    "salary": 24237,
     "total": 22390.64
    },
    {
     "year": 2031,
-    "salary": 24834,
+    "salary": 24835,
     "total": 22493.3
    }
   ]
@@ -1081,17 +1081,17 @@
    },
    {
     "year": 2029,
-    "salary": 23652,
+    "salary": 23653,
     "total": 22287.98
    },
    {
     "year": 2030,
-    "salary": 24236,
+    "salary": 24237,
     "total": 22390.64
    },
    {
     "year": 2031,
-    "salary": 24834,
+    "salary": 24835,
     "total": 22493.3
    }
   ]
@@ -1151,17 +1151,17 @@
    },
    {
     "year": 2029,
-    "salary": 23652,
+    "salary": 23653,
     "total": 22287.98
    },
    {
     "year": 2030,
-    "salary": 24236,
+    "salary": 24237,
     "total": 22390.64
    },
    {
     "year": 2031,
-    "salary": 24834,
+    "salary": 24835,
     "total": 22493.3
    }
   ]
@@ -1226,12 +1226,12 @@
    },
    {
     "year": 2030,
-    "salary": 24240,
+    "salary": 24241,
     "total": 22394.12
    },
    {
     "year": 2031,
-    "salary": 24839,
+    "salary": 24840,
     "total": 22497.65
    }
   ]
@@ -1251,11 +1251,11 @@
     "label": "Prime d'ancienneté conventionnelle",
     "kind": "prime",
     "source": "convention",
-    "amount": 1099.57,
+    "amount": 1099.56,
     "inclusDansSMH": false,
     "sourceArticle": "CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)",
     "conditionTexte": "Prime d'ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).",
-    "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Point territorial retenu : 5,95 €<br>• Prime mensuelle estimée : 91,64 €<br>• Montant annuel affiché : 1 099,57 €<br>Ancienneté dans l&#39;entreprise : 7 ans (7 retenus pour le calcul, plafond 15 ans).<br>Coefficient barème classe 5 : 2,20.<br>Calcul : point territorial × coefficient × années retenues, puis × 12. Seuil conventionnel : 3 ans.<br>Base de calcul : Prime d&#39;ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)</span></div>"
+    "tooltip": "<strong>Convention collective nationale de la métallurgie (CCNM) :</strong><br>• Point territorial retenu : 5,95 €<br>• Prime mensuelle estimée : 91,64 €<br>• Montant annuel affiché : 1 099,56 €<br>Ancienneté dans l&#39;entreprise : 7 ans (7 retenus pour le calcul, plafond 15 ans).<br>Coefficient barème classe 5 : 2,20.<br>Calcul : point territorial × coefficient × années retenues, puis × 12. Seuil conventionnel : 3 ans.<br>Base de calcul : Prime d&#39;ancienneté dès 3 ans, plafond 15 ans. Non-cadres uniquement (convention).<br><div class=\"tooltip-source\"><strong class=\"tooltip-source-label\">Source :</strong> <span class=\"tooltip-source-article\">CCNM Art. 142-143 ; art. 140 (prime d’ancienneté de branche hors assiette SMH)</span></div>"
    },
    {
     "semanticId": "majorationNuit",
@@ -1293,13 +1293,13 @@
   ],
   "agg12": {
    "baseSMH": 24510,
-   "totalAnnual": 27597.29,
+   "totalAnnual": 27597.28,
    "totalMonthly": 2299.78,
    "includedInSmh": [],
    "sections": [
     {
      "label": "Majorations",
-     "subtotal": 1987.7200000000003,
+     "subtotal": 1987.72,
      "items": [
       "Majoration de nuit conventionnelle = 290.89",
       "Majoration du dimanche conventionnelle = 1131.22",
@@ -1308,22 +1308,22 @@
     },
     {
      "label": "Primes hors SMH",
-     "subtotal": 1099.57,
+     "subtotal": 1099.56,
      "items": [
-      "Prime d'ancienneté conventionnelle = 1099.57"
+      "Prime d'ancienneté conventionnelle = 1099.56"
      ]
     }
    ]
   },
   "agg13": {
    "baseSMH": 24510,
-   "totalAnnual": 27597.29,
+   "totalAnnual": 27597.28,
    "totalMonthly": 2122.87,
    "includedInSmh": [],
    "sections": [
     {
      "label": "Majorations",
-     "subtotal": 1987.7200000000003,
+     "subtotal": 1987.72,
      "items": [
       "Majoration de nuit conventionnelle = 290.89",
       "Majoration du dimanche conventionnelle = 1131.22",
@@ -1332,9 +1332,9 @@
     },
     {
      "label": "Primes hors SMH",
-     "subtotal": 1099.57,
+     "subtotal": 1099.56,
      "items": [
-      "Prime d'ancienneté conventionnelle = 1099.57"
+      "Prime d'ancienneté conventionnelle = 1099.56"
      ]
     }
    ]
@@ -1369,18 +1369,18 @@
   "projection5ans": [
    {
     "year": 2026,
-    "salary": 27597,
-    "total": 27597.29
+    "salary": 27598,
+    "total": 27597.28
    },
    {
     "year": 2027,
-    "salary": 28309,
+    "salary": 28310,
     "total": 27754.36
    },
    {
     "year": 2028,
-    "salary": 29039,
-    "total": 27911.45
+    "salary": 29040,
+    "total": 27911.44
    },
    {
     "year": 2029,
@@ -1389,7 +1389,7 @@
    },
    {
     "year": 2030,
-    "salary": 30552,
+    "salary": 30553,
     "total": 28225.6
    },
    {
@@ -1498,7 +1498,7 @@
    "sections": [
     {
      "label": "Majorations",
-     "subtotal": 2084.6800000000003,
+     "subtotal": 2084.68,
      "items": [
       "Majoration nuit Kuhn = 387.85",
       "Majoration du dimanche conventionnelle = 1131.22",
@@ -1526,7 +1526,7 @@
    "sections": [
     {
      "label": "Majorations",
-     "subtotal": 2084.6800000000003,
+     "subtotal": 2084.68,
      "items": [
       "Majoration nuit Kuhn = 387.85",
       "Majoration du dimanche conventionnelle = 1131.22",
@@ -1577,7 +1577,7 @@
   "projection5ans": [
    {
     "year": 2026,
-    "salary": 28281,
+    "salary": 28282,
     "total": 28281.13
    },
    {
@@ -1592,12 +1592,12 @@
    },
    {
     "year": 2029,
-    "salary": 30012,
+    "salary": 30013,
     "total": 28281.13
    },
    {
     "year": 2030,
-    "salary": 30612,
+    "salary": 30613,
     "total": 28281.13
    },
    {
@@ -1838,28 +1838,28 @@
   "projection5ans": [
    {
     "year": 2026,
-    "salary": 32607,
+    "salary": 32608,
     "total": 32607.14
    },
    {
     "year": 2027,
-    "salary": 33401,
-    "total": 32746.38
+    "salary": 33402,
+    "total": 32746.37
    },
    {
     "year": 2028,
-    "salary": 34214,
+    "salary": 34215,
     "total": 32885.6
    },
    {
     "year": 2029,
-    "salary": 35046,
-    "total": 33024.84
+    "salary": 35047,
+    "total": 33024.83
    },
    {
     "year": 2030,
     "salary": 35898,
-    "total": 33164.07
+    "total": 33164.06
    },
    {
     "year": 2031,
@@ -2053,7 +2053,7 @@
     },
     {
      "label": "Primes hors SMH",
-     "subtotal": 8057.500000000001,
+     "subtotal": 8057.5,
      "items": [
       "Prime d'équipe = 1565.24",
       "Intervention sous astreinte (travail effectif) = 973.34",
@@ -2088,7 +2088,7 @@
     },
     {
      "label": "Primes hors SMH",
-     "subtotal": 8057.500000000001,
+     "subtotal": 8057.5,
      "items": [
       "Prime d'équipe = 1565.24",
       "Intervention sous astreinte (travail effectif) = 973.34",
@@ -2144,27 +2144,27 @@
   "projection5ans": [
    {
     "year": 2026,
-    "salary": 33686,
+    "salary": 33687,
     "total": 33686.48
    },
    {
     "year": 2027,
-    "salary": 34360,
+    "salary": 34361,
     "total": 33686.48
    },
    {
     "year": 2028,
-    "salary": 35047,
+    "salary": 35048,
     "total": 33686.48
    },
    {
     "year": 2029,
-    "salary": 35748,
+    "salary": 35749,
     "total": 33686.48
    },
    {
     "year": 2030,
-    "salary": 36463,
+    "salary": 36464,
     "total": 33686.48
    },
    {
@@ -2295,7 +2295,7 @@
    },
    {
     "year": 2029,
-    "salary": 45168,
+    "salary": 45169,
     "total": 42563
    },
    {
@@ -2356,7 +2356,7 @@
   ],
   "agg12": {
    "baseSMH": 31437,
-   "totalAnnual": 38028.71,
+   "totalAnnual": 38028.7,
    "totalMonthly": 3169.06,
    "includedInSmh": [],
    "sections": [
@@ -2385,7 +2385,7 @@
   },
   "agg13": {
    "baseSMH": 31437,
-   "totalAnnual": 38028.71,
+   "totalAnnual": 38028.7,
    "totalMonthly": 2925.29,
    "includedInSmh": [],
    "sections": [
@@ -2447,7 +2447,7 @@
    {
     "year": 2026,
     "salary": 38029,
-    "total": 38028.71
+    "total": 38028.7
    },
    {
     "year": 2027,
@@ -2456,7 +2456,7 @@
    },
    {
     "year": 2028,
-    "salary": 42600,
+    "salary": 42601,
     "total": 40945.83
    },
    {
@@ -2571,7 +2571,7 @@
    },
    {
     "year": 2030,
-    "salary": 96320,
+    "salary": 96321,
     "total": 88985
    },
    {
@@ -2587,7 +2587,7 @@
    "classe": 7
   },
   "scenario": "non-cadre",
-  "baseSMH": 14674.01,
+  "baseSMH": 14674,
   "accord": "kuhn",
   "nbMoisImpose": 13,
   "details": [
@@ -2596,11 +2596,11 @@
     "label": "Prime ancienneté Kuhn",
     "kind": "prime",
     "source": "accord",
-    "amount": 586.97,
+    "amount": 586.96,
     "inclusDansSMH": true,
     "sourceArticle": null,
     "conditionTexte": null,
-    "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Salaire de base annuel (assiette) : 14 674,01 €<br>• Montant annuel affiché : 586,97 €<br>Ancienneté dans l&#39;entreprise : 4 ans (plafond accord 25 ans).<br>Prime d&#39;ancienneté selon l&#39;accord Kuhn : 4 % du salaire de base annuel (barème par palier, seuil 2 ans).<br>Cette prime d&#39;entreprise entre dans l&#39;assiette servant à comparer votre rémunération au minimum conventionnel, à la différence de la seule prime d&#39;ancienneté prévue par la CCNM.<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
+    "tooltip": "<strong>Accord d&#39;entreprise Kuhn :</strong><br>• Salaire de base annuel (assiette) : 14 674,00 €<br>• Montant annuel affiché : 586,96 €<br>Ancienneté dans l&#39;entreprise : 4 ans (plafond accord 25 ans).<br>Prime d&#39;ancienneté selon l&#39;accord Kuhn : 4 % du salaire de base annuel (barème par palier, seuil 2 ans).<br>Cette prime d&#39;entreprise entre dans l&#39;assiette servant à comparer votre rémunération au minimum conventionnel, à la différence de la seule prime d&#39;ancienneté prévue par la CCNM.<br>Montant déjà intégré dans la base du minimum conventionnel (SMH) : affiché à titre informatif, il ne vient pas s’ajouter au total."
    },
    {
     "semanticId": "primeEquipe",
@@ -2626,11 +2626,11 @@
    }
   ],
   "agg12": {
-   "baseSMH": 14674.01,
-   "totalAnnual": 15534.89,
+   "baseSMH": 14674,
+   "totalAnnual": 15534.88,
    "totalMonthly": 1294.58,
    "includedInSmh": [
-    "Prime ancienneté Kuhn = 586.97",
+    "Prime ancienneté Kuhn = 586.96",
     "Prime de vacances (juillet) = 525"
    ],
    "sections": [
@@ -2644,11 +2644,11 @@
    ]
   },
   "agg13": {
-   "baseSMH": 14674.01,
-   "totalAnnual": 15534.89,
+   "baseSMH": 14674,
+   "totalAnnual": 15534.88,
    "totalMonthly": 1195,
    "includedInSmh": [
-    "Prime ancienneté Kuhn = 586.97",
+    "Prime ancienneté Kuhn = 586.96",
     "Prime de vacances (juillet) = 525"
    ],
    "sections": [
@@ -2692,32 +2692,32 @@
    {
     "year": 2026,
     "salary": 15535,
-    "total": 15534.89
+    "total": 15534.88
    },
    {
     "year": 2027,
     "salary": 15846,
-    "total": 15534.89
+    "total": 15534.88
    },
    {
     "year": 2028,
-    "salary": 16162,
-    "total": 15534.89
+    "salary": 16163,
+    "total": 15534.88
    },
    {
     "year": 2029,
     "salary": 16486,
-    "total": 15534.89
+    "total": 15534.88
    },
    {
     "year": 2030,
-    "salary": 16815,
-    "total": 15534.89
+    "salary": 16816,
+    "total": 15534.88
    },
    {
     "year": 2031,
     "salary": 17152,
-    "total": 15534.89
+    "total": 15534.88
    }
   ]
  },
@@ -2805,7 +2805,7 @@
    },
    {
     "year": 2027,
-    "salary": 32817,
+    "salary": 32818,
     "total": 32173.72
    },
    {
@@ -2825,7 +2825,7 @@
    },
    {
     "year": 2031,
-    "salary": 36414,
+    "salary": 36415,
     "total": 32981.56
    }
   ]
@@ -2919,7 +2919,7 @@
    },
    {
     "year": 2028,
-    "salary": 33789,
+    "salary": 33790,
     "total": 32477.06
    },
    {
@@ -2934,7 +2934,7 @@
    },
    {
     "year": 2031,
-    "salary": 36568,
+    "salary": 36569,
     "total": 33120.96
    }
   ]
@@ -2994,18 +2994,18 @@
    },
    {
     "year": 2029,
-    "salary": 23816,
+    "salary": 23817,
     "total": 22442.72
    },
    {
     "year": 2030,
-    "salary": 24416,
-    "total": 22556.97
+    "salary": 24417,
+    "total": 22556.96
    },
    {
     "year": 2031,
     "salary": 25031,
-    "total": 22671.21
+    "total": 22671.2
    }
   ]
  }

@@ -12,7 +12,7 @@ import { computeElement } from '../remuneration/engine';
 import { computeSmhAssietteVerif } from '../remuneration/smhConformity';
 import type { ComputeContext, ElementDef, ElementResult } from '../types';
 import { computeSalaireProrataPeriode, parseIsoLocal } from '../utils/date';
-import { roundToEuro } from '../utils/rounding';
+import { produit, quotient, roundToEuro, somme } from '../utils/rounding';
 
 export interface SalaireMensuelDuCalcule {
   salaireMensuelDu: number;
@@ -60,7 +60,7 @@ function primesForfaitairesVersees(
   );
 }
 
-const somme = (results: ElementResult[]) => results.reduce((s, r) => s + r.amount, 0);
+const total = (results: ElementResult[]) => somme(results.map((r) => r.amount));
 
 /**
  * Répartition mensuelle du dû annuel : primes à mois fixe versées leur mois, reste réparti
@@ -81,12 +81,12 @@ function repartirDuAnnuel(params: {
   const repartition13 = !!(agreement?.repartition13Mois?.actif && params.nbMois === 13);
 
   const primesFixesAnnuel = agreement
-    ? somme(primesForfaitairesVersees(accordDefs, ctx, { smhOnly }))
+    ? total(primesForfaitairesVersees(accordDefs, ctx, { smhOnly }))
     : 0;
-  const baseAnnuelle = params.salaireAnnuelDu - primesFixesAnnuel;
+  const baseAnnuelle = somme([params.salaireAnnuelDu, -primesFixesAnnuel]);
   const mensuelDuBase = repartition13
-    ? roundToEuro(estMois13eMois ? (baseAnnuelle / 13) * 2 : baseAnnuelle / 13)
-    : roundToEuro(baseAnnuelle / 12);
+    ? roundToEuro(quotient(estMois13eMois ? produit(baseAnnuelle, 2) : baseAnnuelle, 13))
+    : roundToEuro(quotient(baseAnnuelle, 12));
 
   if (!agreement || !(month >= 1 && month <= 12)) {
     return { mensuelDuBase, primesVerseesCeMois: 0, primesVerseesLabels: [] };
@@ -94,7 +94,7 @@ function repartirDuAnnuel(params: {
   const versees = primesForfaitairesVersees(accordDefs, ctx, { smhOnly, mois: month });
   return {
     mensuelDuBase,
-    primesVerseesCeMois: somme(versees),
+    primesVerseesCeMois: total(versees),
     primesVerseesLabels: versees.map((r) => r.label.replace(/\s*\(.*$/, '').trim()).filter(Boolean),
   };
 }
@@ -136,7 +136,9 @@ export function calculateSalaireMensuelDuPourPeriode(
     nbMois: params.nbMois,
   });
 
-  let salaireMensuelDu = roundToEuro(repartition.mensuelDuBase + repartition.primesVerseesCeMois);
+  let salaireMensuelDu = roundToEuro(
+    somme([repartition.mensuelDuBase, repartition.primesVerseesCeMois]),
+  );
   const memeMois = (d: Date) => d.getFullYear() === year && d.getMonth() === month - 1;
   const estPremierMois = memeMois(emb);
   const rupture = parseIsoLocal(params.dateRupture);

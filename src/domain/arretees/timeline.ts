@@ -1,7 +1,7 @@
 import { CONSTANTS } from '../config';
 import type { WizardRemunerationInput } from '../remuneration/compute';
 import { getWorkingDaysBetween, parseIsoLocal } from '../utils/date';
-import { roundToEuro } from '../utils/rounding';
+import { produit, roundToEuro, somme } from '../utils/rounding';
 import {
   calculateSalaireMensuelDuPourPeriode,
   type SalaireMensuelDuCalcule,
@@ -100,7 +100,7 @@ export interface ChangementClassification {
 
 /** Moyenne pondérée de deux montants mensuels (part `r` pour `avant`), arrondie à l'euro supérieur. */
 function pondere(avant: number, apres: number, r: number): number {
-  return roundToEuro(avant * r + apres * (1 - r));
+  return roundToEuro(somme([produit(avant, r), produit(apres, somme([1, -r]))]));
 }
 
 /**

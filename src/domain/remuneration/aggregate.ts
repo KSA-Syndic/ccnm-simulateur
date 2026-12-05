@@ -1,5 +1,5 @@
 import { type ElementResult } from '../types';
-import { roundToCents } from '../utils/rounding';
+import { quotient, roundToCents, somme } from '../utils/rounding';
 
 export interface AggregatedSection {
   label: string;
@@ -49,7 +49,7 @@ export function aggregateRemunerationDetails(
     sections.push({
       label: 'Majorations',
       items: majorations,
-      subtotal: majorations.reduce((s, d) => s + d.amount, 0),
+      subtotal: somme(majorations.map((d) => d.amount)),
     });
   }
 
@@ -57,7 +57,7 @@ export function aggregateRemunerationDetails(
     sections.push({
       label: 'Forfaits',
       items: forfaits,
-      subtotal: forfaits.reduce((s, d) => s + d.amount, 0),
+      subtotal: somme(forfaits.map((d) => d.amount)),
     });
   }
 
@@ -65,17 +65,15 @@ export function aggregateRemunerationDetails(
     sections.push({
       label: 'Primes hors SMH',
       items: primesOutSMH,
-      subtotal: primesOutSMH.reduce((s, d) => s + d.amount, 0),
+      subtotal: somme(primesOutSMH.map((d) => d.amount)),
     });
   }
 
-  const forfaitSum = forfaits.reduce((s, d) => s + d.amount, 0);
-  const extrasAboveBase = details
-    .filter(contributesToTotalAboveBase)
-    .reduce((s, d) => s + d.amount, 0);
+  const forfaitSum = somme(forfaits.map((d) => d.amount));
+  const extrasAboveBase = somme(details.filter(contributesToTotalAboveBase).map((d) => d.amount));
   /** Forfaits cadre : inclus dans le total annuel « paquet ». */
-  const totalAnnual = roundToCents(baseSMH + forfaitSum + extrasAboveBase);
-  const totalMonthly = roundToCents(totalAnnual / nbMois);
+  const totalAnnual = roundToCents(somme([baseSMH, forfaitSum, extrasAboveBase]));
+  const totalMonthly = roundToCents(quotient(totalAnnual, nbMois));
 
   return {
     baseSMH,

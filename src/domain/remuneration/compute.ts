@@ -11,7 +11,7 @@ import { buildComputeContext, resolveBySubstitution } from './engine';
 import { getSmhForClasse, isBaremeDebutantApplicable } from './smh';
 import { resolveActivityRate } from './rates';
 import { resolvePointTerritorial } from './pointTerritorial';
-import { roundHourlyRate, roundToCents } from '../utils/rounding';
+import { produit, roundHourlyRate, roundToCents } from '../utils/rounding';
 import { computeSmhAssietteVerif, detailContributesToSmhAssiette } from './smhConformity';
 import type { ComputeContext, ElementResult } from '../types';
 
@@ -102,7 +102,7 @@ export function prepareWizardCompute(
   const rawSmh = getSmhForClasse(active.classe, refYear, input.situation.experiencePro);
   const rate = resolveActivityRate(input.situation.tempsPartiel, input.situation.tauxActivite);
   const baseSMHFull = roundToCents(rawSmh);
-  const baseSMH = roundToCents(rawSmh * rate);
+  const baseSMH = roundToCents(produit(rawSmh, rate));
 
   const accDoc = resolveActiveAgreement(input.agreement);
 

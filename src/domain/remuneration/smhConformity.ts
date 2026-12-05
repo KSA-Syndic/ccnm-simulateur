@@ -3,7 +3,7 @@
  * Règle : docs/REGLES_METIER.md.
  */
 import { SEMANTIC_ID, type ElementDef, type ElementResult } from '../types';
-import { roundToEuro } from '../utils/rounding';
+import { roundToEuro, somme } from '../utils/rounding';
 
 /** Primes de sujétion / organisation — toujours exclues de l'assiette SMH. */
 const SUJETION_SEMANTIC_IDS: ReadonlySet<string> = new Set([
@@ -73,6 +73,6 @@ export function computeSmhAssietteVerif(
   baseSMH: number,
   details: ReadonlyArray<SmhAssietteLine>,
 ): number {
-  const inSmhSum = details.filter(detailContributesToSmhAssiette).reduce((s, d) => s + d.amount, 0);
-  return roundToEuro(baseSMH + inSmhSum);
+  const inclus = details.filter(detailContributesToSmhAssiette).map((d) => d.amount);
+  return roundToEuro(somme([baseSMH, ...inclus]));
 }

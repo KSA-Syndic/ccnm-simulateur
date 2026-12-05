@@ -1,5 +1,6 @@
 import { CONFIG, CONSTANTS } from '../config';
 import { formatMoney } from '../utils/format';
+import { produit, roundToEuro } from '../utils/rounding';
 import { computeAnnualTotal, type WizardRemunerationInput } from '../remuneration/compute';
 
 interface ProjectionYearPoint {
@@ -42,7 +43,7 @@ export function projectSalaryTotals(
     };
     const total = computeAnnualTotal(input);
     const aug = Math.pow(1 + augmentationAnnuellePct / 100, i);
-    const salary = Math.round(total * aug);
+    const salary = roundToEuro(produit(total, aug));
     out.push({ year: currentYear + i, salary, total });
   }
 
@@ -62,7 +63,7 @@ export function projectInflationTotals(
   const out: ProjectionYearPoint[] = [];
   for (let i = 0; i <= years; i++) {
     const f = Math.pow(1 + avgInflationPctPerYear / 100, i);
-    out.push({ year: currentYear + i, salary: Math.round(initialSalary * f) });
+    out.push({ year: currentYear + i, salary: roundToEuro(produit(initialSalary, f)) });
   }
   return out;
 }

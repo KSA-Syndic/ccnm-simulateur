@@ -32,3 +32,12 @@ describe('rounding.ts', () => {
     expect(annualFromMonthly(0)).toBe(0);
   });
 });
+
+describe('calculs exacts avant arrondi', () => {
+  it('SMH × taux d’activité sans centime fantôme', async () => {
+    const { produit, somme, roundToCents } = await import('@/domain/utils/rounding');
+    expect(21980 * 0.55).not.toBe(12089); // 12089.000000000002 en virgule flottante
+    expect(roundToCents(produit(21980, 0.55))).toBe(12089);
+    expect(somme([0.1, 0.2])).toBe(0.3);
+  });
+});

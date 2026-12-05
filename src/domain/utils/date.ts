@@ -1,4 +1,5 @@
 import { CONFIG } from '../config';
+import { produit, quotient } from './rounding';
 
 /** Année minimale pour une date d'embauche (rejette les années à 2 chiffres type 0020). */
 const HIRE_DATE_MIN_YEAR = 1950;
@@ -68,7 +69,7 @@ export function computeSalaireProrataPeriode(
   const joursRef = CONFIG.JOURS_OUVRES_CCN;
   if (joursRef <= 0) return salaireMensuelComplet;
   if (joursOuvres >= joursRef) return salaireMensuelComplet;
-  return salaireMensuelComplet * (joursOuvres / joursRef);
+  return quotient(produit(salaireMensuelComplet, joursOuvres), joursRef);
 }
 
 /** Noms des mois en français (index 0 = janvier). */
