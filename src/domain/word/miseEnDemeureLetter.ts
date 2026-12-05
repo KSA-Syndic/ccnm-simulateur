@@ -6,10 +6,12 @@ import type { ExportDocumentsPayload } from '../pdf/exportDocumentsPayload';
 interface MiseEnDemeureLetterData {
   detailsParAnnee: ArreteesAnneeStub[];
   totalArretees: number;
+  /** Dû calculé sur le minimum conventionnel seul (sinon : rémunération complète). */
+  surSMHSeul: boolean;
 }
 
 function buildYearTableHtml(data: MiseEnDemeureLetterData): string {
-  const { detailsParAnnee, totalArretees } = data;
+  const { detailsParAnnee, totalArretees, surSMHSeul } = data;
   if (detailsParAnnee.length === 0) return '';
 
   const rows = detailsParAnnee
@@ -21,7 +23,7 @@ function buildYearTableHtml(data: MiseEnDemeureLetterData): string {
 
   return `
         <table border="1" cellspacing="0" cellpadding="1" style="border-collapse:collapse;width:100%;font-size:9pt;margin:4pt 0;">
-            <tr style="background:#f5f5f5;"><th>Année</th><th>SMH annuel dû</th><th>Total perçu</th><th>Écart</th></tr>
+            <tr style="background:#f5f5f5;"><th>Année</th><th>${surSMHSeul ? 'SMH annuel dû' : 'Salaire annuel dû'}</th><th>Total perçu</th><th>Écart</th></tr>
             ${rows}
             <tr style="font-weight:bold;border-top:1.5px solid #333;"><td>TOTAL</td><td></td><td></td><td>${escapeHTML(formatMoney(totalArretees))}</td></tr>
         </table>`;

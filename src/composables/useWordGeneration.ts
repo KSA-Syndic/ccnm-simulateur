@@ -18,6 +18,7 @@ export function useWordGeneration() {
       const html = buildMiseEnDemeureWordHtml(data, {
         detailsParAnnee,
         totalArretees,
+        surSMHSeul: arretees.surSMHSeul,
       });
       downloadWordDocument(html, 'mise_en_demeure');
     } finally {

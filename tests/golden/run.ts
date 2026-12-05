@@ -212,6 +212,7 @@ export async function runArretees(s: ArreteesScenario) {
   const wordHtml = buildMiseEnDemeureWordHtml(INFOS, {
     detailsParAnnee: parAnnee.detailsParAnnee,
     totalArretees: parAnnee.totalArretees,
+    surSMHSeul: s.surSMHSeul,
   });
 
   const analytics = buildPdfArrieresAnalyticsPayload(saisies, {
