@@ -51,11 +51,13 @@ function primesForfaitairesVersees(
   ctx: ComputeContext,
   options: { smhOnly: boolean; mois?: number },
 ): ElementResult[] {
-  return defs
-    .filter((d) => options.mois === undefined || (d.moisVersement ?? 0) === options.mois)
-    .filter((d) => !options.smhOnly || d.inclusDansSMH === true)
-    .map((d) => computeElement(d, ctx))
-    .filter((r) => r.amount > 0);
+  return (
+    defs
+      .filter((d) => options.mois === undefined || (d.moisVersement ?? 0) === options.mois)
+      .map((d) => computeElement(d, ctx))
+      // Inclusion lue sur le résultat : la règle d'assiette (sujétions exclues) y est appliquée.
+      .filter((r) => r.amount > 0 && (!options.smhOnly || r.inclusDansSMH === true))
+  );
 }
 
 const somme = (results: ElementResult[]) => results.reduce((s, r) => s + r.amount, 0);
