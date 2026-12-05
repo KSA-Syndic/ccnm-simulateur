@@ -95,12 +95,13 @@ function openPrivacy() {
 }
 
 .simulator-footer .footer-privacy-link {
-  color: var(--charte-color-primary);
+  color: var(--charte-color-link);
   text-decoration: none;
   font-size: inherit;
 }
 
 .simulator-footer .footer-privacy-link:hover {
+  color: var(--charte-color-link-hover);
   text-decoration: underline;
 }
 

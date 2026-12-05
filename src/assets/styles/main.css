@@ -1,5 +1,10 @@
 /* Styles partagés du simulateur. Couleurs, polices et base : charte commune (@ksa-syndic/charte). */
 
+/* Teinte orange opaque : la teinte translucide de la charte brunit sur les fonds gris. */
+:root {
+  --fond-accent: color-mix(in srgb, var(--charte-color-primary) 6%, var(--charte-color-background));
+}
+
 body {
   background: var(--charte-color-neutral-100);
   line-height: 1.6;
@@ -240,7 +245,7 @@ body.iframe-mode .simulator-container.iframe-container {
   #step-4 .step-content {
     padding: 20px;
   }
-  #step-4 .book-hint.warning {
+  #step-4 .book-hint {
     margin: 12px 0;
     padding: 10px 12px;
   }
@@ -476,13 +481,13 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .statut-badge.non-cadre {
-  background: var(--charte-color-primary-tint);
+  background: var(--fond-accent);
   color: var(--charte-color-primary-strong);
 }
 
 .statut-badge.cadre {
-  background: rgba(22, 163, 74, 0.08);
-  color: var(--charte-color-success);
+  background: var(--charte-color-success-subtle);
+  color: var(--charte-color-success-text);
 }
 
 /* Modalités de paie */
@@ -691,17 +696,17 @@ body.iframe-mode .simulator-container.iframe-container {
 }
 
 .book-hint.info {
-  background: var(--charte-color-primary-tint);
-  border-left: 4px solid var(--charte-color-primary);
+  background: var(--charte-color-info-subtle);
+  border-left: 4px solid var(--charte-color-info);
 }
 
 .book-hint.warning {
-  background: rgba(202, 138, 4, 0.08);
+  background: var(--charte-color-warning-subtle);
   border-left: 4px solid var(--charte-color-warning);
 }
 
 .book-hint.success {
-  background: rgba(22, 163, 74, 0.06);
+  background: var(--charte-color-success-subtle);
   border-left: 4px solid var(--charte-color-success);
 }
 

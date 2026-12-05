@@ -375,7 +375,7 @@ async function onPdfGenerate(data: ExportDocumentsPayload) {
           {{ WIZARD_LABELS.salaryCurveHelp }}
         </p>
 
-        <div class="book-hint warning arretees-salaire-hint" role="note">
+        <div class="book-hint info arretees-salaire-hint" role="note">
           <p>
             Saisissez le <strong>total brut</strong> de vos bulletins (toutes rubriques). Le « dû »
             est le minimum conventionnel calculé par le simulateur (indicatif).

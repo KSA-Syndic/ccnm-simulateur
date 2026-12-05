@@ -256,7 +256,7 @@ function labelFor(deg: number): string {
   left: 50%;
   width: 12em;
   transform: translateX(-50%);
-  background: var(--charte-color-primary-tint);
+  background: var(--fond-accent);
   border-left: 2px solid var(--charte-color-primary);
   border-right: 2px solid var(--charte-color-primary);
   pointer-events: none;

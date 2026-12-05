@@ -221,7 +221,7 @@ watch(filtered, () => {
 }
 
 .search-select__option--active {
-  background: var(--charte-color-primary-tint);
+  background: var(--fond-accent);
 }
 
 .search-select__option--selected .search-select__label {

@@ -130,7 +130,7 @@ const hintBlocks = computed(() => {
 .arretees-check-card {
   margin: 20px 0;
   padding: 25px;
-  background: var(--charte-color-primary-tint);
+  background: var(--fond-accent);
   border: 2px solid var(--charte-color-primary);
   border-radius: var(--charte-radius-none);
   text-align: center;

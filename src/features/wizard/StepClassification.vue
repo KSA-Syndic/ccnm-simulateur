@@ -213,7 +213,7 @@ function validateEstimation() {
 
 .choice-card:hover {
   border-color: var(--charte-color-primary);
-  background: var(--charte-color-primary-tint);
+  background: var(--fond-accent);
 }
 
 .choice-icon {

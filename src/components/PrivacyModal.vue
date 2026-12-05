@@ -74,6 +74,6 @@ defineExpose({ show });
   color: var(--charte-color-success-text);
 }
 .privacy-external-link {
-  color: var(--charte-color-primary);
+  color: var(--charte-color-link);
 }
 </style>

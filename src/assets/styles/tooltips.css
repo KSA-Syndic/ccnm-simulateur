@@ -29,16 +29,6 @@
   max-width: min(480px, calc(100vw - 16px));
 }
 
-.app-tooltip-popper .app-tooltip__content a.tooltip-link {
-  color: var(--charte-color-text-inverse);
-  text-decoration: underline;
-  font-weight: 600;
-}
-
-.app-tooltip-popper .app-tooltip__content a.tooltip-link:hover {
-  opacity: 0.92;
-}
-
 .app-tooltip-popper .tooltip-source {
   margin-top: 0.4rem;
   padding-top: 0.3rem;
@@ -116,7 +106,7 @@
 /* Liens dans infobulles et contenus riches */
 .app-tooltip-popper .app-tooltip__content a.tooltip-link,
 .app-tooltip-popper .app-tooltip__content a[href] {
-  color: var(--charte-color-primary);
+  color: var(--charte-color-text-inverse);
   text-decoration: underline;
   font-weight: 600;
 }

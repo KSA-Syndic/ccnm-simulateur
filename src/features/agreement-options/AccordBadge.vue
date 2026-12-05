@@ -27,7 +27,7 @@ const nom = computed(() => getAccordNomCourt(props.agreement) || 'Accord');
   white-space: nowrap;
   margin-left: 6px;
   padding: 2px 6px;
-  background: var(--charte-color-primary-tint);
+  background: var(--fond-accent);
   color: var(--charte-color-primary);
   font-size: 0.85em;
   font-weight: 500;

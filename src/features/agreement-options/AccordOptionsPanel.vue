@@ -52,7 +52,7 @@ const accordTooltipHtml = computed(() => {
 }
 
 .checkbox-highlight:has(input:checked) {
-  background: var(--charte-color-primary-tint);
+  background: var(--fond-accent);
   border-color: var(--charte-color-primary);
 }
 

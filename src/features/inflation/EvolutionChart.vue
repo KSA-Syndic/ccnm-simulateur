@@ -352,7 +352,7 @@ onBeforeUnmount(() => {
   margin: -6px -10px;
   border: 2px solid var(--charte-color-primary);
   border-radius: var(--charte-radius-none);
-  background: var(--charte-color-primary-tint);
+  background: var(--fond-accent);
   animation: evolution-augmentation-pulse 1.6s ease-in-out 3;
 }
 

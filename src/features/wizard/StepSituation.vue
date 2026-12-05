@@ -260,7 +260,7 @@ function onAncienneteBlockedByMax() {
 .btn-link {
   background: none;
   border: none;
-  color: var(--charte-color-primary);
+  color: var(--charte-color-link);
   cursor: pointer;
   font-size: 0.85rem;
   padding: 0;
@@ -268,6 +268,7 @@ function onAncienneteBlockedByMax() {
 }
 
 .btn-link:hover {
+  color: var(--charte-color-link-hover);
   text-decoration: underline;
 }
 

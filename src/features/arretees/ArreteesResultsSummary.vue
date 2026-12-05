@@ -208,9 +208,9 @@ const legalContent = computed(() =>
   padding: 16px;
   font-size: 1.1rem;
   font-weight: 500;
-  color: var(--charte-color-success);
+  color: var(--charte-color-success-text);
   text-align: center;
-  background: rgba(22, 163, 74, 0.06);
+  background: var(--charte-color-success-subtle);
   border-radius: var(--charte-radius-none);
 }
 
@@ -336,7 +336,7 @@ const legalContent = computed(() =>
 }
 
 .arretees-legal-info {
-  background: rgba(202, 138, 4, 0.06);
+  background: var(--charte-color-warning-subtle);
   border: 1px solid var(--charte-color-warning);
   border-radius: var(--charte-radius-none);
   padding: 15px;
@@ -346,7 +346,7 @@ const legalContent = computed(() =>
 
 .arretees-legal-info h4 {
   margin-top: 0;
-  color: #92400e;
+  color: var(--charte-color-warning-text);
 }
 
 .arretees-legal-info ul {
@@ -359,10 +359,10 @@ const legalContent = computed(() =>
   padding-left: 1.25rem;
 }
 .arretees-legal-list--warn {
-  color: #d32f2f;
+  color: var(--charte-color-danger-text);
 }
 .arretees-legal-list--ok {
-  color: #2e7d32;
+  color: var(--charte-color-success-text);
 }
 .arretees-legal-info h4 {
   margin: 0.25rem 0;
